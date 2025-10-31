@@ -72,8 +72,9 @@ export const notifyUsers = functions.https.onCall(async (data: NotificationData,
   }
 
   for (const chunk of userChunks) {
-    const batch = db.batch();
-    // const mailDocs: any[] = []; // Para Opción B
+    const notificationBatch = db.batch();
+    const mailBatch = db.batch();
+    let mailBatchHasWrites = false;
 
     for (const user of chunk) {
       if (!user.id || !user.email) {
@@ -83,14 +84,13 @@ export const notifyUsers = functions.https.onCall(async (data: NotificationData,
       // 3. Crear notificación en la campanita
       if (user.notifyBell === true) {
         const notifRef = db.collection("users").doc(user.id).collection("notifications").doc();
-        batch.set(notifRef, notificationPayload);
+        notificationBatch.set(notifRef, notificationPayload);
       }
 
-      // 4. Crear documento para envío de correo
+      // 4. Preparar documento para envío de correo
       if (user.notifyEmail === true) {
-        // --- Opción A: Extensión Trigger Email (por defecto) ---
         const mailRef = db.collection("mail").doc();
-        batch.set(mailRef, {
+        mailBatch.set(mailRef, {
           to: user.email,
           message: {
             subject: `✨ Novedades en KaroPaz: ${title}`,
@@ -112,37 +112,32 @@ export const notifyUsers = functions.https.onCall(async (data: NotificationData,
             `,
           },
         });
-
-        // --- Opción B: Resend SDK (alternativa, descomentar para usar) ---
-        /*
-        mailDocs.push({
-          from: "notificaciones@midominio.com",
-          to: user.email,
-          subject: `✨ Novedades en KaroPaz: ${title}`,
-          html: `... tu HTML aquí ...`, // Usar una plantilla
-        });
-        */
+        mailBatchHasWrites = true;
       }
     }
 
     try {
-      await batch.commit();
-
-      // Para Opción B: Enviar con Resend
-      /*
-      if (mailDocs.length > 0) {
-        const { data, error } = await resend.emails.send(mailDocs);
-        if (error) {
-          console.error("Error al enviar lote con Resend:", error);
-        }
-      }
-      */
-
+      await notificationBatch.commit();
       processedUsers += chunk.length;
     } catch (error: any) {
-      console.error("Error al procesar lote:", error);
-      errorDetails.push({uid: "batch_error", error: error.message});
+      console.error("Error al procesar lote de notificaciones (campanita):", error);
+      errorDetails.push({uid: "notification_batch_error", error: error.message});
     }
+
+    if (mailBatchHasWrites) {
+      try {
+        await mailBatch.commit();
+      } catch (error: any) {
+        console.error("Error al procesar lote de correos. ¿Está la extensión Trigger Email instalada y configurada?", error);
+        errorDetails.push({uid: "mail_batch_error", error: error.message});
+        // Este error puede ser un "internal" si la extensión no está configurada.
+        // No se lanza una HttpsError para permitir que el resto del proceso finalice.
+      }
+    }
+  }
+
+  if (errorDetails.length > 0) {
+      console.warn("Se encontraron errores durante la notificación:", errorDetails);
   }
 
   return {
@@ -211,8 +206,7 @@ export const revokeAdminClaim = functions.https.onCall(async (data, context) => 
     await admin.auth().setCustomUserClaims(user.uid, { admin: false });
     console.log(`Permisos de administrador revocados para ${email}.`);
     return { message: `Permisos de administrador revocados para ${email}.` };
-  } catch (error: any)
-    {
+  } catch (error: any) {
     console.error("Error al revocar claim de admin:", error);
     throw new functions.https.HttpsError("internal", error.message);
   }
