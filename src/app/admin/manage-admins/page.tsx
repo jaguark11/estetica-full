@@ -26,6 +26,8 @@ const adminManagementSchema = z.object({
 
 type AdminManagementFormData = z.infer<typeof adminManagementSchema>;
 
+const SUPER_ADMIN_EMAIL = 'kristiandavid2011@gmail.com';
+
 export default function ManageAdminsPage() {
   const { currentUser, isAdmin, isLoading: isAuthLoading } = useSiteContent();
   const router = useRouter();
@@ -43,6 +45,18 @@ export default function ManageAdminsPage() {
   const handleAction = async (action: 'grant' | 'revoke') => {
     setIsSubmitting(true);
     const email = form.getValues('email');
+    
+    if (action === 'revoke' && (email.toLowerCase() === SUPER_ADMIN_EMAIL || email.toLowerCase() === currentUser?.email?.toLowerCase())) {
+        toast({
+            title: 'Acción no permitida',
+            description: 'No puedes revocar los permisos al superadministrador o a ti mismo.',
+            variant: 'destructive',
+        });
+        setIsSubmitting(false);
+        setActionToConfirm(null);
+        return;
+    }
+
     const callable = action === 'grant' ? setAdminClaim : revokeAdminClaim;
     const actionText = action === 'grant' ? 'concedido' : 'revocado';
 
@@ -95,7 +109,7 @@ export default function ManageAdminsPage() {
         <CardHeader>
           <CardTitle>Gestionar Administradores</CardTitle>
           <CardDescription>
-            Concede o revoca permisos de administrador a otros usuarios usando su correo electrónico.
+            Concede o revoca permisos de administrador a otros usuarios usando su correo electrónico. El superadministrador no puede ser modificado.
           </CardDescription>
         </CardHeader>
         <CardContent>

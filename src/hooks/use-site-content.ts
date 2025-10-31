@@ -6,7 +6,7 @@ import type { SiteContent, Account, Review, Service, GalleryImage, Ally, BeforeA
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const ADMIN_EMAIL = 'kristiandavid2011@gmail.com';
-const ADMIN_PASSWORD = 'admin123';
+const ADMIN_PASSWORD = 'Karopaz13';
 const SITE_CONTENT_KEY = 'karoPazSiteContent';
 const SESSION_KEY = 'karoPazSession';
 
