@@ -18,7 +18,12 @@ type AlliesSectionProps = {
 export default function AlliesSection({ context }: AlliesSectionProps) {
   const { siteContent, isAdmin, addAlly, deleteAlly, updateContent } = context;
   const [newAllyName, setNewAllyName] = useState('');
-  const content = siteContent!.allies;
+  
+  const content = siteContent?.allies;
+
+  if (!content) {
+    return null; // Or a loading skeleton
+  }
 
   const handleAddAlly = () => {
     if (newAllyName.trim()) {
@@ -49,7 +54,7 @@ export default function AlliesSection({ context }: AlliesSectionProps) {
         
         <AnimateOnScroll delay="0.2s">
           <div className="flex flex-wrap justify-center items-center gap-4 mb-12">
-            {content.list.map(ally => (
+            {content.list && content.list.map(ally => (
               <Button key={ally.id} variant="secondary" size="lg" className="bg-foreground text-background hover:bg-foreground/80 shadow-md">
                 {ally.name}
               </Button>
@@ -65,7 +70,7 @@ export default function AlliesSection({ context }: AlliesSectionProps) {
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
-                  {content.list.map(ally => (
+                  {content.list && content.list.map(ally => (
                     <div key={ally.id} className="flex items-center justify-between bg-background p-2 rounded-md">
                       <span>{ally.name}</span>
                       <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive" onClick={() => deleteAlly(ally.id)}>
