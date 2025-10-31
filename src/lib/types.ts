@@ -1,11 +1,19 @@
 
 
+export interface Notification {
+  id: string;
+  message: string;
+  href: string; // Link to the content, e.g., '#services'
+  createdAt: string; // ISO date string
+}
+
 export interface Account {
   id: string;
   name: string;
   email: string;
   passwordHash: string; // En una aplicación real, nunca almacenes contraseñas en texto plano. Aquí es solo una simulación.
   profilePictureUrl?: string;
+  lastCheckedNotifications?: string; // ISO date string
 }
 
 export interface Review {
@@ -111,4 +119,5 @@ export interface SiteContent {
   };
   reviews: Review[];
   accounts: Account[];
+  notifications: Notification[];
 }

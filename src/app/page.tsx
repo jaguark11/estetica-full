@@ -27,15 +27,22 @@ export default function Home() {
 
   const { siteContent, isLoading, currentUser, isAdmin } = siteContext;
 
-  const memoizedHeader = useMemo(() => (
-    <Header
-      currentUser={currentUser}
-      logout={siteContext.logout}
-      onLogin={() => setAuthModal('login')}
-      onRegister={() => setAuthModal('register')}
-      onEditProfile={() => setIsEditProfileOpen(true)}
-    />
-  ), [currentUser, siteContext.logout]);
+  const memoizedHeader = useMemo(() => {
+    if (isLoading || !siteContent) return null;
+    return (
+      <Header
+        currentUser={currentUser}
+        logout={siteContext.logout}
+        onLogin={() => setAuthModal('login')}
+        onRegister={() => setAuthModal('register')}
+        onEditProfile={() => setIsEditProfileOpen(true)}
+        notificationsContext={{
+          notifications: siteContent.notifications,
+          markNotificationsAsSeen: siteContext.markNotificationsAsSeen,
+        }}
+      />
+    );
+  }, [currentUser, siteContext.logout, isLoading, siteContent, siteContext.markNotificationsAsSeen]);
 
   const memoizedHero = useMemo(() => {
     if (isLoading || !siteContent) return null;

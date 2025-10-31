@@ -17,6 +17,9 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Logo } from "../ui/logo";
 import { ThemeToggle } from "../theme-toggle";
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from "../ui/sheet";
+import { NotificationsBell } from "./notifications-bell";
+import type { useSiteContent } from "@/hooks/use-site-content";
+
 
 type HeaderProps = {
   currentUser: Account | null;
@@ -24,6 +27,10 @@ type HeaderProps = {
   onLogin: () => void;
   onRegister: () => void;
   onEditProfile: () => void;
+  notificationsContext: {
+    notifications: any[];
+    markNotificationsAsSeen: () => void;
+  }
 };
 
 const navLinks = [
@@ -34,7 +41,7 @@ const navLinks = [
   { name: "Contacto", href: "#contact" },
 ];
 
-export default function Header({ currentUser, logout, onLogin, onRegister, onEditProfile }: HeaderProps) {
+export default function Header({ currentUser, logout, onLogin, onRegister, onEditProfile, notificationsContext }: HeaderProps) {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 shadow-sm">
       <div className="container flex h-20 items-center justify-between">
@@ -53,6 +60,13 @@ export default function Header({ currentUser, logout, onLogin, onRegister, onEdi
         </nav>
         <div className="flex items-center gap-2">
            <ThemeToggle />
+           {currentUser && (
+            <NotificationsBell 
+              currentUser={currentUser}
+              notifications={notificationsContext.notifications}
+              markAsSeen={notificationsContext.markNotificationsAsSeen}
+            />
+           )}
           {currentUser ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>

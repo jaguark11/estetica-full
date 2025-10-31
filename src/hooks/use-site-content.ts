@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from 'react';
-import type { SiteContent, Account, Review, Service, GalleryImage, Ally, BeforeAfter, Video } from '@/lib/types';
+import type { SiteContent, Account, Review, Service, GalleryImage, Ally, BeforeAfter, Video, Notification } from '@/lib/types';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const ADMIN_EMAIL = 'kristiandavid2011@gmail.com';
@@ -155,6 +155,7 @@ const defaultContent: SiteContent = {
   },
   reviews: [],
   accounts: [],
+  notifications: [],
 };
 
 const simpleHash = (str: string) => {
@@ -178,7 +179,7 @@ export function useSiteContent() {
       let content: SiteContent;
       if (storedContent) {
         let parsedContent = JSON.parse(storedContent);
-        content = { ...defaultContent, ...parsedContent, hero: parsedContent.hero || defaultContent.hero, about: parsedContent.about || defaultContent.about, services: parsedContent.services || defaultContent.services, gallery: parsedContent.gallery || defaultContent.gallery, videos: parsedContent.videos || defaultContent.videos, cta: parsedContent.cta || defaultContent.cta, allies: parsedContent.allies || defaultContent.allies, beforeAndAfter: parsedContent.beforeAndAfter || defaultContent.beforeAndAfter, contact: parsedContent.contact || defaultContent.contact };
+        content = { ...defaultContent, ...parsedContent, hero: parsedContent.hero || defaultContent.hero, about: parsedContent.about || defaultContent.about, services: parsedContent.services || defaultContent.services, gallery: parsedContent.gallery || defaultContent.gallery, videos: parsedContent.videos || defaultContent.videos, cta: parsedContent.cta || defaultContent.cta, allies: parsedContent.allies || defaultContent.allies, beforeAndAfter: parsedContent.beforeAndAfter || defaultContent.beforeAndAfter, contact: parsedContent.contact || defaultContent.contact, notifications: parsedContent.notifications || [] };
         
         if (!content.allies || typeof content.allies.list === 'undefined' || typeof content.allies.image === 'undefined' || !content.allies.image.alt) {
             content.allies = defaultContent.allies;
@@ -194,7 +195,7 @@ export function useSiteContent() {
           }
         })
       } else {
-        content = { ...defaultContent, accounts: [] };
+        content = { ...defaultContent, accounts: [], notifications: [] };
       }
       
       let adminAccount = content.accounts.find(acc => acc.email === ADMIN_EMAIL);
@@ -268,7 +269,6 @@ export function useSiteContent() {
     const updatedAccount = { ...currentUserAccount, ...data };
     const newAccounts = siteContent.accounts.map(acc => acc.id === updatedAccount.id ? updatedAccount : acc);
 
-    // También actualiza el nombre del autor en las reseñas si el nombre cambió
     let newReviews = siteContent.reviews;
     if (data.name) {
       newReviews = siteContent.reviews.map(review => {
@@ -326,18 +326,45 @@ export function useSiteContent() {
     persistContent(newContent);
   }, [siteContent, isAdmin, persistContent]);
 
-  const addService = useCallback((service: Omit<Service, 'id'>) => {
+  const addNotification = useCallback((message: string, href: string) => {
+    if (!siteContent || !isAdmin) return;
+    const newNotification: Notification = {
+      id: Date.now().toString(),
+      message,
+      href,
+      createdAt: new Date().toISOString(),
+    };
+    // Keep only the last 20 notifications
+    const updatedNotifications = [newNotification, ...siteContent.notifications].slice(0, 20);
+    persistContent({ ...siteContent, notifications: updatedNotifications });
+  }, [siteContent, isAdmin, persistContent]);
+
+  const markNotificationsAsSeen = useCallback(() => {
+    if (!siteContent || !currentUserAccount) return;
+
+    const updatedAccount = { ...currentUserAccount, lastCheckedNotifications: new Date().toISOString() };
+    const newAccounts = siteContent.accounts.map(acc => acc.id === updatedAccount.id ? updatedAccount : acc);
+    persistContent({ ...siteContent, accounts: newAccounts });
+  }, [siteContent, currentUserAccount, persistContent]);
+
+  const addService = useCallback((service: Omit<Service, 'id'>, shouldNotify: boolean) => {
     if (!siteContent || !isAdmin) return;
     const newService = { ...service, id: Date.now().toString() };
     const newServices = [...siteContent.services, newService];
     persistContent({ ...siteContent, services: newServices });
-  }, [siteContent, isAdmin, persistContent]);
+    if(shouldNotify) {
+      addNotification(`Nuevo servicio añadido: ${newService.name}`, '#services');
+    }
+  }, [siteContent, isAdmin, persistContent, addNotification]);
 
-  const updateService = useCallback((updatedService: Service) => {
+  const updateService = useCallback((updatedService: Service, shouldNotify: boolean) => {
     if (!siteContent || !isAdmin) return;
     const newServices = siteContent.services.map(s => s.id === updatedService.id ? updatedService : s);
     persistContent({ ...siteContent, services: newServices });
-  }, [siteContent, isAdmin, persistContent]);
+     if(shouldNotify) {
+      addNotification(`Servicio actualizado: ${updatedService.name}`, '#services');
+    }
+  }, [siteContent, isAdmin, persistContent, addNotification]);
   
   const deleteService = useCallback((serviceId: string) => {
     if (!siteContent || !isAdmin) return;
@@ -364,12 +391,15 @@ export function useSiteContent() {
     persistContent({ ...siteContent, beforeAndAfter: newItems });
   }, [siteContent, isAdmin, persistContent]);
 
-  const addGalleryImage = useCallback((image: Omit<GalleryImage, 'id'>) => {
+  const addGalleryImage = useCallback((image: Omit<GalleryImage, 'id'>, shouldNotify: boolean) => {
     if (!siteContent || !isAdmin) return;
     const newImage = { ...image, id: Date.now().toString() };
     const newGallery = [...siteContent.gallery, newImage];
     persistContent({ ...siteContent, gallery: newGallery });
-  }, [siteContent, isAdmin, persistContent]);
+    if(shouldNotify) {
+      addNotification(`Nueva imagen añadida a la galería`, '#gallery');
+    }
+  }, [siteContent, isAdmin, persistContent, addNotification]);
 
   const updateGalleryImage = useCallback((updatedImage: GalleryImage) => {
     if (!siteContent || !isAdmin) return;
@@ -383,18 +413,24 @@ export function useSiteContent() {
     persistContent({ ...siteContent, gallery: newGallery });
   }, [siteContent, isAdmin, persistContent]);
 
-  const addVideo = useCallback((video: Omit<Video, 'id'>) => {
+  const addVideo = useCallback((video: Omit<Video, 'id'>, shouldNotify: boolean) => {
     if (!siteContent || !isAdmin) return;
     const newVideo = { ...video, id: Date.now().toString() };
     const newVideos = [...siteContent.videos, newVideo];
     persistContent({ ...siteContent, videos: newVideos });
-  }, [siteContent, isAdmin, persistContent]);
+    if(shouldNotify) {
+      addNotification(`Nuevo video añadido: ${newVideo.title}`, '#videos');
+    }
+  }, [siteContent, isAdmin, persistContent, addNotification]);
 
-  const updateVideo = useCallback((updatedVideo: Video) => {
+  const updateVideo = useCallback((updatedVideo: Video, shouldNotify: boolean) => {
     if (!siteContent || !isAdmin) return;
     const newVideos = siteContent.videos.map(v => v.id === updatedVideo.id ? updatedVideo : v);
     persistContent({ ...siteContent, videos: newVideos });
-  }, [siteContent, isAdmin, persistContent]);
+     if(shouldNotify) {
+      addNotification(`Video actualizado: ${updatedVideo.title}`, '#videos');
+    }
+  }, [siteContent, isAdmin, persistContent, addNotification]);
 
   const deleteVideo = useCallback((videoId: string) => {
     if (!siteContent || !isAdmin) return;
@@ -464,5 +500,7 @@ export function useSiteContent() {
     addBeforeAfter,
     updateBeforeAfter,
     deleteBeforeAfter,
+    addNotification,
+    markNotificationsAsSeen,
   };
 }

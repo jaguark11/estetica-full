@@ -37,6 +37,7 @@ import {
 } from "@/components/ui/carousel";
 import { Card, CardContent } from "@/components/ui/card";
 import { SectionTitle } from "../ui/section-title";
+import { Checkbox } from "../ui/checkbox";
 
 type VideosSectionProps = {
   context: ReturnType<typeof useSiteContent>;
@@ -47,6 +48,7 @@ const videoSchema = z.object({
   videoUrl: z.string().url("Debe ser una URL de video válida (p. ej., enlace de inserción de YouTube)."),
   thumbnailUrl: z.string().url("Debe ser una URL de miniatura válida."),
   hint: z.string().optional(),
+  notify: z.boolean().default(false),
 });
 
 export default function VideosSection({ context }: VideosSectionProps) {
@@ -156,9 +158,9 @@ export default function VideosSection({ context }: VideosSectionProps) {
               onSave={(data) => {
                 const fullData = { ...data, hint: data.hint || 'miniatura de video' };
                 if (editingVideo) {
-                  updateVideo({ ...editingVideo, ...fullData });
+                  updateVideo({ ...editingVideo, ...fullData }, data.notify);
                 } else {
-                  addVideo(fullData);
+                  addVideo(fullData, data.notify);
                 }
                 handleCloseForm();
               }}
@@ -226,7 +228,7 @@ function VideoForm({
 }) {
   const form = useForm<z.infer<typeof videoSchema>>({
     resolver: zodResolver(videoSchema),
-    defaultValues: video || { title: "", videoUrl: "", thumbnailUrl: "", hint: "" },
+    defaultValues: video ? {...video, notify: false} : { title: "", videoUrl: "", thumbnailUrl: "", hint: "", notify: false },
   });
 
   return (
@@ -284,6 +286,25 @@ function VideoForm({
             </FormItem>
           )}
         />
+         <FormField
+            control={form.control}
+            name="notify"
+            render={({ field }) => (
+              <FormItem className="flex flex-row items-center space-x-3 space-y-0 rounded-md border p-4">
+                <FormControl>
+                  <Checkbox
+                    checked={field.value}
+                    onCheckedChange={field.onChange}
+                  />
+                </FormControl>
+                <div className="space-y-1 leading-none">
+                  <FormLabel>
+                    Notificar a los usuarios sobre este {video ? 'cambio' : 'nuevo video'}
+                  </FormLabel>
+                </div>
+              </FormItem>
+            )}
+          />
         <div className="flex justify-end pt-4">
           <Button type="submit">{video ? "Guardar Cambios" : "Añadir Video"}</Button>
         </div>

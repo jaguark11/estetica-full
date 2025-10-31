@@ -31,6 +31,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { SectionTitle } from "../ui/section-title";
+import { Checkbox } from "../ui/checkbox";
 
 type ServicesSectionProps = {
   context: ReturnType<typeof useSiteContent>;
@@ -42,6 +43,7 @@ const serviceSchema = z.object({
   description: z.string().min(1, "La descripción es requerida"),
   price: z.string().min(1, "El precio es requerido"),
   image: z.string().url("Se requiere una URL de imagen válida"),
+  notify: z.boolean().default(false),
 });
 
 export default function ServicesSection({ context }: ServicesSectionProps) {
@@ -144,9 +146,9 @@ export default function ServicesSection({ context }: ServicesSectionProps) {
                 service={editingService} 
                 onSave={(data) => {
                     if (editingService) {
-                        updateService({ ...editingService, ...data });
+                        updateService({ ...editingService, ...data }, data.notify);
                     } else {
-                        addService(data);
+                        addService(data, data.notify);
                     }
                     handleCloseForm();
                 }}
@@ -190,7 +192,7 @@ export default function ServicesSection({ context }: ServicesSectionProps) {
 function ServiceForm({ service, onSave, onClose }: { service: Service | null, onSave: (data: z.infer<typeof serviceSchema>) => void, onClose: () => void }) {
     const form = useForm<z.infer<typeof serviceSchema>>({
         resolver: zodResolver(serviceSchema),
-        defaultValues: service || { name: "", shortDescription: "", description: "", price: "", image: "" }
+        defaultValues: service ? {...service, notify: false} : { name: "", shortDescription: "", description: "", price: "", image: "", notify: false }
     });
 
     return (
@@ -211,6 +213,25 @@ function ServiceForm({ service, onSave, onClose }: { service: Service | null, on
                  <FormField control={form.control} name="image" render={({ field }) => (
                     <FormItem><FormLabel>URL de la Imagen</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
                 )}/>
+                 <FormField
+                  control={form.control}
+                  name="notify"
+                  render={({ field }) => (
+                    <FormItem className="flex flex-row items-center space-x-3 space-y-0 rounded-md border p-4">
+                      <FormControl>
+                        <Checkbox
+                          checked={field.value}
+                          onCheckedChange={field.onChange}
+                        />
+                      </FormControl>
+                      <div className="space-y-1 leading-none">
+                        <FormLabel>
+                          Notificar a los usuarios sobre este {service ? 'cambio' : 'nuevo servicio'}
+                        </FormLabel>
+                      </div>
+                    </FormItem>
+                  )}
+                />
                 <div className="flex justify-end gap-2 pt-4">
                     <Button type="button" variant="ghost" onClick={onClose}>Cancelar</Button>
                     <Button type="submit">Guardar</Button>

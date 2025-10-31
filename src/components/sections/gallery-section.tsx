@@ -15,6 +15,7 @@ import { useState } from "react";
 import type { useSiteContent } from "@/hooks/use-site-content";
 import type { GalleryImage } from "@/lib/types";
 import { SectionTitle } from "../ui/section-title";
+import { Checkbox } from "../ui/checkbox";
 
 type GallerySectionProps = {
   context: ReturnType<typeof useSiteContent>;
@@ -24,6 +25,7 @@ const imageSchema = z.object({
     src: z.string().url("Debe ser una URL válida."),
     alt: z.string().min(1, "El texto alternativo es requerido."),
     hint: z.string().optional(),
+    notify: z.boolean().default(false),
 });
 
 export default function GallerySection({ context }: GallerySectionProps) {
@@ -98,7 +100,7 @@ export default function GallerySection({ context }: GallerySectionProps) {
                   if (editingImage) {
                     updateGalleryImage({ ...editingImage, ...data });
                   } else {
-                    addGalleryImage({...data, hint: data.hint || 'imagen personalizada'});
+                    addGalleryImage({...data, hint: data.hint || 'imagen personalizada'}, data.notify);
                   }
                   handleCloseForm();
               }}/>
@@ -127,7 +129,7 @@ export default function GallerySection({ context }: GallerySectionProps) {
 function ImageForm({ image, onSave }: { image: GalleryImage | null, onSave: (data: z.infer<typeof imageSchema>) => void }) {
     const form = useForm<z.infer<typeof imageSchema>>({
         resolver: zodResolver(imageSchema),
-        defaultValues: image || { src: "", alt: "", hint: "" }
+        defaultValues: image ? {...image, notify: false} : { src: "", alt: "", hint: "", notify: false }
     });
 
     return (
@@ -142,6 +144,27 @@ function ImageForm({ image, onSave }: { image: GalleryImage | null, onSave: (dat
                 <FormField control={form.control} name="hint" render={({ field }) => (
                     <FormItem><FormLabel>Pista para IA (opcional, 1-2 palabras)</FormLabel><FormControl><Input placeholder="diseño de interiores" {...field} /></FormControl><FormMessage /></FormItem>
                 )}/>
+                {!image && (
+                  <FormField
+                    control={form.control}
+                    name="notify"
+                    render={({ field }) => (
+                      <FormItem className="flex flex-row items-center space-x-3 space-y-0 rounded-md border p-4">
+                        <FormControl>
+                          <Checkbox
+                            checked={field.value}
+                            onCheckedChange={field.onChange}
+                          />
+                        </FormControl>
+                        <div className="space-y-1 leading-none">
+                          <FormLabel>
+                            Notificar a los usuarios sobre esta nueva imagen
+                          </FormLabel>
+                        </div>
+                      </FormItem>
+                    )}
+                  />
+                )}
                 <div className="flex justify-end pt-4">
                     <Button type="submit">{image ? "Guardar Cambios" : "Añadir Imagen"}</Button>
                 </div>
