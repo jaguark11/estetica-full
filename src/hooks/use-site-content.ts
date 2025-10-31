@@ -200,6 +200,12 @@ export function useSiteContent() {
     persistContent({ ...siteContent, gallery: newGallery });
   }, [siteContent, isAdmin, persistContent]);
 
+  const updateGalleryImage = useCallback((updatedImage: GalleryImage) => {
+    if (!siteContent || !isAdmin) return;
+    const newGallery = siteContent.gallery.map(img => img.id === updatedImage.id ? updatedImage : img);
+    persistContent({ ...siteContent, gallery: newGallery });
+  }, [siteContent, isAdmin, persistContent]);
+
   const deleteGalleryImage = useCallback((imageId: string) => {
     if (!siteContent || !isAdmin) return;
     const newGallery = siteContent.gallery.filter(img => img.id !== imageId);
@@ -240,6 +246,7 @@ export function useSiteContent() {
     updateService,
     deleteService,
     addGalleryImage,
+    updateGalleryImage,
     deleteGalleryImage,
     addReview,
     deleteReview

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { AnimateOnScroll } from "@/components/animate-on-scroll";
 import { Button } from "@/components/ui/button";
-import { Plus, Trash } from "lucide-react";
+import { Plus, Trash, Edit } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { useForm } from "react-hook-form";
@@ -12,6 +12,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useState } from "react";
 import type { useSiteContent } from "@/hooks/use-site-content";
+import type { GalleryImage } from "@/lib/types";
 
 type GallerySectionProps = {
   context: ReturnType<typeof useSiteContent>;
@@ -24,8 +25,19 @@ const imageSchema = z.object({
 });
 
 export default function GallerySection({ context }: GallerySectionProps) {
-  const { siteContent, isAdmin, addGalleryImage, deleteGalleryImage } = context;
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const { siteContent, isAdmin, addGalleryImage, deleteGalleryImage, updateGalleryImage } = context;
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [editingImage, setEditingImage] = useState<GalleryImage | null>(null);
+
+  const handleOpenForm = (image: GalleryImage | null = null) => {
+    setEditingImage(image);
+    setIsFormOpen(true);
+  };
+
+  const handleCloseForm = () => {
+    setEditingImage(null);
+    setIsFormOpen(false);
+  };
 
   return (
     <section id="gallery">
@@ -48,8 +60,11 @@ export default function GallerySection({ context }: GallerySectionProps) {
                     data-ai-hint={image.hint}
                 />
                 {isAdmin && (
-                    <div className="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                        <Button variant="destructive" size="icon" onClick={() => deleteGalleryImage(image.id)}>
+                    <div className="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity gap-2">
+                        <Button variant="secondary" size="icon" className="h-9 w-9" onClick={() => handleOpenForm(image)}>
+                            <Edit className="h-4 w-4" />
+                        </Button>
+                        <Button variant="destructive" size="icon" className="h-9 w-9" onClick={() => deleteGalleryImage(image.id)}>
                             <Trash className="h-5 w-5" />
                         </Button>
                     </div>
@@ -61,32 +76,39 @@ export default function GallerySection({ context }: GallerySectionProps) {
 
       {isAdmin && (
         <div className="text-center mt-12">
-          <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-            <DialogTrigger asChild>
-              <Button>
-                <Plus className="mr-2 h-4 w-4" /> Add Image
-              </Button>
-            </DialogTrigger>
+           <Button onClick={() => handleOpenForm()}>
+              <Plus className="mr-2 h-4 w-4" /> Add Image
+            </Button>
+        </div>
+      )}
+
+      {isAdmin && (
+        <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>Add New Image</DialogTitle>
+                <DialogTitle>{editingImage ? "Edit Image" : "Add New Image"}</DialogTitle>
               </DialogHeader>
-              <ImageForm onSave={(data) => {
-                  addGalleryImage({...data, hint: data.hint || 'custom image'});
-                  setIsDialogOpen(false);
+              <ImageForm 
+                image={editingImage}
+                onSave={(data) => {
+                  if (editingImage) {
+                    updateGalleryImage({ ...editingImage, ...data });
+                  } else {
+                    addGalleryImage({...data, hint: data.hint || 'custom image'});
+                  }
+                  handleCloseForm();
               }}/>
             </DialogContent>
-          </Dialog>
-        </div>
+        </Dialog>
       )}
     </section>
   );
 }
 
-function ImageForm({ onSave }: { onSave: (data: z.infer<typeof imageSchema>) => void }) {
+function ImageForm({ image, onSave }: { image: GalleryImage | null, onSave: (data: z.infer<typeof imageSchema>) => void }) {
     const form = useForm<z.infer<typeof imageSchema>>({
         resolver: zodResolver(imageSchema),
-        defaultValues: { src: "", alt: "", hint: "" }
+        defaultValues: image || { src: "", alt: "", hint: "" }
     });
 
     return (
@@ -102,7 +124,7 @@ function ImageForm({ onSave }: { onSave: (data: z.infer<typeof imageSchema>) => 
                     <FormItem><FormLabel>AI Hint (optional, 1-2 words)</FormLabel><FormControl><Input placeholder="interior design" {...field} /></FormControl><FormMessage /></FormItem>
                 )}/>
                 <div className="flex justify-end pt-4">
-                    <Button type="submit">Add Image</Button>
+                    <Button type="submit">{image ? "Save Changes" : "Add Image"}</Button>
                 </div>
             </form>
         </Form>
