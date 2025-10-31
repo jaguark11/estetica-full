@@ -1,3 +1,4 @@
+
 import { Instagram, Facebook, MessageCircle, Phone, Mail, MapPin, LifeBuoy } from 'lucide-react';
 import Link from 'next/link';
 import { Logo } from '../ui/logo';
@@ -100,6 +101,7 @@ export default function Footer({ contactInfo, isAdmin, updateContent }: FooterPr
         </div>
         <div className="border-t mt-12 pt-6 text-center text-sm text-muted-foreground">
           <p>&copy; {currentYear} KaroPaz. Todos los derechos reservados.</p>
+          <p className="mt-2 italic">KristianCreator</p>
         </div>
       </div>
     </footer>
