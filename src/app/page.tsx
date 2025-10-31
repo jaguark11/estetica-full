@@ -47,26 +47,38 @@ export default function Home() {
     <div className="flex flex-col min-h-screen">
       {memoizedHeader}
 
-      <Logo className="hidden lg:block fixed top-1/2 -translate-y-1/2 left-8 w-40 h-auto text-primary/20 -rotate-90" />
-      <Logo className="hidden lg:block fixed top-1/2 -translate-y-1/2 right-8 w-40 h-auto text-primary/20 rotate-90" />
+      <div className="hidden lg:block fixed top-1/2 -translate-y-1/2 left-8 w-40 h-auto text-primary/20 -rotate-90">
+        <Logo className="w-full h-auto" />
+      </div>
+       <div className="hidden lg:block fixed top-1/2 -translate-y-1/2 right-8 w-40 h-auto text-primary/20 rotate-90">
+        <Logo className="w-full h-auto" />
+      </div>
       
       <main className="flex-grow">
         <HeroSection content={siteContent.hero} isAdmin={isAdmin} updateContent={siteContext.updateContent} />
         <div className="container mx-auto px-4 py-16 sm:py-24 space-y-20 sm:space-y-32 relative z-10">
           <AboutSection content={siteContent.about} isAdmin={isAdmin} updateContent={siteContext.updateContent} />
-          <Logo className="w-80 mx-auto text-primary/50" />
+          <div className="w-80 mx-auto text-primary/50">
+            <Logo className="w-full h-auto" />
+          </div>
           <ServicesSection context={siteContext} />
           <BeforeAfterSection context={siteContext} />
-          <Logo className="w-80 mx-auto text-primary/50" />
+          <div className="w-80 mx-auto text-primary/50">
+             <Logo className="w-full h-auto" />
+          </div>
           <GallerySection context={siteContext} />
           <VideosSection context={siteContext} />
-          <Logo className="w-80 mx-auto text-primary/50" />
+          <div className="w-80 mx-auto text-primary/50">
+             <Logo className="w-full h-auto" />
+          </div>
           <CtaSection content={siteContent.cta} isAdmin={isAdmin} updateContent={siteContext.updateContent} />
           <ReviewsSection 
             context={siteContext} 
             onLoginRequest={() => setAuthModal('login')}
           />
-          <Logo className="w-80 mx-auto text-primary/50" />
+          <div className="w-80 mx-auto text-primary/50">
+             <Logo className="w-full h-auto" />
+          </div>
           <AlliesSection context={siteContext} />
         </div>
       </main>
