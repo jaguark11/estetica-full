@@ -41,11 +41,17 @@ const nextConfig: NextConfig = {
         pathname: '/**',
       },
       {
-        protocol: 'https',
+        protocol: 'https,"',
         hostname: 'jaguark11.github.io',
         port: '',
         pathname: '/**',
-      }
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.clinicadual.es',
+        port: '',
+        pathname: '/**',
+      },
     ],
   },
 };
