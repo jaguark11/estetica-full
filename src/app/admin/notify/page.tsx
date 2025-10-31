@@ -15,7 +15,8 @@ import { getFunctions, httpsCallable } from 'firebase/functions';
 import { app } from '@/lib/firebase'; // Asegúrate que tu archivo de config exporta 'app'
 import { useSiteContent } from '@/hooks/use-site-content';
 import { useRouter } from 'next/navigation';
-import { Loader2 } from 'lucide-react';
+import { Loader2, AlertTriangle } from 'lucide-react';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 const functions = getFunctions(app);
 const notifyUsers = httpsCallable(functions, 'notifyUsers');
@@ -52,10 +53,16 @@ export default function NotifyAdminPage() {
       const result = await notifyUsers(data);
       const resultData = result.data as { count: number; errors: any[] };
       
+      let description = `${resultData.count} usuarios han sido notificados en la campanita.`;
+      if (resultData.errors.length > 0) {
+        description += ` Se encontraron ${resultData.errors.length} errores al procesar los correos. Revisa los logs de la Cloud Function.`;
+      }
+      
       toast({
-        title: '¡Notificaciones Enviadas!',
-        description: `${resultData.count} usuarios han sido notificados. Errores: ${resultData.errors.length}`,
-        variant: 'default',
+        title: '¡Proceso Completado!',
+        description: description,
+        variant: resultData.errors.length > 0 ? 'default' : 'default', // Could be different
+        duration: 9000,
       });
       form.reset();
 
@@ -97,6 +104,14 @@ export default function NotifyAdminPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
+          <Alert className="mb-6 border-yellow-500/50 text-yellow-700 dark:border-yellow-500/50 dark:text-yellow-400 [&>svg]:text-yellow-600 dark:[&>svg]:text-yellow-400">
+            <AlertTriangle className="h-4 w-4" />
+            <AlertTitle>Configuración de Correo Requerida</AlertTitle>
+            <AlertDescription>
+              La función de envío de correos masivos depende de la extensión <strong>Trigger Email</strong> de Firebase. Si no está instalada y configurada, las notificaciones solo se enviarán a la campanita del sitio.
+            </AlertDescription>
+          </Alert>
+
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
               <FormField
