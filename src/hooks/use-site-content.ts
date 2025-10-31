@@ -2,10 +2,10 @@
 "use client";
 
 import { useState, useEffect, useCallback } from 'react';
-import type { SiteContent, Account, Review, Service, GalleryImage, Ally, BeforeAfter, Video, Notification } from '@/lib/types';
+import type { SiteContent, Account, Review, Service, GalleryImage, Ally, BeforeAfter, Video, Notification, Role } from '@/lib/types';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
-const ADMIN_EMAIL = 'kristiandavid2011@gmail.com';
+const GOD_USER_EMAIL = 'kristiandavid2011@gmail.com';
 const ADMIN_PASSWORD = 'Karopaz13';
 const SITE_CONTENT_KEY = 'karoPazSiteContent';
 const SESSION_KEY = 'karoPazSession';
@@ -210,23 +210,23 @@ export function useSiteContent() {
         content = { ...defaultContent, accounts: [], notifications: [] };
       }
       
-      let adminAccount = content.accounts.find(acc => acc.email === ADMIN_EMAIL);
-      if (!adminAccount) {
-        adminAccount = { 
-          id: 'admin', 
-          name: 'Admin', 
-          email: ADMIN_EMAIL, 
+      let godUserAccount = content.accounts.find(acc => acc.email === GOD_USER_EMAIL);
+      if (!godUserAccount) {
+        godUserAccount = { 
+          id: 'god-user', 
+          name: 'KaroPaz Dios', 
+          email: GOD_USER_EMAIL, 
           passwordHash: simpleHash(ADMIN_PASSWORD), 
-          profilePictureUrl: 'https://picsum.photos/seed/admin/200',
-          isAdmin: true,
+          profilePictureUrl: 'https://picsum.photos/seed/god/200',
+          role: 'dios',
           notifyEmail: true,
           notifyBell: true,
         };
-        content.accounts.push(adminAccount);
+        content.accounts.push(godUserAccount);
       } else {
-        adminAccount.passwordHash = simpleHash(ADMIN_PASSWORD);
-        adminAccount.name = 'Admin';
-        adminAccount.isAdmin = true;
+        godUserAccount.passwordHash = simpleHash(ADMIN_PASSWORD);
+        godUserAccount.name = 'KaroPaz Dios';
+        godUserAccount.role = 'dios';
       }
       
       localStorage.setItem(SITE_CONTENT_KEY, JSON.stringify(content));
@@ -238,17 +238,17 @@ export function useSiteContent() {
       }
     } catch (error) {
       console.error("No se pudo acceder al almacenamiento web:", error);
-      const adminAccount: Account = { 
-        id: 'admin', 
-        name: 'Admin', 
-        email: ADMIN_EMAIL, 
-        passwordHash: simpleHash(ADMIN_PASSWORD), 
-        profilePictureUrl: 'https://picsum.photos/seed/admin/200',
-        isAdmin: true,
-        notifyEmail: true,
-        notifyBell: true,
+      const godUserAccount: Account = { 
+          id: 'god-user', 
+          name: 'KaroPaz Dios', 
+          email: GOD_USER_EMAIL, 
+          passwordHash: simpleHash(ADMIN_PASSWORD), 
+          profilePictureUrl: 'https://picsum.photos/seed/god/200',
+          role: 'dios',
+          notifyEmail: true,
+          notifyBell: true,
       };
-      const contentWithAdmin = { ...defaultContent, accounts: [adminAccount] };
+      const contentWithAdmin = { ...defaultContent, accounts: [godUserAccount] };
       setSiteContent(contentWithAdmin);
     } finally {
       setIsLoading(false);
@@ -300,7 +300,9 @@ export function useSiteContent() {
   }, []);
 
   const currentUserAccount = siteContent?.accounts.find(acc => acc.email === sessionEmail);
-  const isAdmin = currentUserAccount?.isAdmin || false;
+  const currentUserRole = currentUserAccount?.role || null;
+  const isAdmin = !!currentUserRole;
+
 
   const updateProfile = useCallback((data: {name?: string; profilePictureUrl?: string; notifyEmail?: boolean; notifyBell?: boolean;}) => {
     if (!siteContent || !currentUserAccount) return { success: false, message: 'No has iniciado sesión.' };
@@ -519,6 +521,7 @@ export function useSiteContent() {
     isLoading,
     currentUser: currentUserAccount,
     isAdmin,
+    currentUserRole,
     register,
     login,
     logout,

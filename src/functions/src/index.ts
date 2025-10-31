@@ -1,13 +1,11 @@
 
 import * as functions from "firebase-functions";
 import * as admin from "firebase-admin";
-// import { Resend } from "resend";
 
 admin.initializeApp();
 
 const db = admin.firestore();
-// const resend = new Resend(functions.config().resend.api_key); // Para Opción B
-const SUPER_ADMIN_EMAIL = "kristiandavid2011@gmail.com";
+const GOD_USER_EMAIL = "kristiandavid2011@gmail.com";
 
 
 interface NotificationData {
@@ -17,37 +15,19 @@ interface NotificationData {
   url: string;
 }
 
-/**
- * Cloud Function para notificar a los usuarios sobre nuevo contenido.
- * - Verifica que el llamador sea un administrador.
- * - Obtiene los usuarios que han optado por recibir notificaciones.
- * - Crea documentos en la colección `/mail` para la extensión Trigger Email.
- * - Crea notificaciones en la subcolección `notifications` de cada usuario.
- */
 export const notifyUsers = functions.https.onCall(async (data: NotificationData, context) => {
-  // 1. Verificación de Autenticación y Rol de Admin
   if (!context.auth) {
-    throw new functions.https.HttpsError(
-      "unauthenticated",
-      "La función debe ser llamada por un usuario autenticado.",
-    );
+    throw new functions.https.HttpsError("unauthenticated", "La función debe ser llamada por un usuario autenticado.");
   }
 
-  const callerUid = context.auth.uid;
-  const callerUser = await admin.auth().getUser(callerUid);
-  if (callerUser.customClaims?.admin !== true) {
-    throw new functions.https.HttpsError(
-      "permission-denied",
-      "La función solo puede ser llamada por un administrador.",
-    );
+  const caller = await admin.auth().getUser(context.auth.uid);
+  if (!caller.customClaims?.role) {
+     throw new functions.https.HttpsError("permission-denied", "La función solo puede ser llamada por un administrador.");
   }
 
   const {title, excerpt, url, contentId} = data;
   if (!title || !excerpt || !url || !contentId) {
-    throw new functions.https.HttpsError(
-      "invalid-argument",
-      "Faltan datos requeridos (title, excerpt, url, contentId).",
-    );
+    throw new functions.https.HttpsError("invalid-argument", "Faltan datos requeridos (title, excerpt, url, contentId).");
   }
 
   const notificationPayload = {
@@ -62,7 +42,6 @@ export const notifyUsers = functions.https.onCall(async (data: NotificationData,
   let processedUsers = 0;
   const errorDetails: {uid: string; error: string}[] = [];
 
-  // 2. Obtener usuarios y procesar en lotes
   const usersSnapshot = await db.collection("users").get();
   const allUsers = usersSnapshot.docs.map((doc) => ({id: doc.id, ...doc.data()}));
 
@@ -81,13 +60,11 @@ export const notifyUsers = functions.https.onCall(async (data: NotificationData,
         continue;
       }
 
-      // 3. Crear notificación en la campanita
       if (user.notifyBell === true) {
         const notifRef = db.collection("users").doc(user.id).collection("notifications").doc();
         notificationBatch.set(notifRef, notificationPayload);
       }
 
-      // 4. Preparar documento para envío de correo
       if (user.notifyEmail === true) {
         const mailRef = db.collection("mail").doc();
         mailBatch.set(mailRef, {
@@ -130,8 +107,6 @@ export const notifyUsers = functions.https.onCall(async (data: NotificationData,
       } catch (error: any) {
         console.error("Error al procesar lote de correos. ¿Está la extensión Trigger Email instalada y configurada?", error);
         errorDetails.push({uid: "mail_batch_error", error: "Error al crear lote de correos. Es probable que la extensión Trigger Email no esté instalada o configurada correctamente."});
-        // Este error puede ser un "internal" si la extensión no está configurada.
-        // No se lanza una HttpsError para permitir que el resto del proceso finalice.
       }
     }
   }
@@ -146,67 +121,59 @@ export const notifyUsers = functions.https.onCall(async (data: NotificationData,
   };
 });
 
-
 /**
- * Concede permisos de administrador a un usuario por su email.
- * Solo puede ser ejecutada por el Súper Administrador.
+ * Concede o revoca roles a un usuario.
+ * Jerarquía: dios > superadmin > admin
  */
-export const setAdminClaim = functions.https.onCall(async (data, context) => {
-  const callerEmail = context.auth?.token.email;
-  if (callerEmail !== SUPER_ADMIN_EMAIL) {
-    throw new functions.https.HttpsError(
-      "permission-denied",
-      "Solo el súper administrador puede realizar esta acción.",
-    );
+export const setUserRole = functions.https.onCall(async (data, context) => {
+  if (!context.auth) {
+    throw new functions.https.HttpsError("unauthenticated", "La función debe ser llamada por un usuario autenticado.");
   }
 
-  const { email } = data;
+  const caller = await admin.auth().getUser(context.auth.uid);
+  const callerRole = caller.customClaims?.role;
+
+  const { email, role } = data; // role puede ser 'superadmin', 'admin', o null
+
   if (!email) {
     throw new functions.https.HttpsError("invalid-argument", "El email es requerido.");
   }
 
-  try {
-    const user = await admin.auth().getUserByEmail(email);
-    await admin.auth().setCustomUserClaims(user.uid, { admin: true });
-    return { message: `Permisos de administrador concedidos a ${email}.` };
-  } catch (error: any) {
-    console.error("Error al asignar claim de admin:", error);
-    throw new functions.https.HttpsError("internal", error.message);
-  }
-});
-
-/**
- * Revoca los permisos de administrador de un usuario por su email.
- * Solo puede ser ejecutada por el Súper Administrador.
- */
-export const revokeAdminClaim = functions.https.onCall(async (data, context) => {
-  const callerEmail = context.auth?.token.email;
-  if (callerEmail !== SUPER_ADMIN_EMAIL) {
-    throw new functions.https.HttpsError(
-      "permission-denied",
-      "Solo el súper administrador puede realizar esta acción.",
-    );
+  if (email.toLowerCase() === GOD_USER_EMAIL) {
+    throw new functions.https.HttpsError("permission-denied", "No se pueden modificar los permisos del usuario Maestro.");
   }
 
-  const { email } = data;
-  if (!email) {
-    throw new functions.https.HttpsError("invalid-argument", "El email es requerido.");
+  // Lógica de permisos
+  if (callerRole === "dios") {
+    // Dios puede hacer de todo (excepto modificarse a sí mismo)
+  } else if (callerRole === "superadmin") {
+    if (role === "superadmin") {
+      throw new functions.https.HttpsError("permission-denied", "Los Superadministradores no pueden crear otros Superadministradores.");
+    }
+    // Superadmin puede gestionar admins
+  } else {
+    throw new functions.https.HttpsError("permission-denied", "No tienes permisos para gestionar roles.");
   }
-  
-  if (email.toLowerCase() === SUPER_ADMIN_EMAIL) {
-    throw new functions.https.HttpsError(
-      "failed-precondition",
-      "No se pueden revocar los permisos del superadministrador.",
-    );
-  }
+
 
   try {
-    const user = await admin.auth().getUserByEmail(email);
-    // Establece los claims a null o a un objeto vacío para removerlos.
-    await admin.auth().setCustomUserClaims(user.uid, { admin: false });
-    return { message: `Permisos de administrador revocados para ${email}.` };
+    const userToModify = await admin.auth().getUserByEmail(email);
+    
+    // Un superadmin no puede modificar a otro superadmin
+    if(callerRole === "superadmin" && userToModify.customClaims?.role === 'superadmin') {
+         throw new functions.https.HttpsError("permission-denied", "Un Superadministrador no puede modificar a otro Superadministrador.");
+    }
+
+    await admin.auth().setCustomUserClaims(userToModify.uid, { role: role });
+    
+    const roleName = role ? `"${role}"` : "ninguno (usuario estándar)";
+    return { message: `Rol de ${email} establecido a ${roleName}.` };
+
   } catch (error: any) {
-    console.error("Error al revocar claim de admin:", error);
-    throw new functions.https.HttpsError("internal", error.message);
+    console.error("Error al establecer rol de usuario:", error);
+    if (error.code === 'auth/user-not-found') {
+      throw new functions.https.HttpsError("not-found", `No se encontró ningún usuario con el correo ${email}.`);
+    }
+    throw new functions.https.HttpsError("internal", "Ocurrió un error interno al establecer el rol.");
   }
 });

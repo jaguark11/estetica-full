@@ -25,13 +25,14 @@ export default function Home() {
   const [authModal, setAuthModal] = useState<'login' | 'register' | null>(null);
   const [isEditProfileOpen, setIsEditProfileOpen] = useState(false);
 
-  const { siteContent, isLoading, currentUser, isAdmin } = siteContext;
+  const { siteContent, isLoading, currentUser, isAdmin, currentUserRole } = siteContext;
 
   const memoizedHeader = useMemo(() => {
     if (isLoading || !siteContent) return null;
     return (
       <Header
         currentUser={currentUser}
+        currentUserRole={currentUserRole}
         logout={siteContext.logout}
         onLogin={() => setAuthModal('login')}
         onRegister={() => setAuthModal('register')}
@@ -42,7 +43,7 @@ export default function Home() {
         }}
       />
     );
-  }, [currentUser, siteContext.logout, isLoading, siteContent, siteContext.markNotificationsAsSeen]);
+  }, [currentUser, currentUserRole, siteContext.logout, isLoading, siteContent, siteContext.markNotificationsAsSeen]);
 
   const memoizedHero = useMemo(() => {
     if (isLoading || !siteContent) return null;

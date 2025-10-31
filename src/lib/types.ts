@@ -1,5 +1,7 @@
 
 
+export type Role = 'dios' | 'superadmin' | 'admin';
+
 export interface Notification {
   id: string;
   type: 'new_content' | 'general';
@@ -21,8 +23,8 @@ export interface Account {
   // Preferencias de notificación
   notifyEmail: boolean;
   notifyBell: boolean;
-  // Rol de admin
-  isAdmin?: boolean;
+  // Rol
+  role?: Role;
 }
 
 export interface Review {

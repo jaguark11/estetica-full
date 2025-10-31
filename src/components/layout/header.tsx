@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { LogOut, User, Edit, Menu, Shield, UserCog } from "lucide-react";
+import { LogOut, User, Edit, Menu, Shield, UserCog, Crown } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -12,7 +12,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import type { Account } from "@/lib/types";
+import type { Account, Role } from "@/lib/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Logo } from "../ui/logo";
 import { ThemeToggle } from "../theme-toggle";
@@ -23,6 +23,7 @@ import type { useSiteContent } from "@/hooks/use-site-content";
 
 type HeaderProps = {
   currentUser: Account | null;
+  currentUserRole: Role | null;
   logout: () => void;
   onLogin: () => void;
   onRegister: () => void;
@@ -41,10 +42,18 @@ const navLinks = [
   { name: "Contacto", href: "#contact" },
 ];
 
-const SUPER_ADMIN_EMAIL = "kristiandavid2011@gmail.com";
+export default function Header({ currentUser, currentUserRole, logout, onLogin, onRegister, onEditProfile, notificationsContext }: HeaderProps) {
+  const isAdmin = currentUserRole === 'admin' || currentUserRole === 'superadmin' || currentUserRole === 'dios';
+  const canManageAdmins = currentUserRole === 'dios' || currentUserRole === 'superadmin';
 
-export default function Header({ currentUser, logout, onLogin, onRegister, onEditProfile, notificationsContext }: HeaderProps) {
-  const isSuperAdmin = currentUser?.email === SUPER_ADMIN_EMAIL;
+  const getRoleName = (role: Role | null) => {
+    switch (role) {
+      case 'dios': return 'Dios';
+      case 'superadmin': return 'Superadmin';
+      case 'admin': return 'Admin';
+      default: return 'Usuario';
+    }
+  }
   
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 shadow-sm">
@@ -89,6 +98,9 @@ export default function Header({ currentUser, logout, onLogin, onRegister, onEdi
                     <p className="text-xs leading-none text-muted-foreground truncate">
                       {currentUser.email}
                     </p>
+                     <p className="text-xs leading-none text-primary font-semibold pt-1">
+                      {getRoleName(currentUserRole)}
+                    </p>
                   </div>
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
@@ -96,7 +108,7 @@ export default function Header({ currentUser, logout, onLogin, onRegister, onEdi
                   <Edit className="mr-2 h-4 w-4" />
                   <span>Editar Perfil</span>
                 </DropdownMenuItem>
-                 {currentUser.isAdmin && (
+                 {isAdmin && (
                    <>
                     <DropdownMenuItem asChild>
                       <Link href="/admin/notify">
@@ -104,11 +116,11 @@ export default function Header({ currentUser, logout, onLogin, onRegister, onEdi
                         <span>Notificar Usuarios</span>
                       </Link>
                     </DropdownMenuItem>
-                    {isSuperAdmin && (
+                    {canManageAdmins && (
                       <DropdownMenuItem asChild>
                         <Link href="/admin/manage-admins">
-                          <UserCog className="mr-2 h-4 w-4" />
-                          <span>Gestionar Admins</span>
+                          {currentUserRole === 'dios' ? <Crown className="mr-2 h-4 w-4 text-yellow-500" /> : <UserCog className="mr-2 h-4 w-4" />}
+                          <span>Gestionar Permisos</span>
                         </Link>
                       </DropdownMenuItem>
                     )}
