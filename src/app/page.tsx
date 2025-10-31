@@ -4,13 +4,13 @@
 
 import { useSiteContent } from '@/hooks/use-site-content';
 import { Skeleton } from '@/components/ui/skeleton';
-import Header from '@/components/layout/header';
-import Footer from '@/components/layout/footer';
 import { AuthModals } from '@/components/auth/auth-modals';
 import { EditProfileModal } from '@/components/auth/edit-profile-modal';
-import { useState, useMemo } from 'react';
+import { useState, useMemo, memo } from 'react';
 import dynamic from 'next/dynamic';
 import { Logo } from '@/components/ui/logo';
+import Header from '@/components/layout/header';
+import Footer from '@/components/layout/footer';
 
 const HeroSection = dynamic(() => import('@/components/sections/hero-section'));
 const ServicesSection = dynamic(() => import('@/components/sections/services-section'));
@@ -20,6 +20,11 @@ const VideosSection = dynamic(() => import('@/components/sections/videos-section
 const ReviewsSection = dynamic(() => import('@/components/sections/reviews-section'));
 const CtaSection = dynamic(() => import('@/components/sections/cta-section'));
 const AlliesSection = dynamic(() => import('@/components/sections/allies-section'));
+
+const MemoizedHero = memo(HeroSection);
+const MemoizedCta = memo(CtaSection);
+const MemoizedFooter = memo(Footer);
+
 
 export default function Home() {
   const siteContext = useSiteContent();
@@ -54,7 +59,7 @@ export default function Home() {
       </div>
       
       <main className="flex-grow">
-        <HeroSection content={siteContent.hero} isAdmin={isAdmin} updateContent={siteContext.updateContent} />
+        <MemoizedHero content={siteContent.hero} isAdmin={isAdmin} updateContent={siteContext.updateContent} />
         <div className="container mx-auto px-4 py-16 sm:py-24 space-y-20 sm:space-y-32 relative z-10">
           <div className="w-80 mx-auto text-primary/50">
             <Logo className="w-full h-auto" />
@@ -69,7 +74,7 @@ export default function Home() {
           <div className="w-80 mx-auto text-primary/50">
              <Logo className="w-full h-auto" />
           </div>
-          <CtaSection content={siteContent.cta} isAdmin={isAdmin} updateContent={siteContext.updateContent} />
+          <MemoizedCta content={siteContent.cta} isAdmin={isAdmin} updateContent={siteContext.updateContent} />
           <ReviewsSection 
             context={siteContext} 
             onLoginRequest={() => setAuthModal('login')}
@@ -80,7 +85,7 @@ export default function Home() {
           <AlliesSection context={siteContext} />
         </div>
       </main>
-      <Footer />
+      <MemoizedFooter />
       <AuthModals
         modal={authModal}
         setModal={setAuthModal}

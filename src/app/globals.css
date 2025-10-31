@@ -138,15 +138,12 @@
 @keyframes float-bubble {
   0% {
     transform: translateY(0px);
-    box-shadow: 0 5px 15px 0px rgba(0,0,0,0.3);
   }
   50% {
     transform: translateY(-10px);
-    box-shadow: 0 15px 15px 0px rgba(0,0,0,0.1);
   }
   100% {
     transform: translateY(0px);
-    box-shadow: 0 5px 15px 0px rgba(0,0,0,0.3);
   }
 }
 

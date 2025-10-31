@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -90,6 +91,7 @@ export default function ServicesSection({ context }: ServicesSectionProps) {
                       src={service.image}
                       alt={service.name}
                       fill
+                      loading="lazy"
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />

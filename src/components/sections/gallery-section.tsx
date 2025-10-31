@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -56,6 +57,7 @@ export default function GallerySection({ context }: GallerySectionProps) {
                     alt={image.alt}
                     width={600}
                     height={800}
+                    loading="lazy"
                     className="w-full h-auto object-cover"
                     data-ai-hint={image.hint}
                 />

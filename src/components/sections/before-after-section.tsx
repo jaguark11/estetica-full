@@ -77,6 +77,7 @@ export default function BeforeAfterSection({ context }: BeforeAfterSectionProps)
                           alt={item.beforeImage.alt}
                           width={400}
                           height={400}
+                          loading="lazy"
                           className="object-cover w-full aspect-square rounded-md"
                           data-ai-hint={item.beforeImage.hint}
                         />
@@ -88,6 +89,7 @@ export default function BeforeAfterSection({ context }: BeforeAfterSectionProps)
                           alt={item.afterImage.alt}
                           width={400}
                           height={400}
+                          loading="lazy"
                           className="object-cover w-full aspect-square rounded-md"
                           data-ai-hint={item.afterImage.hint}
                         />
