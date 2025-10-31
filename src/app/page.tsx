@@ -1,3 +1,86 @@
+"use client";
+
+import { useSiteContent } from '@/hooks/use-site-content';
+import { Skeleton } from '@/components/ui/skeleton';
+import Header from '@/components/layout/header';
+import Footer from '@/components/layout/footer';
+import HeroSection from '@/components/sections/hero-section';
+import AboutSection from '@/components/sections/about-section';
+import ServicesSection from '@/components/sections/services-section';
+import GallerySection from '@/components/sections/gallery-section';
+import ReviewsSection from '@/components/sections/reviews-section';
+import { AuthModals } from '@/components/auth/auth-modals';
+import { useState } from 'react';
+
 export default function Home() {
-  return <></>;
+  const siteContext = useSiteContent();
+  const [authModal, setAuthModal] = useState<'login' | 'register' | null>(null);
+
+  if (siteContext.isLoading || !siteContext.siteContent) {
+    return <LoadingSkeleton />;
+  }
+
+  const { siteContent } = siteContext;
+
+  return (
+    <div className="flex flex-col min-h-screen">
+      <Header
+        currentUser={siteContext.currentUser}
+        logout={siteContext.logout}
+        onLogin={() => setAuthModal('login')}
+        onRegister={() => setAuthModal('register')}
+      />
+      <main className="flex-grow">
+        <HeroSection content={siteContent.hero} isAdmin={siteContext.isAdmin} updateContent={siteContext.updateContent} />
+        <div className="container mx-auto px-4 py-16 sm:py-24 space-y-20 sm:space-y-32">
+          <AboutSection content={siteContent.about} isAdmin={siteContext.isAdmin} updateContent={siteContext.updateContent} />
+          <ServicesSection context={siteContext} />
+          <GallerySection context={siteContext} />
+          <ReviewsSection context={siteContext} />
+        </div>
+      </main>
+      <Footer />
+      <AuthModals
+        modal={authModal}
+        setModal={setAuthModal}
+        login={siteContext.login}
+        register={siteContext.register}
+      />
+    </div>
+  );
+}
+
+function LoadingSkeleton() {
+  return (
+    <div className="flex flex-col min-h-screen bg-background">
+      <header className="sticky top-0 z-10 bg-background/80 backdrop-blur-sm border-b">
+        <div className="container mx-auto px-4 h-20 flex items-center justify-between">
+          <Skeleton className="h-8 w-32" />
+          <div className="flex items-center gap-4">
+            <Skeleton className="h-10 w-24" />
+            <Skeleton className="h-10 w-24" />
+          </div>
+        </div>
+      </header>
+      <main>
+        <Skeleton className="w-full h-[calc(100vh-5rem)]" />
+        <div className="container mx-auto px-4 py-24 space-y-24">
+          <div className="space-y-4 max-w-3xl mx-auto">
+            <Skeleton className="h-12 w-1/3 mx-auto" />
+            <Skeleton className="h-6 w-full" />
+            <Skeleton className="h-6 w-5/6" />
+            <Skeleton className="h-6 w-full" />
+          </div>
+          <div className="space-y-8">
+            <Skeleton className="h-12 w-1/3 mx-auto" />
+            <div className="grid md:grid-cols-3 gap-8">
+              <Skeleton className="h-64 w-full" />
+              <Skeleton className="h-64 w-full" />
+              <Skeleton className="h-64 w-full" />
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  );
 }

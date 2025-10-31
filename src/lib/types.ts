@@ -1,0 +1,49 @@
+export interface Account {
+  id: string;
+  email: string;
+  passwordHash: string; // In a real app, never store plain passwords. Here, it's just a simulation.
+}
+
+export interface Review {
+  id: string;
+  authorEmail: string;
+  rating: number; // 1-5
+  comment: string;
+  createdAt: string; // ISO date string
+}
+
+export interface Service {
+  id: string;
+  name: string;
+  description: string;
+  price: string;
+}
+
+export interface GalleryImage {
+  id: string;
+  src: string;
+  alt: string;
+  hint: string;
+}
+
+export interface SiteContent {
+  hero: {
+    headline: string;
+    subheadline: string;
+    image: {
+      id: string;
+      src: string;
+      alt: string;
+      hint: string;
+    };
+  };
+  about: {
+    title: string;
+    paragraph1: string;
+    paragraph2: string;
+  };
+  services: Service[];
+  gallery: GalleryImage[];
+  reviews: Review[];
+  accounts: Account[];
+}

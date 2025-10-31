@@ -1,3 +1,46 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero",
+      "description": "Hero background image for an aesthetic brand",
+      "imageUrl": "https://images.unsplash.com/photo-1744819181935-edb1c6924d0b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxhZXN0aGV0aWMlMjBtaW5pbWFsaXN0fGVufDB8fHx8MTc2MTkxMzA4MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "aesthetic minimalist"
+    },
+    {
+      "id": "gallery1",
+      "description": "First gallery image",
+      "imageUrl": "https://images.unsplash.com/photo-1606744837616-56c9a5c6a6eb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxpbnRlcmlvciUyMGRlc2lnbnxlbnwwfHx8fDE3NjE4ODQ1NzV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "interior design"
+    },
+    {
+      "id": "gallery2",
+      "description": "Second gallery image",
+      "imageUrl": "https://images.unsplash.com/photo-1595351298020-038700609878?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwb3R0ZXJ5fGVufDB8fHx8MTc2MTkxMzA4MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pottery"
+    },
+    {
+      "id": "gallery3",
+      "description": "Third gallery image",
+      "imageUrl": "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZmFzaGlvbnxlbnwwfHx8fDE3NjE4NDQ1ODh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fashion"
+    },
+    {
+      "id": "gallery4",
+      "description": "Fourth gallery image",
+      "imageUrl": "https://images.unsplash.com/photo-1487958449943-2429e8be8625?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxhcmNoaXRlY3R1cmV8ZW58MHx8fHwxNzYxOTEzMDgwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "architecture"
+    },
+    {
+      "id": "gallery5",
+      "description": "Fifth gallery image",
+      "imageUrl": "https://images.unsplash.com/photo-1511988617509-a57c8a288659?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bGlmZXN0eWxlfGVufDB8fHx8MTc2MTkxMzA4MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "lifestyle"
+    },
+    {
+      "id": "gallery6",
+      "description": "Sixth gallery image",
+      "imageUrl": "https://images.unsplash.com/photo-1685250156466-491d4247fdf1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxuYXR1cmUlMjBkZXRhaWx8ZW58MHx8fHwxNzYxODI5MTAwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "nature detail"
+    }
+  ]
 }

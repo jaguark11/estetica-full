@@ -1,0 +1,207 @@
+"use client";
+
+import { useState, useEffect, useCallback } from 'react';
+import type { SiteContent, Account, Review, Service, GalleryImage } from '@/lib/types';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+
+const ADMIN_EMAIL = 'kristiandavid2011@gmail.com';
+const SITE_CONTENT_KEY = 'aestheticMarkSiteContent';
+const SESSION_KEY = 'aestheticMarkSession';
+
+const heroImage = PlaceHolderImages.find(img => img.id === 'hero')!;
+const galleryImagesData = PlaceHolderImages.filter(img => img.id.startsWith('gallery'));
+
+const defaultContent: SiteContent = {
+  hero: {
+    headline: 'Elegance in Simplicity',
+    subheadline: 'Discover the art of aesthetic living. Curated for the modern connoisseur.',
+    image: {
+        id: heroImage.id,
+        src: heroImage.imageUrl,
+        alt: heroImage.description,
+        hint: heroImage.imageHint,
+    }
+  },
+  about: {
+    title: 'Our Philosophy',
+    paragraph1: 'AestheticMark is more than a brand; it\'s a philosophy. We believe that beauty lies in the details and that professional craftsmanship is the cornerstone of timeless elegance. Our mission is to bring you curated pieces that inspire and elevate your everyday life.',
+    paragraph2: 'Founded on the principles of quality and minimalist design, every item in our collection is selected with a discerning eye. We champion a majestic and professional aesthetic, where every object tells a story of artistry and dedication.'
+  },
+  services: [
+    { id: '1', name: 'Personal Curation', description: 'A one-on-one consultation to define your personal aesthetic and curate items that perfectly match your style.', price: '$250' },
+    { id: '2', name: 'Interior Styling', description: 'Transform your space into a sanctuary of elegance with our expert interior styling services.', price: '$500 / room' },
+    { id: '3', name: 'Brand Aesthetics', description: 'Develop a majestic and professional visual identity for your brand that captivates and endures.', price: 'Starts at $1,000' },
+  ],
+  gallery: galleryImagesData.map(img => ({
+      id: img.id,
+      src: img.imageUrl,
+      alt: img.description,
+      hint: img.imageHint,
+  })),
+  reviews: [],
+  accounts: [],
+};
+
+const simpleHash = (str: string) => {
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) {
+    const char = str.charCodeAt(i);
+    hash = (hash << 5) - hash + char;
+    hash |= 0;
+  }
+  return hash.toString();
+};
+
+export function useSiteContent() {
+  const [siteContent, setSiteContent] = useState<SiteContent | null>(null);
+  const [sessionEmail, setSessionEmail] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    try {
+      const storedContent = localStorage.getItem(SITE_CONTENT_KEY);
+      if (storedContent) {
+        setSiteContent(JSON.parse(storedContent));
+      } else {
+        const adminAccount: Account = { id: 'admin', email: ADMIN_EMAIL, passwordHash: simpleHash('admin123') };
+        const contentWithAdmin = { ...defaultContent, accounts: [adminAccount] };
+        localStorage.setItem(SITE_CONTENT_KEY, JSON.stringify(contentWithAdmin));
+        setSiteContent(contentWithAdmin);
+      }
+
+      const storedSession = sessionStorage.getItem(SESSION_KEY);
+      if (storedSession) {
+        setSessionEmail(JSON.parse(storedSession));
+      }
+    } catch (error) {
+      console.error("Failed to access web storage:", error);
+      setSiteContent(defaultContent);
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
+  const persistContent = useCallback((newContent: SiteContent) => {
+    setSiteContent(newContent);
+    try {
+      localStorage.setItem(SITE_CONTENT_KEY, JSON.stringify(newContent));
+    } catch (error) {
+      console.error("Failed to save to localStorage:", error);
+    }
+  }, []);
+
+  const register = useCallback((email: string, password: string): { success: boolean; message: string } => {
+    if (!siteContent) return { success: false, message: 'Site content not loaded.' };
+    if (siteContent.accounts.find(acc => acc.email === email)) {
+      return { success: false, message: 'An account with this email already exists.' };
+    }
+    const newAccount: Account = { id: Date.now().toString(), email, passwordHash: simpleHash(password) };
+    const newAccounts = [...siteContent.accounts, newAccount];
+    persistContent({ ...siteContent, accounts: newAccounts });
+    return { success: true, message: 'Registration successful! You can now log in.' };
+  }, [siteContent, persistContent]);
+
+  const login = useCallback((email: string, password: string): { success: boolean; message: string } => {
+    if (!siteContent) return { success: false, message: 'Site content not loaded.' };
+    const account = siteContent.accounts.find(acc => acc.email === email);
+    if (account && account.passwordHash === simpleHash(password)) {
+      setSessionEmail(email);
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify(email));
+      return { success: true, message: 'Login successful!' };
+    }
+    return { success: false, message: 'Invalid email or password.' };
+  }, [siteContent]);
+
+  const logout = useCallback(() => {
+    setSessionEmail(null);
+    sessionStorage.removeItem(SESSION_KEY);
+  }, []);
+
+  const isAdmin = sessionEmail === ADMIN_EMAIL;
+
+  const updateContent = useCallback((path: string, value: any) => {
+    if (!siteContent || !isAdmin) return;
+    
+    const keys = path.split('.');
+    const newContent = JSON.parse(JSON.stringify(siteContent));
+
+    let current: any = newContent;
+    for (let i = 0; i < keys.length - 1; i++) {
+        current = current[keys[i]];
+    }
+    current[keys[keys.length - 1]] = value;
+
+    persistContent(newContent);
+  }, [siteContent, isAdmin, persistContent]);
+
+  const addService = useCallback((service: Omit<Service, 'id'>) => {
+    if (!siteContent || !isAdmin) return;
+    const newService = { ...service, id: Date.now().toString() };
+    const newServices = [...siteContent.services, newService];
+    persistContent({ ...siteContent, services: newServices });
+  }, [siteContent, isAdmin, persistContent]);
+
+  const updateService = useCallback((updatedService: Service) => {
+    if (!siteContent || !isAdmin) return;
+    const newServices = siteContent.services.map(s => s.id === updatedService.id ? updatedService : s);
+    persistContent({ ...siteContent, services: newServices });
+  }, [siteContent, isAdmin, persistContent]);
+  
+  const deleteService = useCallback((serviceId: string) => {
+    if (!siteContent || !isAdmin) return;
+    const newServices = siteContent.services.filter(s => s.id !== serviceId);
+    persistContent({ ...siteContent, services: newServices });
+  }, [siteContent, isAdmin, persistContent]);
+
+  const addGalleryImage = useCallback((image: Omit<GalleryImage, 'id'>) => {
+    if (!siteContent || !isAdmin) return;
+    const newImage = { ...image, id: Date.now().toString() };
+    const newGallery = [...siteContent.gallery, newImage];
+    persistContent({ ...siteContent, gallery: newGallery });
+  }, [siteContent, isAdmin, persistContent]);
+
+  const deleteGalleryImage = useCallback((imageId: string) => {
+    if (!siteContent || !isAdmin) return;
+    const newGallery = siteContent.gallery.filter(img => img.id !== imageId);
+    persistContent({ ...siteContent, gallery: newGallery });
+  }, [siteContent, isAdmin, persistContent]);
+
+  const addReview = useCallback((reviewData: Omit<Review, 'id' | 'authorEmail' | 'createdAt'>): { success: boolean; message: string } => {
+    if (!siteContent) return { success: false, message: 'Site content not loaded.' };
+    if (!sessionEmail) return { success: false, message: 'You must be logged in to submit a review.' };
+    
+    const newReview: Review = {
+      ...reviewData,
+      id: Date.now().toString(),
+      authorEmail: sessionEmail,
+      createdAt: new Date().toISOString(),
+    };
+    const newReviews = [newReview, ...siteContent.reviews];
+    persistContent({ ...siteContent, reviews: newReviews });
+    return { success: true, message: 'Thank you for your review!' };
+  }, [siteContent, sessionEmail, persistContent]);
+
+  const deleteReview = useCallback((reviewId: string) => {
+    if (!siteContent || !isAdmin) return;
+    const newReviews = siteContent.reviews.filter(r => r.id !== reviewId);
+    persistContent({ ...siteContent, reviews: newReviews });
+  }, [siteContent, isAdmin, persistContent]);
+
+  return {
+    siteContent,
+    isLoading,
+    currentUser: sessionEmail,
+    isAdmin,
+    register,
+    login,
+    logout,
+    updateContent,
+    addService,
+    updateService,
+    deleteService,
+    addGalleryImage,
+    deleteGalleryImage,
+    addReview,
+    deleteReview
+  };
+}
