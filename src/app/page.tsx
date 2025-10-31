@@ -16,6 +16,7 @@ const ServicesSection = dynamic(() => import('@/components/sections/services-sec
 const GallerySection = dynamic(() => import('@/components/sections/gallery-section'));
 const ReviewsSection = dynamic(() => import('@/components/sections/reviews-section'));
 const CtaSection = dynamic(() => import('@/components/sections/cta-section'));
+const AlliesSection = dynamic(() => import('@/components/sections/allies-section'));
 
 export default function Home() {
   const siteContext = useSiteContent();
@@ -54,6 +55,8 @@ export default function Home() {
           <Ornament className="w-80 mx-auto text-primary/50" />
           <CtaSection content={siteContent.cta} isAdmin={isAdmin} updateContent={siteContext.updateContent} />
           <ReviewsSection context={siteContext} />
+          <Ornament className="w-80 mx-auto text-primary/50" />
+          <AlliesSection context={siteContext} />
         </div>
       </main>
       <Footer />

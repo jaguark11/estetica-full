@@ -1,4 +1,5 @@
 
+
 export interface Account {
   id: string;
   email: string;
@@ -29,6 +30,11 @@ export interface GalleryImage {
   hint: string;
 }
 
+export interface Ally {
+  id: string;
+  name: string;
+}
+
 export interface SiteContent {
   hero: {
     headline: string;
@@ -57,6 +63,7 @@ export interface SiteContent {
   };
   services: Service[];
   gallery: GalleryImage[];
+  allies: Ally[];
   reviews: Review[];
   accounts: Account[];
 }

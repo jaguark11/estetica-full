@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from 'react';
-import type { SiteContent, Account, Review, Service, GalleryImage } from '@/lib/types';
+import type { SiteContent, Account, Review, Service, GalleryImage, Ally } from '@/lib/types';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const ADMIN_EMAIL = 'kristiandavid2011@gmail.com';
@@ -73,6 +73,13 @@ const defaultContent: SiteContent = {
       alt: img.description,
       hint: img.imageHint,
   })),
+  allies: [
+    { id: '1', name: 'Politécnico PIO' },
+    { id: '2', name: 'Masglo' },
+    { id: '3', name: 'Atenea' },
+    { id: '4', name: 'Samy Cosméticos' },
+    { id: '5', name: 'Vogue' },
+  ],
   reviews: [],
   accounts: [],
 };
@@ -99,7 +106,7 @@ export function useSiteContent() {
       if (storedContent) {
         let parsedContent = JSON.parse(storedContent);
         // Ensure new sections like 'cta' exist if the stored data is old
-        content = { ...defaultContent, ...parsedContent, hero: parsedContent.hero || defaultContent.hero, about: parsedContent.about || defaultContent.about, services: parsedContent.services || defaultContent.services, gallery: parsedContent.gallery || defaultContent.gallery, cta: parsedContent.cta || defaultContent.cta };
+        content = { ...defaultContent, ...parsedContent, hero: parsedContent.hero || defaultContent.hero, about: parsedContent.about || defaultContent.about, services: parsedContent.services || defaultContent.services, gallery: parsedContent.gallery || defaultContent.gallery, cta: parsedContent.cta || defaultContent.cta, allies: parsedContent.allies || defaultContent.allies };
         
         // Ensure service images are up to date with placeholders if not set
         content.services.forEach((service, index) => {
@@ -248,6 +255,19 @@ export function useSiteContent() {
     persistContent({ ...siteContent, reviews: newReviews });
   }, [siteContent, isAdmin, persistContent]);
 
+  const addAlly = useCallback((allyName: string) => {
+    if (!siteContent || !isAdmin) return;
+    const newAlly: Ally = { id: Date.now().toString(), name: allyName };
+    const newAllies = [...siteContent.allies, newAlly];
+    persistContent({ ...siteContent, allies: newAllies });
+  }, [siteContent, isAdmin, persistContent]);
+
+  const deleteAlly = useCallback((allyId: string) => {
+    if (!siteContent || !isAdmin) return;
+    const newAllies = siteContent.allies.filter(a => a.id !== allyId);
+    persistContent({ ...siteContent, allies: newAllies });
+  }, [siteContent, isAdmin, persistContent]);
+
   return {
     siteContent,
     isLoading,
@@ -264,6 +284,8 @@ export function useSiteContent() {
     updateGalleryImage,
     deleteGalleryImage,
     addReview,
-    deleteReview
+    deleteReview,
+    addAlly,
+    deleteAlly
   };
 }
