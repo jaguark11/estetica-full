@@ -18,7 +18,6 @@ const VideosSection = dynamic(() => import('@/components/sections/videos-section
 const ReviewsSection = dynamic(() => import('@/components/sections/reviews-section'));
 const CtaSection = dynamic(() => import('@/components/sections/cta-section'));
 const AlliesSection = dynamic(() => import('@/components/sections/allies-section'));
-const SupportSection = dynamic(() => import('@/components/sections/support-section'));
 
 
 export default function Home() {
@@ -80,12 +79,11 @@ export default function Home() {
           />
           <AlliesSection context={siteContext} />
         </div>
-        <SupportSection supportEmail={siteContent.contact.supportEmail} />
       </main>
       {memoizedFooter}
       <AuthModals
         modal={authModal}
-        setModal={setAuthModal}
+        setModal={setModal}
         login={siteContext.login}
         register={siteContext.register}
       />

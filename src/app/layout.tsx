@@ -4,6 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Playfair_Display, Poppins } from 'next/font/google';
 import TiktokBubble from '@/components/ui/tiktok-bubble';
 import { ThemeProvider } from '@/components/theme-provider';
+import SupportBubble from '@/components/ui/support-bubble';
 
 export const metadata: Metadata = {
   title: 'KaroPaz',
@@ -41,6 +42,7 @@ export default function RootLayout({
           {children}
           <Toaster />
           <TiktokBubble />
+          <SupportBubble />
         </ThemeProvider>
       </body>
     </html>
