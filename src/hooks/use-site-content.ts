@@ -5,6 +5,7 @@ import type { SiteContent, Account, Review, Service, GalleryImage } from '@/lib/
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const ADMIN_EMAIL = 'kristiandavid2011@gmail.com';
+const ADMIN_PASSWORD = 'admin123';
 const SITE_CONTENT_KEY = 'aestheticMarkSiteContent';
 const SESSION_KEY = 'aestheticMarkSession';
 
@@ -60,14 +61,23 @@ export function useSiteContent() {
   useEffect(() => {
     try {
       const storedContent = localStorage.getItem(SITE_CONTENT_KEY);
+      let content: SiteContent;
       if (storedContent) {
-        setSiteContent(JSON.parse(storedContent));
+        content = JSON.parse(storedContent);
       } else {
-        const adminAccount: Account = { id: 'admin', email: ADMIN_EMAIL, passwordHash: simpleHash('admin123') };
-        const contentWithAdmin = { ...defaultContent, accounts: [adminAccount] };
-        localStorage.setItem(SITE_CONTENT_KEY, JSON.stringify(contentWithAdmin));
-        setSiteContent(contentWithAdmin);
+        content = { ...defaultContent, accounts: [] };
       }
+      
+      let adminAccount = content.accounts.find(acc => acc.email === ADMIN_EMAIL);
+      if (!adminAccount) {
+        adminAccount = { id: 'admin', email: ADMIN_EMAIL, passwordHash: simpleHash(ADMIN_PASSWORD) };
+        content.accounts.push(adminAccount);
+      } else {
+        adminAccount.passwordHash = simpleHash(ADMIN_PASSWORD);
+      }
+      
+      localStorage.setItem(SITE_CONTENT_KEY, JSON.stringify(content));
+      setSiteContent(content);
 
       const storedSession = sessionStorage.getItem(SESSION_KEY);
       if (storedSession) {
@@ -75,7 +85,9 @@ export function useSiteContent() {
       }
     } catch (error) {
       console.error("Failed to access web storage:", error);
-      setSiteContent(defaultContent);
+      const adminAccount = { id: 'admin', email: ADMIN_EMAIL, passwordHash: simpleHash(ADMIN_PASSWORD) };
+      const contentWithAdmin = { ...defaultContent, accounts: [adminAccount] };
+      setSiteContent(contentWithAdmin);
     } finally {
       setIsLoading(false);
     }
