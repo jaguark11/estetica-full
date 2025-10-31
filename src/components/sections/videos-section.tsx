@@ -1,0 +1,249 @@
+
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import { AnimateOnScroll } from "@/components/animate-on-scroll";
+import { Button } from "@/components/ui/button";
+import { Plus, Trash, Edit, PlayCircle } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { useForm } from "react-hook-form";
+import * as z from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import type { useSiteContent } from "@/hooks/use-site-content";
+import type { Video } from "@/lib/types";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
+import { Card, CardContent } from "@/components/ui/card";
+
+type VideosSectionProps = {
+  context: ReturnType<typeof useSiteContent>;
+};
+
+const videoSchema = z.object({
+  title: z.string().min(1, "Title is required."),
+  videoUrl: z.string().url("Must be a valid video URL (e.g., YouTube embed link)."),
+  thumbnailUrl: z.string().url("Must be a valid thumbnail URL."),
+  hint: z.string().optional(),
+});
+
+export default function VideosSection({ context }: VideosSectionProps) {
+  const { siteContent, isAdmin, addVideo, updateVideo, deleteVideo } = context;
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [editingVideo, setEditingVideo] = useState<Video | null>(null);
+  const [playingVideo, setPlayingVideo] = useState<Video | null>(null);
+
+  const handleOpenForm = (video: Video | null = null) => {
+    setEditingVideo(video);
+    setIsFormOpen(true);
+  };
+
+  const handleCloseForm = () => {
+    setEditingVideo(null);
+    setIsFormOpen(false);
+  };
+
+  return (
+    <section id="videos">
+      <AnimateOnScroll className="text-center mb-12">
+        <h2 className="text-3xl md:text-4xl font-bold tracking-tight font-headline">Videos</h2>
+        <p className="mt-2 text-lg text-muted-foreground max-w-2xl mx-auto">
+          Watch our stories, tutorials, and behind-the-scenes content.
+        </p>
+      </AnimateOnScroll>
+
+      <Carousel
+        opts={{
+          align: "start",
+          loop: siteContent!.videos.length > 2,
+        }}
+        className="w-full max-w-5xl mx-auto"
+      >
+        <CarouselContent>
+          {siteContent!.videos.map((video) => (
+            <CarouselItem key={video.id} className="md:basis-1/2 lg:basis-1/3">
+              <div className="p-1 h-full">
+                <Card className="overflow-hidden group shadow-lg h-full">
+                  <CardContent className="p-0">
+                    <div
+                      className="relative aspect-video w-full cursor-pointer"
+                      onClick={() => setPlayingVideo(video)}
+                    >
+                      <Image
+                        src={video.thumbnailUrl}
+                        alt={video.title}
+                        fill
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        data-ai-hint={video.hint}
+                      />
+                      <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
+                        <PlayCircle className="h-16 w-16 text-white/80 group-hover:text-white transition-colors" />
+                      </div>
+                      {isAdmin && (
+                        <div className="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+                          <Button variant="secondary" size="icon" className="h-8 w-8" onClick={(e) => { e.stopPropagation(); handleOpenForm(video); }}>
+                            <Edit className="h-4 w-4" />
+                          </Button>
+                          <Button variant="destructive" size="icon" className="h-8 w-8" onClick={(e) => { e.stopPropagation(); deleteVideo(video.id); }}>
+                            <Trash className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      )}
+                    </div>
+                    <div className="p-4">
+                      <p className="font-semibold truncate">{video.title}</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <CarouselPrevious className="-left-4 sm:-left-10" />
+        <CarouselNext className="-right-4 sm:-right-10" />
+      </Carousel>
+
+      {isAdmin && (
+        <div className="text-center mt-12">
+          <Button onClick={() => handleOpenForm()}>
+            <Plus className="mr-2 h-4 w-4" /> Add Video
+          </Button>
+        </div>
+      )}
+
+      {isAdmin && (
+        <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>{editingVideo ? "Edit Video" : "Add New Video"}</DialogTitle>
+            </DialogHeader>
+            <VideoForm
+              video={editingVideo}
+              onSave={(data) => {
+                const fullData = { ...data, hint: data.hint || 'video thumbnail' };
+                if (editingVideo) {
+                  updateVideo({ ...editingVideo, ...fullData });
+                } else {
+                  addVideo(fullData);
+                }
+                handleCloseForm();
+              }}
+            />
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {playingVideo && (
+        <Dialog open={!!playingVideo} onOpenChange={() => setPlayingVideo(null)}>
+          <DialogContent className="max-w-4xl w-full p-0">
+            <div className="aspect-video">
+              <iframe
+                width="100%"
+                height="100%"
+                src={playingVideo.videoUrl.replace('watch?v=', 'embed/')}
+                title={playingVideo.title}
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              ></iframe>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+    </section>
+  );
+}
+
+function VideoForm({
+  video,
+  onSave,
+}: {
+  video: Video | null;
+  onSave: (data: z.infer<typeof videoSchema>) => void;
+}) {
+  const form = useForm<z.infer<typeof videoSchema>>({
+    resolver: zodResolver(videoSchema),
+    defaultValues: video || { title: "", videoUrl: "", thumbnailUrl: "", hint: "" },
+  });
+
+  return (
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSave)} className="space-y-4">
+        <FormField
+          control={form.control}
+          name="title"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Title</FormLabel>
+              <FormControl>
+                <Input placeholder="E.g., Our Brand Story" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="videoUrl"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Video URL (YouTube)</FormLabel>
+              <FormControl>
+                <Input placeholder="https://www.youtube.com/watch?v=..." {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="thumbnailUrl"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Thumbnail Image URL</FormLabel>
+              <FormControl>
+                <Input placeholder="https://..." {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="hint"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>AI Hint for thumbnail (optional, 1-2 words)</FormLabel>
+              <FormControl>
+                <Input placeholder="cinematic shot" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <div className="flex justify-end pt-4">
+          <Button type="submit">{video ? "Save Changes" : "Add Video"}</Button>
+        </div>
+      </form>
+    </Form>
+  );
+}

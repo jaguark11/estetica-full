@@ -16,6 +16,7 @@ const AboutSection = dynamic(() => import('@/components/sections/about-section')
 const ServicesSection = dynamic(() => import('@/components/sections/services-section'));
 const BeforeAfterSection = dynamic(() => import('@/components/sections/before-after-section'));
 const GallerySection = dynamic(() => import('@/components/sections/gallery-section'));
+const VideosSection = dynamic(() => import('@/components/sections/videos-section'));
 const ReviewsSection = dynamic(() => import('@/components/sections/reviews-section'));
 const CtaSection = dynamic(() => import('@/components/sections/cta-section'));
 const AlliesSection = dynamic(() => import('@/components/sections/allies-section'));
@@ -55,6 +56,7 @@ export default function Home() {
           <BeforeAfterSection context={siteContext} />
           <Ornament className="w-80 mx-auto text-primary/50" />
           <GallerySection context={siteContext} />
+          <VideosSection context={siteContext} />
           <Ornament className="w-80 mx-auto text-primary/50" />
           <CtaSection content={siteContent.cta} isAdmin={isAdmin} updateContent={siteContext.updateContent} />
           <ReviewsSection context={siteContext} />

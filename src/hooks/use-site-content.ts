@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from 'react';
-import type { SiteContent, Account, Review, Service, GalleryImage, Ally, BeforeAfter } from '@/lib/types';
+import type { SiteContent, Account, Review, Service, GalleryImage, Ally, BeforeAfter, Video } from '@/lib/types';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const ADMIN_EMAIL = 'kristiandavid2011@gmail.com';
@@ -108,6 +108,29 @@ const defaultContent: SiteContent = {
       alt: img.description,
       hint: img.imageHint,
   })),
+  videos: [
+    {
+      id: 'v1',
+      title: 'Cinematic Makeup Tutorial',
+      videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+      thumbnailUrl: 'https://picsum.photos/seed/v1/1920/1080',
+      hint: 'makeup tutorial'
+    },
+    {
+      id: 'v2',
+      title: 'Aesthetic Room Tour',
+      videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+      thumbnailUrl: 'https://picsum.photos/seed/v2/1920/1080',
+      hint: 'room tour'
+    },
+    {
+      id: 'v3',
+      title: 'The Art of Pottery',
+      videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+      thumbnailUrl: 'https://picsum.photos/seed/v3/1920/1080',
+      hint: 'pottery making'
+    }
+  ],
   allies: [
     { id: '1', name: 'Politécnico PIO' },
     { id: '2', name: 'Masglo' },
@@ -140,7 +163,7 @@ export function useSiteContent() {
       let content: SiteContent;
       if (storedContent) {
         let parsedContent = JSON.parse(storedContent);
-        content = { ...defaultContent, ...parsedContent, hero: parsedContent.hero || defaultContent.hero, about: parsedContent.about || defaultContent.about, services: parsedContent.services || defaultContent.services, gallery: parsedContent.gallery || defaultContent.gallery, cta: parsedContent.cta || defaultContent.cta, allies: parsedContent.allies || defaultContent.allies, beforeAndAfter: parsedContent.beforeAndAfter || defaultContent.beforeAndAfter };
+        content = { ...defaultContent, ...parsedContent, hero: parsedContent.hero || defaultContent.hero, about: parsedContent.about || defaultContent.about, services: parsedContent.services || defaultContent.services, gallery: parsedContent.gallery || defaultContent.gallery, videos: parsedContent.videos || defaultContent.videos, cta: parsedContent.cta || defaultContent.cta, allies: parsedContent.allies || defaultContent.allies, beforeAndAfter: parsedContent.beforeAndAfter || defaultContent.beforeAndAfter };
         
         content.services.forEach((service, index) => {
           if (!service.image) {
@@ -286,6 +309,25 @@ export function useSiteContent() {
     persistContent({ ...siteContent, gallery: newGallery });
   }, [siteContent, isAdmin, persistContent]);
 
+  const addVideo = useCallback((video: Omit<Video, 'id'>) => {
+    if (!siteContent || !isAdmin) return;
+    const newVideo = { ...video, id: Date.now().toString() };
+    const newVideos = [...siteContent.videos, newVideo];
+    persistContent({ ...siteContent, videos: newVideos });
+  }, [siteContent, isAdmin, persistContent]);
+
+  const updateVideo = useCallback((updatedVideo: Video) => {
+    if (!siteContent || !isAdmin) return;
+    const newVideos = siteContent.videos.map(v => v.id === updatedVideo.id ? updatedVideo : v);
+    persistContent({ ...siteContent, videos: newVideos });
+  }, [siteContent, isAdmin, persistContent]);
+
+  const deleteVideo = useCallback((videoId: string) => {
+    if (!siteContent || !isAdmin) return;
+    const newVideos = siteContent.videos.filter(v => v.id !== videoId);
+    persistContent({ ...siteContent, videos: newVideos });
+  }, [siteContent, isAdmin, persistContent]);
+
   const addReview = useCallback((reviewData: Omit<Review, 'id' | 'authorEmail' | 'createdAt'>): { success: boolean; message: string } => {
     if (!siteContent) return { success: false, message: 'Site content not loaded.' };
     if (!sessionEmail) return { success: false, message: 'You must be logged in to submit a review.' };
@@ -335,6 +377,9 @@ export function useSiteContent() {
     addGalleryImage,
     updateGalleryImage,
     deleteGalleryImage,
+    addVideo,
+    updateVideo,
+    deleteVideo,
     addReview,
     deleteReview,
     addAlly,

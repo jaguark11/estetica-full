@@ -45,6 +45,14 @@ export interface GalleryImage {
   hint: string;
 }
 
+export interface Video {
+  id: string;
+  title: string;
+  videoUrl: string;
+  thumbnailUrl: string;
+  hint: string;
+}
+
 export interface Ally {
   id: string;
   name: string;
@@ -79,6 +87,7 @@ export interface SiteContent {
   services: Service[];
   beforeAndAfter: BeforeAfter[];
   gallery: GalleryImage[];
+  videos: Video[];
   allies: Ally[];
   reviews: Review[];
   accounts: Account[];
