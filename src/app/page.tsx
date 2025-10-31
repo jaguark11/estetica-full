@@ -68,7 +68,7 @@ export default function Home() {
       <MemoizedFooter />
       <AuthModals
         modal={authModal}
-        setModal={setModal}
+        setModal={setAuthModal}
         login={siteContext.login}
         register={siteContext.register}
       />
@@ -78,7 +78,7 @@ export default function Home() {
             setIsOpen={setIsEditProfileOpen}
             currentUser={currentUser}
             updateProfile={siteContext.updateProfile}
-            changePassword={siteContext.changePassword}
+            changePassword={site.context.changePassword}
         />
       )}
     </div>
