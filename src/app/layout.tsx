@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Playfair_Display, Poppins } from 'next/font/google';
 
 export const metadata: Metadata = {
-  title: 'AestheticMark',
+  title: 'KaroPaz',
   description: 'Majestic and Professional Aesthetic Brand',
 };
 

@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import type { Account } from "@/lib/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Logo } from "../ui/logo";
 
 type HeaderProps = {
   currentUser: Account | null;
@@ -35,8 +36,9 @@ export default function Header({ currentUser, logout, onLogin, onRegister, onEdi
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 shadow-sm">
       <div className="container flex h-20 items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
+          <Logo className="h-10 w-auto text-primary" />
           <span className="text-xl font-bold tracking-tight text-primary font-headline">
-            AestheticMark
+            KaroPaz
           </span>
         </Link>
         <nav className="hidden md:flex items-center gap-6">

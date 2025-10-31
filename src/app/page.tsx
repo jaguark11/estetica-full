@@ -9,8 +9,8 @@ import Footer from '@/components/layout/footer';
 import { AuthModals } from '@/components/auth/auth-modals';
 import { EditProfileModal } from '@/components/auth/edit-profile-modal';
 import { useState, useMemo } from 'react';
-import { Ornament } from '@/components/ui/ornament';
 import dynamic from 'next/dynamic';
+import { Logo } from '@/components/ui/logo';
 
 const HeroSection = dynamic(() => import('@/components/sections/hero-section'));
 const AboutSection = dynamic(() => import('@/components/sections/about-section'));
@@ -47,26 +47,26 @@ export default function Home() {
     <div className="flex flex-col min-h-screen">
       {memoizedHeader}
 
-      <Ornament className="hidden lg:block fixed top-1/2 -translate-y-1/2 left-8 w-40 h-auto text-primary/20 -rotate-90" />
-      <Ornament className="hidden lg:block fixed top-1/2 -translate-y-1/2 right-8 w-40 h-auto text-primary/20 rotate-90" />
+      <Logo className="hidden lg:block fixed top-1/2 -translate-y-1/2 left-8 w-40 h-auto text-primary/20 -rotate-90" />
+      <Logo className="hidden lg:block fixed top-1/2 -translate-y-1/2 right-8 w-40 h-auto text-primary/20 rotate-90" />
       
       <main className="flex-grow">
         <HeroSection content={siteContent.hero} isAdmin={isAdmin} updateContent={siteContext.updateContent} />
         <div className="container mx-auto px-4 py-16 sm:py-24 space-y-20 sm:space-y-32 relative z-10">
           <AboutSection content={siteContent.about} isAdmin={isAdmin} updateContent={siteContext.updateContent} />
-          <Ornament className="w-80 mx-auto text-primary/50" />
+          <Logo className="w-80 mx-auto text-primary/50" />
           <ServicesSection context={siteContext} />
           <BeforeAfterSection context={siteContext} />
-          <Ornament className="w-80 mx-auto text-primary/50" />
+          <Logo className="w-80 mx-auto text-primary/50" />
           <GallerySection context={siteContext} />
           <VideosSection context={siteContext} />
-          <Ornament className="w-80 mx-auto text-primary/50" />
+          <Logo className="w-80 mx-auto text-primary/50" />
           <CtaSection content={siteContent.cta} isAdmin={isAdmin} updateContent={siteContext.updateContent} />
           <ReviewsSection 
             context={siteContext} 
             onLoginRequest={() => setAuthModal('login')}
           />
-          <Ornament className="w-80 mx-auto text-primary/50" />
+          <Logo className="w-80 mx-auto text-primary/50" />
           <AlliesSection context={siteContext} />
         </div>
       </main>

@@ -7,8 +7,8 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const ADMIN_EMAIL = 'kristiandavid2011@gmail.com';
 const ADMIN_PASSWORD = 'admin123';
-const SITE_CONTENT_KEY = 'aestheticMarkSiteContent';
-const SESSION_KEY = 'aestheticMarkSession';
+const SITE_CONTENT_KEY = 'karoPazSiteContent';
+const SESSION_KEY = 'karoPazSession';
 
 const heroImage = PlaceHolderImages.find(img => img.id === 'hero')!;
 const ctaImage = PlaceHolderImages.find(img => img.id === 'cta')!;
@@ -43,7 +43,7 @@ const defaultContent: SiteContent = {
   },
   about: {
     title: 'Our Philosophy',
-    paragraph1: 'AestheticMark is more than a brand; it\'s a philosophy. We believe that beauty lies in the details and that professional craftsmanship is the cornerstone of timeless elegance. Our mission is to bring you curated pieces that inspire and elevate your everyday life.',
+    paragraph1: 'KaroPaz is more than a brand; it\'s a philosophy. We believe that beauty lies in the details and that professional craftsmanship is the cornerstone of timeless elegance. Our mission is to bring you curated pieces that inspire and elevate your everyday life.',
     paragraph2: 'Founded on the principles of quality and minimalist design, every item in our collection is selected with a discerning eye. We champion a majestic and professional aesthetic, where every object tells a story of artistry and dedication.'
   },
   services: [
