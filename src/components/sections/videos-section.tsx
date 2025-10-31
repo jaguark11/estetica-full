@@ -63,6 +63,16 @@ export default function VideosSection({ context }: VideosSectionProps) {
     setEditingVideo(null);
     setIsFormOpen(false);
   };
+  
+  const handlePlayVideo = (video: Video) => {
+    const isYoutubeVideo = video.videoUrl.includes('youtube.com') || video.videoUrl.includes('youtu.be');
+    if (isYoutubeVideo) {
+      setPlayingVideo(video);
+    } else {
+      window.open(video.videoUrl, '_blank', 'noopener,noreferrer');
+    }
+  };
+
 
   return (
     <section id="videos">
@@ -88,7 +98,7 @@ export default function VideosSection({ context }: VideosSectionProps) {
                   <CardContent className="p-0">
                     <div
                       className="relative aspect-video w-full cursor-pointer"
-                      onClick={() => setPlayingVideo(video)}
+                      onClick={() => handlePlayVideo(video)}
                     >
                       <Image
                         src={video.thumbnailUrl}
@@ -162,7 +172,7 @@ export default function VideosSection({ context }: VideosSectionProps) {
               <iframe
                 width="100%"
                 height="100%"
-                src={playingVideo.videoUrl.replace('watch?v=', 'embed/')}
+                src={playingVideo.videoUrl.replace("watch?v=", "embed/")}
                 title={playingVideo.title}
                 frameBorder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -209,9 +219,9 @@ function VideoForm({
           name="videoUrl"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>URL del Video (YouTube)</FormLabel>
+              <FormLabel>URL del Video (YouTube, Instagram, etc.)</FormLabel>
               <FormControl>
-                <Input placeholder="https://www.youtube.com/watch?v=..." {...field} />
+                <Input placeholder="https://..." {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
