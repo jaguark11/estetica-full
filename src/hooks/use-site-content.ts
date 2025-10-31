@@ -97,7 +97,10 @@ export function useSiteContent() {
       const storedContent = localStorage.getItem(SITE_CONTENT_KEY);
       let content: SiteContent;
       if (storedContent) {
-        content = JSON.parse(storedContent);
+        let parsedContent = JSON.parse(storedContent);
+        // Ensure new sections like 'cta' exist if the stored data is old
+        content = { ...defaultContent, ...parsedContent, hero: parsedContent.hero || defaultContent.hero, about: parsedContent.about || defaultContent.about, services: parsedContent.services || defaultContent.services, gallery: parsedContent.gallery || defaultContent.gallery, cta: parsedContent.cta || defaultContent.cta };
+        
         // Ensure service images are up to date with placeholders if not set
         content.services.forEach((service, index) => {
           if (!service.image) {
