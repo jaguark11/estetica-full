@@ -174,9 +174,15 @@ export function useSiteContent() {
         let parsedContent = JSON.parse(storedContent);
         content = { ...defaultContent, ...parsedContent, hero: parsedContent.hero || defaultContent.hero, about: parsedContent.about || defaultContent.about, services: parsedContent.services || defaultContent.services, gallery: parsedContent.gallery || defaultContent.gallery, videos: parsedContent.videos || defaultContent.videos, cta: parsedContent.cta || defaultContent.cta, allies: parsedContent.allies || defaultContent.allies, beforeAndAfter: parsedContent.beforeAndAfter || defaultContent.beforeAndAfter };
         
-        // Ensure allies section has an image
-        if (!content.allies.image) {
-            content.allies.image = defaultContent.allies.image;
+        if (!content.allies) {
+            content.allies = defaultContent.allies;
+        } else {
+            if (!content.allies.image) {
+                content.allies.image = defaultContent.allies.image;
+            }
+            if (!content.allies.list) {
+                content.allies.list = defaultContent.allies.list;
+            }
         }
 
         content.services.forEach((service, index) => {
@@ -296,6 +302,9 @@ export function useSiteContent() {
 
     let current: any = newContent;
     for (let i = 0; i < keys.length - 1; i++) {
+        if (current[keys[i]] === undefined) {
+            current[keys[i]] = {};
+        }
         current = current[keys[i]];
     }
     current[keys[keys.length - 1]] = value;
@@ -443,3 +452,5 @@ export function useSiteContent() {
     deleteBeforeAfter,
   };
 }
+
+    
