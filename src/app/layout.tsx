@@ -2,6 +2,7 @@ import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { Playfair_Display, Poppins } from 'next/font/google';
+import TiktokBubble from '@/components/ui/tiktok-bubble';
 
 export const metadata: Metadata = {
   title: 'KaroPaz',
@@ -32,6 +33,7 @@ export default function RootLayout({
       <body className="font-body antialiased">
         {children}
         <Toaster />
+        <TiktokBubble />
       </body>
     </html>
   );
