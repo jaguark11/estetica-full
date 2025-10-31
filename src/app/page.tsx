@@ -83,7 +83,7 @@ export default function Home() {
       {memoizedFooter}
       <AuthModals
         modal={authModal}
-        setModal={setModal}
+        setModal={setAuthModal}
         login={siteContext.login}
         register={siteContext.register}
       />
