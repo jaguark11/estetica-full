@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { useSiteContent } from '@/hooks/use-site-content';
@@ -13,6 +14,7 @@ import dynamic from 'next/dynamic';
 const HeroSection = dynamic(() => import('@/components/sections/hero-section'));
 const AboutSection = dynamic(() => import('@/components/sections/about-section'));
 const ServicesSection = dynamic(() => import('@/components/sections/services-section'));
+const BeforeAfterSection = dynamic(() => import('@/components/sections/before-after-section'));
 const GallerySection = dynamic(() => import('@/components/sections/gallery-section'));
 const ReviewsSection = dynamic(() => import('@/components/sections/reviews-section'));
 const CtaSection = dynamic(() => import('@/components/sections/cta-section'));
@@ -50,6 +52,7 @@ export default function Home() {
           <AboutSection content={siteContent.about} isAdmin={isAdmin} updateContent={siteContext.updateContent} />
           <Ornament className="w-80 mx-auto text-primary/50" />
           <ServicesSection context={siteContext} />
+          <BeforeAfterSection context={siteContext} />
           <Ornament className="w-80 mx-auto text-primary/50" />
           <GallerySection context={siteContext} />
           <Ornament className="w-80 mx-auto text-primary/50" />

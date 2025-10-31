@@ -23,6 +23,21 @@ export interface Service {
   image: string;
 }
 
+export interface BeforeAfter {
+    id: string;
+    title: string;
+    beforeImage: {
+      src: string;
+      alt: string;
+      hint: string;
+    };
+    afterImage: {
+      src: string;
+      alt: string;
+      hint: string;
+    };
+  }
+
 export interface GalleryImage {
   id: string;
   src: string;
@@ -62,6 +77,7 @@ export interface SiteContent {
     paragraph2: string;
   };
   services: Service[];
+  beforeAndAfter: BeforeAfter[];
   gallery: GalleryImage[];
   allies: Ally[];
   reviews: Review[];

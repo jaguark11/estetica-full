@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from 'react';
-import type { SiteContent, Account, Review, Service, GalleryImage, Ally } from '@/lib/types';
+import type { SiteContent, Account, Review, Service, GalleryImage, Ally, BeforeAfter } from '@/lib/types';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const ADMIN_EMAIL = 'kristiandavid2011@gmail.com';
@@ -14,6 +14,7 @@ const heroImage = PlaceHolderImages.find(img => img.id === 'hero')!;
 const ctaImage = PlaceHolderImages.find(img => img.id === 'cta')!;
 const galleryImagesData = PlaceHolderImages.filter(img => img.id.startsWith('gallery'));
 const serviceImagesData = PlaceHolderImages.filter(img => img.id.startsWith('service'));
+const beforeAfterImagesData = PlaceHolderImages.filter(img => img.id.startsWith('before') || img.id.startsWith('after'));
 
 const defaultContent: SiteContent = {
   hero: {
@@ -67,6 +68,36 @@ const defaultContent: SiteContent = {
       image: serviceImagesData.find(img => img.id === 'service3')?.imageUrl || ''
     },
   ],
+  beforeAndAfter: [
+    {
+      id: 'ba1',
+      title: 'Tratamiento Facial',
+      beforeImage: {
+        src: beforeAfterImagesData.find(img => img.id === 'before1')?.imageUrl || '',
+        alt: 'Rostro antes del tratamiento',
+        hint: 'woman portrait',
+      },
+      afterImage: {
+        src: beforeAfterImagesData.find(img => img.id === 'after1')?.imageUrl || '',
+        alt: 'Rostro después del tratamiento',
+        hint: 'woman makeup',
+      }
+    },
+    {
+      id: 'ba2',
+      title: 'Diseño de Cejas',
+      beforeImage: {
+        src: beforeAfterImagesData.find(img => img.id === 'before2')?.imageUrl || '',
+        alt: 'Cejas antes del diseño',
+        hint: 'woman face',
+      },
+      afterImage: {
+        src: beforeAfterImagesData.find(img => img.id === 'after2')?.imageUrl || '',
+        alt: 'Cejas después del diseño',
+        hint: 'eyebrows',
+      }
+    }
+  ],
   gallery: galleryImagesData.map(img => ({
       id: img.id,
       src: img.imageUrl,
@@ -105,10 +136,8 @@ export function useSiteContent() {
       let content: SiteContent;
       if (storedContent) {
         let parsedContent = JSON.parse(storedContent);
-        // Ensure new sections like 'cta' exist if the stored data is old
-        content = { ...defaultContent, ...parsedContent, hero: parsedContent.hero || defaultContent.hero, about: parsedContent.about || defaultContent.about, services: parsedContent.services || defaultContent.services, gallery: parsedContent.gallery || defaultContent.gallery, cta: parsedContent.cta || defaultContent.cta, allies: parsedContent.allies || defaultContent.allies };
+        content = { ...defaultContent, ...parsedContent, hero: parsedContent.hero || defaultContent.hero, about: parsedContent.about || defaultContent.about, services: parsedContent.services || defaultContent.services, gallery: parsedContent.gallery || defaultContent.gallery, cta: parsedContent.cta || defaultContent.cta, allies: parsedContent.allies || defaultContent.allies, beforeAndAfter: parsedContent.beforeAndAfter || defaultContent.beforeAndAfter };
         
-        // Ensure service images are up to date with placeholders if not set
         content.services.forEach((service, index) => {
           if (!service.image) {
             service.image = serviceImagesData[index]?.imageUrl || '';
@@ -215,6 +244,25 @@ export function useSiteContent() {
     persistContent({ ...siteContent, services: newServices });
   }, [siteContent, isAdmin, persistContent]);
 
+  const addBeforeAfter = useCallback((item: Omit<BeforeAfter, 'id'>) => {
+    if (!siteContent || !isAdmin) return;
+    const newItem = { ...item, id: Date.now().toString() };
+    const newItems = [...siteContent.beforeAndAfter, newItem];
+    persistContent({ ...siteContent, beforeAndAfter: newItems });
+  }, [siteContent, isAdmin, persistContent]);
+
+  const updateBeforeAfter = useCallback((updatedItem: BeforeAfter) => {
+    if (!siteContent || !isAdmin) return;
+    const newItems = siteContent.beforeAndAfter.map(item => item.id === updatedItem.id ? updatedItem : item);
+    persistContent({ ...siteContent, beforeAndAfter: newItems });
+  }, [siteContent, isAdmin, persistContent]);
+
+  const deleteBeforeAfter = useCallback((itemId: string) => {
+    if (!siteContent || !isAdmin) return;
+    const newItems = siteContent.beforeAndAfter.filter(item => item.id !== itemId);
+    persistContent({ ...siteContent, beforeAndAfter: newItems });
+  }, [siteContent, isAdmin, persistContent]);
+
   const addGalleryImage = useCallback((image: Omit<GalleryImage, 'id'>) => {
     if (!siteContent || !isAdmin) return;
     const newImage = { ...image, id: Date.now().toString() };
@@ -286,6 +334,9 @@ export function useSiteContent() {
     addReview,
     deleteReview,
     addAlly,
-    deleteAlly
+    deleteAlly,
+    addBeforeAfter,
+    updateBeforeAfter,
+    deleteBeforeAfter,
   };
 }

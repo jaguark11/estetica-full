@@ -65,6 +65,30 @@
       "description": "A stylish brand moodboard",
       "imageUrl": "https://images.unsplash.com/photo-1558368939-09095692643a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhZXN0aGV0aWMlMjBtb29kYm9hcmR8ZW58MHx8fHwxNzYxOTIxNTIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "aesthetic moodboard"
+    },
+    {
+      "id": "before1",
+      "description": "A woman's face before a beauty treatment",
+      "imageUrl": "https://images.unsplash.com/photo-1594744806544-CF66223594b2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3b21hbiUyMHBvcnRyYWl0JTIwbmF0dXJhbHxlbnwwfHx8fDE3NjE5ODc1NzZ8MA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "after1",
+      "description": "A woman's face after a beauty treatment, with makeup",
+      "imageUrl": "https://images.unsplash.com/photo-1616013359676-96593ea8a67d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3b21hbiUyMG1ha2V1cHxlbnwwfHx8fDE3NjE5ODc2MDZ8MA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "woman makeup"
+    },
+    {
+      "id": "before2",
+      "description": "A woman's face before eyebrow styling",
+      "imageUrl": "https://images.unsplash.com/photo-1552693673-1bf95829b51f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx3b21hbiUyMGZhY2V8ZW58MHx8fHwxNzYxOTg3NjM1fDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "woman face"
+    },
+    {
+      "id": "after2",
+      "description": "A woman's face after eyebrow styling",
+      "imageUrl": "https://images.unsplash.com/photo-1604342418431-23d94123c533?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxleWVicm93c3xlbnwwfHx8fDE3NjE5ODc2NTd8MA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "eyebrows"
     }
   ]
 }
