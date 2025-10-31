@@ -142,69 +142,76 @@ function ImageCompareSlider({ item }: { item: BeforeAfter }) {
         setSliderPosition(percent);
     }, []);
 
-    const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
-        const handleMouseMove = (me: MouseEvent) => handleMove(me.clientX);
-        const handleMouseUp = () => {
-            window.removeEventListener('mousemove', handleMouseMove);
-            window.removeEventListener('mouseup', handleMouseUp);
+    const handleInteractionStart = (e: React.MouseEvent | React.TouchEvent) => {
+        e.stopPropagation(); // Prevents the carousel from moving
+        
+        const moveHandler = (moveEvent: MouseEvent | TouchEvent) => {
+            const clientX = 'touches' in moveEvent ? moveEvent.touches[0].clientX : moveEvent.clientX;
+            handleMove(clientX);
         };
-        window.addEventListener('mousemove', handleMouseMove);
-        window.addEventListener('mouseup', handleMouseUp);
+
+        const endHandler = () => {
+            window.removeEventListener('mousemove', moveHandler as any);
+            window.removeEventListener('mouseup', endHandler);
+            window.removeEventListener('touchmove', moveHandler as any);
+            window.removeEventListener('touchend', endHandler);
+        };
+
+        if ('touches' in e.nativeEvent) {
+            window.addEventListener('touchmove', moveHandler as any);
+            window.addEventListener('touchend', endHandler);
+        } else {
+            window.addEventListener('mousemove', moveHandler as any);
+            window.addEventListener('mouseup', endHandler);
+        }
     };
 
-    const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-        const handleTouchMove = (te: TouchEvent) => handleMove(te.touches[0].clientX);
-        const handleTouchEnd = () => {
-            window.removeEventListener('touchmove', handleTouchMove);
-            window.removeEventListener('touchend', handleTouchEnd);
-        };
-        window.addEventListener('touchmove', handleTouchMove);
-        window.addEventListener('touchend', handleTouchEnd);
-    };
 
     return (
         <Card className="overflow-hidden shadow-lg">
-        <CardContent className="p-0">
-        <div ref={containerRef} className="relative w-full aspect-[4/3] select-none overflow-hidden">
-            <Image
-                src={item.afterImage.src}
-                alt={item.afterImage.alt}
-                fill
-                className="object-cover"
-                data-ai-hint={item.afterImage.hint}
-            />
-            <div
-                className="absolute top-0 left-0 right-0 bottom-0 w-full aspect-[4/3] select-none overflow-hidden"
-                style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
-            >
-                <Image
-                    src={item.beforeImage.src}
-                    alt={item.beforeImage.alt}
-                    fill
-                    className="object-cover"
-                    data-ai-hint={item.beforeImage.hint}
-                />
-                 <div className="absolute top-2 left-2 bg-black/50 text-white text-xs px-2 py-1 rounded-full">Antes</div>
-            </div>
-             <div className="absolute top-2 right-2 bg-black/50 text-white text-xs px-2 py-1 rounded-full">Después</div>
-
-            <div
-                className="absolute top-0 bottom-0 w-1 bg-white/50 cursor-ew-resize"
-                style={{ left: `calc(${sliderPosition}% - 2px)` }}
-            >
-                <div
-                    style={{ touchAction: 'none' }}
-                    onMouseDown={handleMouseDown}
-                    onTouchStart={handleTouchStart}
-                    className="h-full w-full absolute inset-0"
+            <CardContent className="p-0">
+                <div 
+                    ref={containerRef} 
+                    className="relative w-full aspect-[4/3] select-none overflow-hidden cursor-ew-resize"
+                    onMouseDown={handleInteractionStart}
+                    onTouchStart={handleInteractionStart}
                 >
-                    <div className="absolute top-1/2 -translate-y-1/2 -left-4 w-9 h-9 rounded-full bg-white/80 shadow-md flex items-center justify-center backdrop-blur-sm">
-                        <svg className="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7l-4 4m0 0l4 4m-4-4h16m0 0l-4-4m0 0l4 4" /></svg>
+                    <Image
+                        src={item.afterImage.src}
+                        alt={item.afterImage.alt}
+                        fill
+                        className="object-cover pointer-events-none"
+                        data-ai-hint={item.afterImage.hint}
+                        priority
+                    />
+                    <div
+                        className="absolute top-0 left-0 right-0 bottom-0 w-full aspect-[4/3] select-none overflow-hidden"
+                        style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
+                    >
+                        <Image
+                            src={item.beforeImage.src}
+                            alt={item.beforeImage.alt}
+                            fill
+                            className="object-cover pointer-events-none"
+                            data-ai-hint={item.beforeImage.hint}
+                            priority
+                        />
+                         <div className="absolute top-2 left-2 bg-black/50 text-white text-xs px-2 py-1 rounded-full pointer-events-none">Antes</div>
+                    </div>
+                     <div className="absolute top-2 right-2 bg-black/50 text-white text-xs px-2 py-1 rounded-full pointer-events-none">Después</div>
+
+                    <div
+                        className="absolute top-0 bottom-0 w-0.5 bg-white/80 pointer-events-none"
+                        style={{ left: `${sliderPosition}%` }}
+                    >
+                        <div
+                            className="absolute top-1/2 -translate-y-1/2 -left-4 w-8 h-8 rounded-full bg-white/80 shadow-md flex items-center justify-center backdrop-blur-sm pointer-events-none"
+                        >
+                            <svg className="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7l-4 4m0 0l4 4m-4-4h16m0 0l-4-4m0 0l4 4" /></svg>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </div>
-        </CardContent>
+            </CardContent>
         </Card>
     );
 }
