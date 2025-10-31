@@ -50,11 +50,41 @@ export default function Home() {
     return <HeroSection content={siteContent.hero} isAdmin={isAdmin} updateContent={siteContext.updateContent} />;
   }, [isLoading, siteContent, isAdmin, siteContext.updateContent]);
 
+  const memoizedServices = useMemo(() => {
+    if (isLoading || !siteContent) return null;
+    return <ServicesSection context={siteContext} />;
+  }, [siteContext]);
+
+  const memoizedBeforeAfter = useMemo(() => {
+    if (isLoading || !siteContent) return null;
+    return <BeforeAfterSection context={siteContext} />;
+  }, [siteContext]);
+
+  const memoizedGallery = useMemo(() => {
+    if (isLoading || !siteContent) return null;
+    return <GallerySection context={siteContext} />;
+  }, [siteContext]);
+
+  const memoizedVideos = useMemo(() => {
+    if (isLoading || !siteContent) return null;
+    return <VideosSection context={siteContext} />;
+  }, [siteContext]);
+
   const memoizedCta = useMemo(() => {
     if (isLoading || !siteContent) return null;
     return <CtaSection content={siteContent.cta} isAdmin={isAdmin} updateContent={siteContext.updateContent} />;
   }, [isLoading, siteContent, isAdmin, siteContext.updateContent]);
-  
+
+  const memoizedReviews = useMemo(() => {
+    if (isLoading || !siteContent) return null;
+    return <ReviewsSection context={siteContext} onLoginRequest={() => setAuthModal('login')} />;
+  }, [siteContext]);
+
+  const memoizedAllies = useMemo(() => {
+    if (isLoading || !siteContent) return null;
+    return <AlliesSection context={siteContext} />;
+  }, [siteContext]);
+
   const memoizedFooter = useMemo(() => {
     if (isLoading || !siteContent) return null;
     return <Footer 
@@ -76,16 +106,13 @@ export default function Home() {
       <main className="flex-grow">
         {memoizedHero}
         <div className="container mx-auto px-4 py-16 sm:py-24 space-y-20 sm:space-y-32 relative z-10">
-          <ServicesSection context={siteContext} />
-          <BeforeAfterSection context={siteContext} />
-          <GallerySection context={siteContext} />
-          <VideosSection context={siteContext} />
+          {memoizedServices}
+          {memoizedBeforeAfter}
+          {memoizedGallery}
+          {memoizedVideos}
           {memoizedCta}
-          <ReviewsSection 
-            context={siteContext} 
-            onLoginRequest={() => setAuthModal('login')}
-          />
-          <AlliesSection context={siteContext} />
+          {memoizedReviews}
+          {memoizedAllies}
         </div>
       </main>
       {memoizedFooter}
