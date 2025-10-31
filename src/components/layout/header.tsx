@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { LogOut, User, Edit } from "lucide-react";
+import { LogOut, User, Edit, Menu } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -16,6 +16,7 @@ import type { Account } from "@/lib/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Logo } from "../ui/logo";
 import { ThemeToggle } from "../theme-toggle";
+import { Sheet, SheetContent, SheetTrigger, SheetClose } from "../ui/sheet";
 
 type HeaderProps = {
   currentUser: Account | null;
@@ -25,14 +26,15 @@ type HeaderProps = {
   onEditProfile: () => void;
 };
 
-export default function Header({ currentUser, logout, onLogin, onRegister, onEditProfile }: HeaderProps) {
-  const navLinks = [
-    { name: "Servicios", href: "#services" },
-    { name: "Resultados", href: "#before-after" },
-    { name: "Galería", href: "#gallery" },
-    { name: "Testimonios", href: "#reviews" },
-  ];
+const navLinks = [
+  { name: "Servicios", href: "#services" },
+  { name: "Resultados", href: "#before-after" },
+  { name: "Galería", href: "#gallery" },
+  { name: "Testimonios", href: "#reviews" },
+  { name: "Contacto", href: "#contact" },
+];
 
+export default function Header({ currentUser, logout, onLogin, onRegister, onEditProfile }: HeaderProps) {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 shadow-sm">
       <div className="container flex h-20 items-center justify-between">
@@ -83,15 +85,52 @@ export default function Header({ currentUser, logout, onLogin, onRegister, onEdi
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <>
+            <div className="hidden md:flex items-center gap-2">
               <Button variant="ghost" size="sm" onClick={onLogin}>
                 Iniciar Sesión
               </Button>
               <Button size="sm" onClick={onRegister}>
                 Registrarse
               </Button>
-            </>
+            </div>
           )}
+           <div className="md:hidden">
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="outline" size="icon">
+                  <Menu className="h-5 w-5" />
+                  <span className="sr-only">Abrir menú</span>
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right">
+                <nav className="flex flex-col gap-6 mt-8">
+                  {navLinks.map((link) => (
+                    <SheetClose asChild key={link.name}>
+                      <a href={link.href} className="text-lg font-medium text-foreground/80 transition-colors hover:text-foreground">
+                        {link.name}
+                      </a>
+                    </SheetClose>
+                  ))}
+                </nav>
+                <div className="mt-8 border-t pt-6">
+                  {!currentUser && (
+                    <div className="flex flex-col gap-4">
+                       <SheetClose asChild>
+                        <Button variant="ghost" onClick={onLogin}>
+                          Iniciar Sesión
+                        </Button>
+                      </SheetClose>
+                      <SheetClose asChild>
+                        <Button onClick={onRegister}>
+                          Registrarse
+                        </Button>
+                      </SheetClose>
+                    </div>
+                  )}
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
       </div>
     </header>

@@ -1,12 +1,11 @@
 
-
 "use client";
 
 import { useSiteContent } from '@/hooks/use-site-content';
 import { Skeleton } from '@/components/ui/skeleton';
 import { AuthModals } from '@/components/auth/auth-modals';
 import { EditProfileModal } from '@/components/auth/edit-profile-modal';
-import { useState, useMemo, memo } from 'react';
+import { useState, useMemo } from 'react';
 import dynamic from 'next/dynamic';
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
@@ -19,11 +18,6 @@ const VideosSection = dynamic(() => import('@/components/sections/videos-section
 const ReviewsSection = dynamic(() => import('@/components/sections/reviews-section'));
 const CtaSection = dynamic(() => import('@/components/sections/cta-section'));
 const AlliesSection = dynamic(() => import('@/components/sections/allies-section'));
-
-const MemoizedHero = memo(HeroSection);
-const MemoizedCta = memo(CtaSection);
-const MemoizedFooter = memo(Footer);
-
 
 export default function Home() {
   const siteContext = useSiteContent();
@@ -42,6 +36,26 @@ export default function Home() {
     />
   ), [currentUser, siteContext.logout]);
 
+  const memoizedHero = useMemo(() => {
+    if (isLoading || !siteContent) return null;
+    return <HeroSection content={siteContent.hero} isAdmin={isAdmin} updateContent={siteContext.updateContent} />;
+  }, [isLoading, siteContent, isAdmin, siteContext.updateContent]);
+
+  const memoizedCta = useMemo(() => {
+    if (isLoading || !siteContent) return null;
+    return <CtaSection content={siteContent.cta} isAdmin={isAdmin} updateContent={siteContext.updateContent} />;
+  }, [isLoading, siteContent, isAdmin, siteContext.updateContent]);
+  
+  const memoizedFooter = useMemo(() => {
+    if (isLoading || !siteContent) return null;
+    return <Footer 
+      contactInfo={siteContent.contact}
+      isAdmin={isAdmin}
+      updateContent={siteContext.updateContent}
+    />;
+  }, [isLoading, siteContent, isAdmin, siteContext.updateContent]);
+
+
   if (isLoading || !siteContent) {
     return <LoadingSkeleton />;
   }
@@ -51,13 +65,13 @@ export default function Home() {
       {memoizedHeader}
       
       <main className="flex-grow">
-        <MemoizedHero content={siteContent.hero} isAdmin={isAdmin} updateContent={siteContext.updateContent} />
+        {memoizedHero}
         <div className="container mx-auto px-4 py-16 sm:py-24 space-y-20 sm:space-y-32 relative z-10">
           <ServicesSection context={siteContext} />
           <BeforeAfterSection context={siteContext} />
           <GallerySection context={siteContext} />
           <VideosSection context={siteContext} />
-          <MemoizedCta content={siteContent.cta} isAdmin={isAdmin} updateContent={siteContext.updateContent} />
+          {memoizedCta}
           <ReviewsSection 
             context={siteContext} 
             onLoginRequest={() => setAuthModal('login')}
@@ -65,11 +79,7 @@ export default function Home() {
           <AlliesSection context={siteContext} />
         </div>
       </main>
-      <MemoizedFooter 
-        contactInfo={siteContent.contact}
-        isAdmin={isAdmin}
-        updateContent={siteContext.updateContent}
-      />
+      {memoizedFooter}
       <AuthModals
         modal={authModal}
         setModal={setAuthModal}
