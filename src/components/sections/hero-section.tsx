@@ -56,9 +56,14 @@ export default function HeroSection({ content, isAdmin, updateContent }: HeroSec
             />
           </div>
         )}
-        <Button asChild size="lg" className="mt-8 bg-accent hover:bg-accent/90">
-          <a href="#services">Explore Our Services</a>
-        </Button>
+        <div className="flex flex-col sm:flex-row gap-4 mt-8">
+            <Button asChild size="lg" className="bg-accent hover:bg-accent/90">
+              <a href="#services">Explorar Servicios</a>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="border-white text-white backdrop-blur-sm bg-white/10 hover:bg-white/20">
+              <a href="#contact">Reservar Cita</a>
+            </Button>
+        </div>
       </div>
     </section>
   );
