@@ -14,6 +14,11 @@ const heroImage = PlaceHolderImages.find(img => img.id === 'hero')!;
 const ctaImage = PlaceHolderImages.find(img => img.id === 'cta')!;
 const galleryImagesData = PlaceHolderImages.filter(img => img.id.startsWith('gallery'));
 const serviceImagesData = PlaceHolderImages.filter(img => img.id.startsWith('service'));
+const before1Image = PlaceHolderImages.find(img => img.id === 'before1')!;
+const after1Image = PlaceHolderImages.find(img => img.id === 'after1')!;
+const before2Image = PlaceHolderImages.find(img => img.id === 'before2')!;
+const after2Image = PlaceHolderImages.find(img => img.id === 'after2')!;
+
 
 const defaultContent: SiteContent = {
   hero: {
@@ -72,28 +77,28 @@ const defaultContent: SiteContent = {
       id: 'ba1',
       title: 'Tratamiento Facial',
       beforeImage: {
-        src: PlaceHolderImages.find(img => img.id === 'before1')?.imageUrl || '',
-        alt: 'Rostro antes del tratamiento',
-        hint: 'woman portrait',
+        src: before1Image.imageUrl,
+        alt: before1Image.description,
+        hint: before1Image.imageHint,
       },
       afterImage: {
-        src: PlaceHolderImages.find(img => img.id === 'after1')?.imageUrl || '',
-        alt: 'Rostro después del tratamiento',
-        hint: 'woman makeup',
+        src: after1Image.imageUrl,
+        alt: after1Image.description,
+        hint: after1Image.imageHint,
       }
     },
     {
       id: 'ba2',
       title: 'Diseño de Cejas',
       beforeImage: {
-        src: PlaceHolderImages.find(img => img.id === 'before2')?.imageUrl || '',
-        alt: 'Cejas antes del diseño',
-        hint: 'woman face',
+        src: before2Image.imageUrl,
+        alt: before2Image.description,
+        hint: before2Image.imageHint,
       },
       afterImage: {
-        src: PlaceHolderImages.find(img => img.id === 'after2')?.imageUrl || '',
-        alt: 'Cejas después del diseño',
-        hint: 'eyebrows',
+        src: after2Image.imageUrl,
+        alt: after2Image.description,
+        hint: after2Image.imageHint,
       }
     }
   ],
