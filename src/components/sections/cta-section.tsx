@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import type { SiteContent } from "@/lib/types";
 import { AnimateOnScroll } from "../animate-on-scroll";
 import { Facebook, Instagram, MessageCircle, Phone } from "lucide-react";
+import { Logo } from "../ui/logo";
 
 type CtaSectionProps = {
   content: SiteContent['cta'];
@@ -24,9 +25,9 @@ export default function CtaSection({ content, isAdmin, updateContent }: CtaSecti
         data-ai-hint={content.image.hint}
       />
       <div className="absolute inset-0 bg-black/60" />
-      <AnimateOnScroll className="relative z-10 p-8 sm:p-12 md:p-16 w-full flex flex-col items-center bg-background/80 backdrop-blur-sm rounded-xl shadow-2xl">
+      <AnimateOnScroll className="relative z-10 p-8 sm:p-12 md:p-16 w-full flex flex-col items-center bg-background/80 backdrop-blur-sm rounded-xl shadow-2xl max-w-4xl">
         
-        <span className="font-headline text-5xl font-bold text-primary mb-4">R</span>
+        <Logo className="h-16 w-auto mb-4 text-primary" />
         
         {isAdmin ? (
           <Input
