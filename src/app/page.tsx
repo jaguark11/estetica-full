@@ -78,7 +78,7 @@ export default function Home() {
             setIsOpen={setIsEditProfileOpen}
             currentUser={currentUser}
             updateProfile={siteContext.updateProfile}
-            changePassword={site.context.changePassword}
+            changePassword={siteContext.changePassword}
         />
       )}
     </div>

@@ -35,6 +35,7 @@ import {
 } from "@/components/ui/carousel";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import { SectionTitle } from "../ui/section-title";
 
 type VideosSectionProps = {
   context: ReturnType<typeof useSiteContent>;
@@ -66,10 +67,10 @@ export default function VideosSection({ context }: VideosSectionProps) {
   return (
     <section id="videos">
       <AnimateOnScroll className="text-center mb-12">
-        <h2 className="text-3xl md:text-4xl font-bold tracking-tight font-headline">Videos</h2>
-        <p className="mt-2 text-lg text-muted-foreground max-w-2xl mx-auto">
-          Mira nuestras historias, tutoriales y contenido detrás de cámaras.
-        </p>
+        <SectionTitle
+          title="Videos"
+          subtitle="Mira nuestras historias, tutoriales y contenido detrás de cámaras."
+        />
       </AnimateOnScroll>
 
       <Carousel

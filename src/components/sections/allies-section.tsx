@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Plus, Trash } from "lucide-react";
 import type { useSiteContent } from "@/hooks/use-site-content";
+import { SectionTitle } from '../ui/section-title';
 
 type AlliesSectionProps = {
   context: ReturnType<typeof useSiteContent>;
@@ -27,10 +28,10 @@ export default function AlliesSection({ context }: AlliesSectionProps) {
   return (
     <section id="allies">
       <AnimateOnScroll className="text-center mb-12">
-        <h2 className="text-3xl md:text-4xl font-bold tracking-tight font-headline">Marcas & Aliados</h2>
-        <p className="mt-2 text-lg text-secondary-foreground font-headline">
-          Majestuosos
-        </p>
+        <SectionTitle
+          title="Marcas & Aliados"
+          subtitle="Majestuosos"
+        />
       </AnimateOnScroll>
       
       <AnimateOnScroll delay="0.2s">

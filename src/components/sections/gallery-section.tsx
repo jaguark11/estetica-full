@@ -14,6 +14,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { useState } from "react";
 import type { useSiteContent } from "@/hooks/use-site-content";
 import type { GalleryImage } from "@/lib/types";
+import { SectionTitle } from "../ui/section-title";
 
 type GallerySectionProps = {
   context: ReturnType<typeof useSiteContent>;
@@ -43,10 +44,10 @@ export default function GallerySection({ context }: GallerySectionProps) {
   return (
     <section id="gallery">
       <AnimateOnScroll className="text-center mb-12">
-        <h2 className="text-3xl md:text-4xl font-bold tracking-tight font-headline">Galería</h2>
-        <p className="mt-2 text-lg text-muted-foreground max-w-2xl mx-auto">
-          Una colección curada de momentos y diseños que encarnan nuestra estética.
-        </p>
+        <SectionTitle 
+          title="Galería"
+          subtitle="Una colección curada de momentos y diseños que encarnan nuestra estética."
+        />
       </AnimateOnScroll>
       <div className="columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
         {siteContent!.gallery.map((image, index) => (

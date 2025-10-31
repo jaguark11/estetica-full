@@ -22,6 +22,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Card, CardContent } from "@/components/ui/card";
+import { SectionTitle } from "../ui/section-title";
 
 type BeforeAfterSectionProps = {
   context: ReturnType<typeof useSiteContent>;
@@ -51,10 +52,10 @@ export default function BeforeAfterSection({ context }: BeforeAfterSectionProps)
   return (
     <section id="before-after">
       <AnimateOnScroll className="text-center mb-12">
-        <h2 className="text-3xl md:text-4xl font-bold tracking-tight font-headline">Resultados que Inspiran Confianza</h2>
-        <p className="mt-2 text-lg text-muted-foreground max-w-2xl mx-auto">
-          Cada transformación es una historia de éxito y dedicación.
-        </p>
+        <SectionTitle 
+          title="Resultados que Inspiran Confianza"
+          subtitle="Cada transformación es una historia de éxito y dedicación."
+        />
       </AnimateOnScroll>
       
       <Carousel

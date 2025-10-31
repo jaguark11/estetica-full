@@ -30,6 +30,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
+import { SectionTitle } from "../ui/section-title";
 
 type ServicesSectionProps = {
   context: ReturnType<typeof useSiteContent>;
@@ -68,10 +69,10 @@ export default function ServicesSection({ context }: ServicesSectionProps) {
   return (
     <section id="services">
       <AnimateOnScroll className="text-center mb-12">
-        <h2 className="text-3xl md:text-4xl font-bold tracking-tight font-headline">Nuestros Servicios</h2>
-        <p className="mt-2 text-lg text-muted-foreground max-w-2xl mx-auto">
-          Ofrecemos una gama de servicios diseñados para aportar un toque de elegancia majestuosa a tu vida y marca.
-        </p>
+        <SectionTitle
+          title="Nuestros Servicios"
+          subtitle="Ofrecemos una gama de servicios diseñados para aportar un toque de elegancia majestuosa a tu vida y marca."
+        />
       </AnimateOnScroll>
       
       <Carousel

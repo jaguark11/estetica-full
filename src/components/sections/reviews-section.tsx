@@ -22,6 +22,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
+import { SectionTitle } from "../ui/section-title";
 
 type ReviewsSectionProps = {
   context: ReturnType<typeof useSiteContent>;
@@ -45,10 +46,10 @@ export default function ReviewsSection({ context, onLoginRequest }: ReviewsSecti
   return (
     <section id="reviews">
       <AnimateOnScroll className="text-center mb-12">
-        <h2 className="text-3xl md:text-4xl font-bold tracking-tight font-headline">Testimonios</h2>
-        <p className="mt-2 text-lg text-muted-foreground max-w-2xl mx-auto">
-          Escucha a nuestra comunidad de conocedores y colaboradores.
-        </p>
+        <SectionTitle 
+          title="Testimonios"
+          subtitle="Escucha a nuestra comunidad de conocedores y colaboradores."
+        />
       </AnimateOnScroll>
       
       {currentUser && <ReviewForm addReview={addReview} />}
