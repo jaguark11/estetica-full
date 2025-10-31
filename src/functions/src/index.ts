@@ -149,12 +149,14 @@ export const notifyUsers = functions.https.onCall(async (data: NotificationData,
 
 /**
  * Concede permisos de administrador a un usuario por su email.
+ * Solo puede ser ejecutada por el Súper Administrador.
  */
 export const setAdminClaim = functions.https.onCall(async (data, context) => {
-  if (context.auth?.token.admin !== true) {
+  const callerEmail = context.auth?.token.email;
+  if (callerEmail !== SUPER_ADMIN_EMAIL) {
     throw new functions.https.HttpsError(
       "permission-denied",
-      "Solo los administradores pueden realizar esta acción.",
+      "Solo el súper administrador puede realizar esta acción.",
     );
   }
 
@@ -175,12 +177,14 @@ export const setAdminClaim = functions.https.onCall(async (data, context) => {
 
 /**
  * Revoca los permisos de administrador de un usuario por su email.
+ * Solo puede ser ejecutada por el Súper Administrador.
  */
 export const revokeAdminClaim = functions.https.onCall(async (data, context) => {
-  if (context.auth?.token.admin !== true) {
+  const callerEmail = context.auth?.token.email;
+  if (callerEmail !== SUPER_ADMIN_EMAIL) {
     throw new functions.https.HttpsError(
       "permission-denied",
-      "Solo los administradores pueden realizar esta acción.",
+      "Solo el súper administrador puede realizar esta acción.",
     );
   }
 
@@ -191,7 +195,7 @@ export const revokeAdminClaim = functions.https.onCall(async (data, context) => 
   
   if (email.toLowerCase() === SUPER_ADMIN_EMAIL) {
     throw new functions.https.HttpsError(
-      "permission-denied",
+      "failed-precondition",
       "No se pueden revocar los permisos del superadministrador.",
     );
   }

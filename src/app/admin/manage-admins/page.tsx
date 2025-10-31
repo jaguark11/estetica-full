@@ -41,15 +41,17 @@ export default function ManageAdminsPage() {
       email: '',
     },
   });
+  
+  const isSuperAdmin = currentUser?.email === SUPER_ADMIN_EMAIL;
 
   const handleAction = async (action: 'grant' | 'revoke') => {
     setIsSubmitting(true);
     const email = form.getValues('email');
     
-    if (action === 'revoke' && (email.toLowerCase() === SUPER_ADMIN_EMAIL || email.toLowerCase() === currentUser?.email?.toLowerCase())) {
+    if (action === 'revoke' && email.toLowerCase() === SUPER_ADMIN_EMAIL) {
         toast({
             title: 'Acción no permitida',
-            description: 'No puedes revocar los permisos al superadministrador o a ti mismo.',
+            description: 'No puedes revocar los permisos al superadministrador.',
             variant: 'destructive',
         });
         setIsSubmitting(false);
@@ -96,7 +98,7 @@ export default function ManageAdminsPage() {
     );
   }
 
-  if (!currentUser || !isAdmin) {
+  if (!isSuperAdmin) {
     if (typeof window !== 'undefined') {
       router.push('/');
     }
@@ -109,7 +111,7 @@ export default function ManageAdminsPage() {
         <CardHeader>
           <CardTitle>Gestionar Administradores</CardTitle>
           <CardDescription>
-            Concede o revoca permisos de administrador a otros usuarios usando su correo electrónico. El superadministrador no puede ser modificado.
+            Concede o revoca permisos de administrador a otros usuarios usando su correo electrónico. Solo el Súper Administrador puede realizar esta acción.
           </CardDescription>
         </CardHeader>
         <CardContent>

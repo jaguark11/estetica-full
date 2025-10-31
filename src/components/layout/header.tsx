@@ -41,7 +41,11 @@ const navLinks = [
   { name: "Contacto", href: "#contact" },
 ];
 
+const SUPER_ADMIN_EMAIL = "kristiandavid2011@gmail.com";
+
 export default function Header({ currentUser, logout, onLogin, onRegister, onEditProfile, notificationsContext }: HeaderProps) {
+  const isSuperAdmin = currentUser?.email === SUPER_ADMIN_EMAIL;
+  
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 shadow-sm">
       <div className="container flex h-20 items-center justify-between">
@@ -100,12 +104,14 @@ export default function Header({ currentUser, logout, onLogin, onRegister, onEdi
                         <span>Notificar Usuarios</span>
                       </Link>
                     </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link href="/admin/manage-admins">
-                        <UserCog className="mr-2 h-4 w-4" />
-                        <span>Gestionar Admins</span>
-                      </Link>
-                    </DropdownMenuItem>
+                    {isSuperAdmin && (
+                      <DropdownMenuItem asChild>
+                        <Link href="/admin/manage-admins">
+                          <UserCog className="mr-2 h-4 w-4" />
+                          <span>Gestionar Admins</span>
+                        </Link>
+                      </DropdownMenuItem>
+                    )}
                   </>
                 )}
                 <DropdownMenuSeparator />
