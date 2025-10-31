@@ -100,12 +100,6 @@ export default function Header({ currentUser, logout, onLogin, onRegister, onEdi
                         <span>Notificar Usuarios</span>
                       </Link>
                     </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link href="/admin/manage-admins">
-                        <UserCog className="mr-2 h-4 w-4" />
-                        <span>Gestionar Admins</span>
-                      </Link>
-                    </DropdownMenuItem>
                   </>
                 )}
                 <DropdownMenuSeparator />

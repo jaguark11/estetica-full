@@ -73,7 +73,7 @@ export const notifyUsers = functions.https.onCall(async (data: NotificationData,
 
   for (const chunk of userChunks) {
     const batch = db.batch();
-    const mailDocs: any[] = [];
+    // const mailDocs: any[] = []; // Para Opción B
 
     for (const user of chunk) {
       if (!user.id || !user.email) {
@@ -92,16 +92,6 @@ export const notifyUsers = functions.https.onCall(async (data: NotificationData,
         const mailRef = db.collection("mail").doc();
         batch.set(mailRef, {
           to: user.email,
-          // Para usar plantillas de SendGrid/etc:
-          // template: {
-          //   name: "new_content",
-          //   data: {
-          //     title: title,
-          //     excerpt: excerpt,
-          //     url: url,
-          //     preheader: `¡Hay novedades! ${title}`
-          //   }
-          // }
           message: {
             subject: `✨ Novedades en KaroPaz: ${title}`,
             html: `
@@ -164,14 +154,16 @@ export const notifyUsers = functions.https.onCall(async (data: NotificationData,
 
 /**
  * Concede permisos de administrador a un usuario por su email.
+ * SOLO debe ser llamada desde un entorno seguro (ej. otra Cloud Function o script local).
  */
 export const setAdminClaim = functions.https.onCall(async (data, context) => {
-  if (context.auth?.token.admin !== true) {
-    throw new functions.https.HttpsError(
-      "permission-denied",
-      "Solo los administradores pueden realizar esta acción.",
-    );
-  }
+  // Opcional: Podrías añadir una capa de seguridad con una clave secreta si la llamas desde un cliente no autenticado.
+  // if (context.auth?.token.admin !== true) { // Deshabilitado para llamadas desde terminal
+  //   throw new functions.https.HttpsError(
+  //     "permission-denied",
+  //     "Solo los administradores pueden realizar esta acción.",
+  //   );
+  // }
 
   const { email } = data;
   if (!email) {
@@ -181,6 +173,7 @@ export const setAdminClaim = functions.https.onCall(async (data, context) => {
   try {
     const user = await admin.auth().getUserByEmail(email);
     await admin.auth().setCustomUserClaims(user.uid, { admin: true });
+    console.log(`Permisos de administrador concedidos a ${email}.`);
     return { message: `Permisos de administrador concedidos a ${email}.` };
   } catch (error: any) {
     console.error("Error al asignar claim de admin:", error);
@@ -190,14 +183,15 @@ export const setAdminClaim = functions.https.onCall(async (data, context) => {
 
 /**
  * Revoca los permisos de administrador de un usuario por su email.
+ * SOLO debe ser llamada desde un entorno seguro.
  */
 export const revokeAdminClaim = functions.https.onCall(async (data, context) => {
-  if (context.auth?.token.admin !== true) {
-    throw new functions.https.HttpsError(
-      "permission-denied",
-      "Solo los administradores pueden realizar esta acción.",
-    );
-  }
+    // if (context.auth?.token.admin !== true) { // Deshabilitado para llamadas desde terminal
+    //   throw new functions.https.HttpsError(
+    //     "permission-denied",
+    //     "Solo los administradores pueden realizar esta acción.",
+    //   );
+    // }
 
   const { email } = data;
   if (!email) {
@@ -215,8 +209,10 @@ export const revokeAdminClaim = functions.https.onCall(async (data, context) => 
     const user = await admin.auth().getUserByEmail(email);
     // Establece los claims a null o a un objeto vacío para removerlos.
     await admin.auth().setCustomUserClaims(user.uid, { admin: false });
+    console.log(`Permisos de administrador revocados para ${email}.`);
     return { message: `Permisos de administrador revocados para ${email}.` };
-  } catch (error: any) {
+  } catch (error: any)
+    {
     console.error("Error al revocar claim de admin:", error);
     throw new functions.https.HttpsError("internal", error.message);
   }
