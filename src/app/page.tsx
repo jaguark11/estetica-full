@@ -59,7 +59,10 @@ export default function Home() {
           <VideosSection context={siteContext} />
           <Ornament className="w-80 mx-auto text-primary/50" />
           <CtaSection content={siteContent.cta} isAdmin={isAdmin} updateContent={siteContext.updateContent} />
-          <ReviewsSection context={siteContext} />
+          <ReviewsSection 
+            context={siteContext} 
+            onLoginRequest={() => setAuthModal('login')}
+          />
           <Ornament className="w-80 mx-auto text-primary/50" />
           <AlliesSection context={siteContext} />
         </div>

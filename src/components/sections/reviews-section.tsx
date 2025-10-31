@@ -23,6 +23,7 @@ import {
 
 type ReviewsSectionProps = {
   context: ReturnType<typeof useSiteContent>;
+  onLoginRequest: () => void;
 };
 
 const reviewSchema = z.object({
@@ -30,8 +31,14 @@ const reviewSchema = z.object({
   rating: z.number().min(1, "Rating is required").max(5),
 });
 
-export default function ReviewsSection({ context }: ReviewsSectionProps) {
+export default function ReviewsSection({ context, onLoginRequest }: ReviewsSectionProps) {
   const { siteContent, currentUser, isAdmin, addReview, deleteReview } = context;
+
+  const handleLeaveReviewClick = () => {
+    if (!currentUser) {
+      onLoginRequest();
+    }
+  };
 
   return (
     <section id="reviews">
@@ -92,7 +99,16 @@ export default function ReviewsSection({ context }: ReviewsSectionProps) {
           </Carousel>
         ) : (
           <AnimateOnScroll>
-            <p className="text-center text-muted-foreground pt-8">Be the first to leave a review.</p>
+            <div className="text-center pt-8">
+              {!currentUser ? (
+                <>
+                  <p className="text-muted-foreground mb-4">Be the first to leave a review.</p>
+                  <Button onClick={handleLeaveReviewClick}>Leave a Review</Button>
+                </>
+              ) : (
+                <p className="text-muted-foreground">Be the first to leave a review.</p>
+              )}
+            </div>
           </AnimateOnScroll>
         )}
       </AnimateOnScroll>
