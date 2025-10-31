@@ -1,0 +1,41 @@
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      // Los usuarios pueden leer y actualizar sus propios datos de perfil.
+      allow read, update: if request.auth != null && request.auth.uid == uid;
+      
+      // Nadie puede crear o eliminar perfiles de usuario directamente. Se hace vía Auth.
+      allow create, delete: if false;
+
+      match /notifications/{nid} {
+        // Un usuario puede leer sus propias notificaciones.
+        allow read: if request.auth != null && request.auth.uid == uid;
+        
+        // Un usuario puede marcar sus propias notificaciones como leídas.
+        // No puede cambiar ningún otro campo.
+        allow update: if request.auth != null
+                      && request.auth.uid == uid
+                      && request.resource.data.read == true
+                      && request.resource.data.keys().hasOnly(['read', 'readAt']);
+                      
+        // Nadie puede crear o borrar notificaciones directamente. Lo hace la Cloud Function.
+        allow create, delete: if false;
+      }
+    }
+    
+    // Nadie excepto el backend (Cloud Functions) puede escribir en la colección /mail.
+    match /mail/{id} {
+      allow read, write: if false;
+    }
+
+    // Reglas para el resto del contenido (servicios, galería, etc.)
+    // Por simplicidad, se asume que este contenido es público para lectura.
+    // La escritura se gestiona desde el panel de admin que debería usar el SDK de Admin.
+    match /{collection}/{docId} {
+        allow read: if true;
+        allow write: if false; // Solo el admin puede escribir, pero se hará desde el backend o con reglas más complejas.
+    }
+  }
+}

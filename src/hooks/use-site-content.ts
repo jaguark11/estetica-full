@@ -179,32 +179,54 @@ export function useSiteContent() {
       let content: SiteContent;
       if (storedContent) {
         let parsedContent = JSON.parse(storedContent);
-        content = { ...defaultContent, ...parsedContent, hero: parsedContent.hero || defaultContent.hero, about: parsedContent.about || defaultContent.about, services: parsedContent.services || defaultContent.services, gallery: parsedContent.gallery || defaultContent.gallery, videos: parsedContent.videos || defaultContent.videos, cta: parsedContent.cta || defaultContent.cta, allies: parsedContent.allies || defaultContent.allies, beforeAndAfter: parsedContent.beforeAndAfter || defaultContent.beforeAndAfter, contact: parsedContent.contact || defaultContent.contact, notifications: parsedContent.notifications || [] };
+        // Ensure all top-level keys from defaultContent are present
+        content = { ...defaultContent, ...parsedContent };
+
+        // Deep merge for nested objects to avoid losing new properties
+        content.hero = { ...defaultContent.hero, ...parsedContent.hero };
+        content.cta = { ...defaultContent.cta, ...parsedContent.cta };
+        content.about = { ...defaultContent.about, ...parsedContent.about };
+        content.contact = { ...defaultContent.contact, ...parsedContent.contact };
+        content.allies = { 
+          ...defaultContent.allies, 
+          ...parsedContent.allies,
+          image: { ...defaultContent.allies.image, ...(parsedContent.allies?.image || {}) }
+        };
+
+        // Ensure arrays are not empty/undefined from old storage versions
+        content.services = parsedContent.services || defaultContent.services;
+        content.gallery = parsedContent.gallery || defaultContent.gallery;
+        content.videos = parsedContent.videos || defaultContent.videos;
+        content.beforeAndAfter = parsedContent.beforeAndAfter || defaultContent.beforeAndAfter;
+        content.notifications = parsedContent.notifications || [];
+        content.accounts = parsedContent.accounts || [];
+
+        content.accounts.forEach(acc => {
+          if (acc.notifyBell === undefined) acc.notifyBell = true;
+          if (acc.notifyEmail === undefined) acc.notifyEmail = true;
+        });
         
-        if (!content.allies || typeof content.allies.list === 'undefined' || typeof content.allies.image === 'undefined' || !content.allies.image.alt) {
-            content.allies = defaultContent.allies;
-        }
-
-        if (!content.contact.supportEmail) {
-          content.contact.supportEmail = defaultContent.contact.supportEmail;
-        }
-
-        content.services.forEach((service, index) => {
-          if (!service.image) {
-            service.image = serviceImagesData[index]?.imageUrl || '';
-          }
-        })
       } else {
         content = { ...defaultContent, accounts: [], notifications: [] };
       }
       
       let adminAccount = content.accounts.find(acc => acc.email === ADMIN_EMAIL);
       if (!adminAccount) {
-        adminAccount = { id: 'admin', name: 'Admin', email: ADMIN_EMAIL, passwordHash: simpleHash(ADMIN_PASSWORD), profilePictureUrl: 'https://picsum.photos/seed/admin/200' };
+        adminAccount = { 
+          id: 'admin', 
+          name: 'Admin', 
+          email: ADMIN_EMAIL, 
+          passwordHash: simpleHash(ADMIN_PASSWORD), 
+          profilePictureUrl: 'https://picsum.photos/seed/admin/200',
+          isAdmin: true,
+          notifyEmail: true,
+          notifyBell: true,
+        };
         content.accounts.push(adminAccount);
       } else {
         adminAccount.passwordHash = simpleHash(ADMIN_PASSWORD);
         adminAccount.name = 'Admin';
+        adminAccount.isAdmin = true;
       }
       
       localStorage.setItem(SITE_CONTENT_KEY, JSON.stringify(content));
@@ -216,7 +238,16 @@ export function useSiteContent() {
       }
     } catch (error) {
       console.error("No se pudo acceder al almacenamiento web:", error);
-      const adminAccount = { id: 'admin', name: 'Admin', email: ADMIN_EMAIL, passwordHash: simpleHash(ADMIN_PASSWORD), profilePictureUrl: 'https://picsum.photos/seed/admin/200' };
+      const adminAccount: Account = { 
+        id: 'admin', 
+        name: 'Admin', 
+        email: ADMIN_EMAIL, 
+        passwordHash: simpleHash(ADMIN_PASSWORD), 
+        profilePictureUrl: 'https://picsum.photos/seed/admin/200',
+        isAdmin: true,
+        notifyEmail: true,
+        notifyBell: true,
+      };
       const contentWithAdmin = { ...defaultContent, accounts: [adminAccount] };
       setSiteContent(contentWithAdmin);
     } finally {
@@ -238,7 +269,15 @@ export function useSiteContent() {
     if (siteContent.accounts.find(acc => acc.email === email)) {
       return { success: false, message: 'Ya existe una cuenta con este correo electrónico.' };
     }
-    const newAccount: Account = { id: Date.now().toString(), name, email, passwordHash: simpleHash(password), profilePictureUrl: `https://picsum.photos/seed/${email}/200` };
+    const newAccount: Account = { 
+      id: Date.now().toString(), 
+      name, 
+      email, 
+      passwordHash: simpleHash(password), 
+      profilePictureUrl: `https://picsum.photos/seed/${email}/200`,
+      notifyEmail: true,
+      notifyBell: true,
+    };
     const newAccounts = [...siteContent.accounts, newAccount];
     persistContent({ ...siteContent, accounts: newAccounts });
     return { success: true, message: '¡Registro exitoso! Ahora puedes iniciar sesión.' };
@@ -260,17 +299,17 @@ export function useSiteContent() {
     sessionStorage.removeItem(SESSION_KEY);
   }, []);
 
-  const isAdmin = sessionEmail === ADMIN_EMAIL;
   const currentUserAccount = siteContent?.accounts.find(acc => acc.email === sessionEmail);
+  const isAdmin = currentUserAccount?.isAdmin || false;
 
-  const updateProfile = useCallback((data: {name?: string; profilePictureUrl?: string;}) => {
+  const updateProfile = useCallback((data: {name?: string; profilePictureUrl?: string; notifyEmail?: boolean; notifyBell?: boolean;}) => {
     if (!siteContent || !currentUserAccount) return { success: false, message: 'No has iniciado sesión.' };
     
     const updatedAccount = { ...currentUserAccount, ...data };
     const newAccounts = siteContent.accounts.map(acc => acc.id === updatedAccount.id ? updatedAccount : acc);
 
     let newReviews = siteContent.reviews;
-    if (data.name) {
+    if (data.name && data.name !== currentUserAccount.name) {
       newReviews = siteContent.reviews.map(review => {
         if (review.authorId === currentUserAccount.id) {
           return { ...review, authorName: data.name };
@@ -299,21 +338,21 @@ export function useSiteContent() {
 
   const updateContent = useCallback((path: string, value: any) => {
     if (!siteContent || !isAdmin) return;
-    
+
     const keys = path.split('.');
     const newContent = JSON.parse(JSON.stringify(siteContent));
 
     let current: any = newContent;
     for (let i = 0; i < keys.length - 1; i++) {
         if (current[keys[i]] === undefined) {
-            current[keys[i]] = {};
+            current[keys[i]] = {}; // Create object if it doesn't exist
         }
         current = current[keys[i]];
     }
-
+    
     const lastKey = keys[keys.length - 1];
 
-    if(lastKey === 'src' && keys.includes('image')) {
+    if(lastKey === 'src' && path.includes('image')) {
         const imageId = current.id;
         const placeholderData = PlaceHolderImages.find(p => p.id === imageId);
         current.src = value;
@@ -327,17 +366,19 @@ export function useSiteContent() {
   }, [siteContent, isAdmin, persistContent]);
 
   const addNotification = useCallback((message: string, href: string) => {
-    if (!siteContent || !isAdmin) return;
+    if (!siteContent) return; // Allow admin or system to add
     const newNotification: Notification = {
       id: Date.now().toString(),
-      message,
-      href,
+      type: 'general',
+      title: message,
+      url: href,
       createdAt: new Date().toISOString(),
+      read: false
     };
     // Keep only the last 20 notifications
     const updatedNotifications = [newNotification, ...siteContent.notifications].slice(0, 20);
     persistContent({ ...siteContent, notifications: updatedNotifications });
-  }, [siteContent, isAdmin, persistContent]);
+  }, [siteContent, persistContent]);
 
   const markNotificationsAsSeen = useCallback(() => {
     if (!siteContent || !currentUserAccount) return;

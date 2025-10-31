@@ -18,12 +18,13 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import type { Dispatch, SetStateAction } from "react";
 import type { Account } from "@/lib/types";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Switch } from "../ui/switch";
 
 type EditProfileModalProps = {
   isOpen: boolean;
   setIsOpen: Dispatch<SetStateAction<boolean>>;
   currentUser: Account;
-  updateProfile: (data: { name?: string; profilePictureUrl?: string; }) => { success: boolean; message: string };
+  updateProfile: (data: { name?: string; profilePictureUrl?: string; notifyEmail?: boolean; notifyBell?: boolean; }) => { success: boolean; message: string };
   changePassword: (currentPassword: string, newPassword: string) => { success: boolean; message: string };
 };
 
@@ -41,10 +42,13 @@ const passwordSchema = z.object({
   path: ["confirmPassword"],
 });
 
+const notificationsSchema = z.object({
+  notifyEmail: z.boolean(),
+  notifyBell: z.boolean(),
+});
+
 
 export function EditProfileModal({ isOpen, setIsOpen, currentUser, updateProfile, changePassword }: EditProfileModalProps) {
-  const { toast } = useToast();
-
   const handleOpenChange = (open: boolean) => {
     if (!open) {
       setIsOpen(false);
@@ -53,21 +57,25 @@ export function EditProfileModal({ isOpen, setIsOpen, currentUser, updateProfile
 
   return (
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
-      <DialogContent className="sm:max-w-[425px]">
+      <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>Editar Perfil</DialogTitle>
           <DialogDescription>Realiza cambios en tu perfil aquí. Haz clic en guardar cuando hayas terminado.</DialogDescription>
         </DialogHeader>
         <Tabs defaultValue="profile" className="w-full">
-          <TabsList className="grid w-full grid-cols-2">
+          <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="profile">Perfil</TabsTrigger>
             <TabsTrigger value="password">Contraseña</TabsTrigger>
+            <TabsTrigger value="notifications">Notificaciones</TabsTrigger>
           </TabsList>
           <TabsContent value="profile">
-            <ProfileForm currentUser={currentUser} updateProfile={updateProfile} setIsOpen={setIsOpen} toast={toast} />
+            <ProfileForm currentUser={currentUser} updateProfile={updateProfile} setIsOpen={setIsOpen} />
           </TabsContent>
           <TabsContent value="password">
-            <PasswordForm changePassword={changePassword} setIsOpen={setIsOpen} toast={toast} />
+            <PasswordForm changePassword={changePassword} setIsOpen={setIsOpen} />
+          </TabsContent>
+           <TabsContent value="notifications">
+            <NotificationsForm currentUser={currentUser} updateProfile={updateProfile} setIsOpen={setIsOpen} />
           </TabsContent>
         </Tabs>
       </DialogContent>
@@ -75,7 +83,8 @@ export function EditProfileModal({ isOpen, setIsOpen, currentUser, updateProfile
   );
 }
 
-function ProfileForm({ currentUser, updateProfile, setIsOpen, toast }: any) {
+function ProfileForm({ currentUser, updateProfile, setIsOpen }: { currentUser: Account, updateProfile: any, setIsOpen: any }) {
+  const { toast } = useToast();
   const form = useForm<z.infer<typeof profileSchema>>({
     resolver: zodResolver(profileSchema),
     defaultValues: { 
@@ -131,7 +140,8 @@ function ProfileForm({ currentUser, updateProfile, setIsOpen, toast }: any) {
   );
 }
 
-function PasswordForm({ changePassword, setIsOpen, toast }: any) {
+function PasswordForm({ changePassword, setIsOpen }: any) {
+  const { toast } = useToast();
   const form = useForm<z.infer<typeof passwordSchema>>({
     resolver: zodResolver(passwordSchema),
     defaultValues: { currentPassword: "", newPassword: "", confirmPassword: "" },
@@ -193,6 +203,77 @@ function PasswordForm({ changePassword, setIsOpen, toast }: any) {
           )}
         />
         <Button type="submit" className="w-full">Cambiar Contraseña</Button>
+      </form>
+    </Form>
+  );
+}
+
+function NotificationsForm({ currentUser, updateProfile, setIsOpen }: { currentUser: Account, updateProfile: any, setIsOpen: any }) {
+  const { toast } = useToast();
+  const form = useForm<z.infer<typeof notificationsSchema>>({
+    resolver: zodResolver(notificationsSchema),
+    defaultValues: {
+      notifyEmail: currentUser.notifyEmail ?? true,
+      notifyBell: currentUser.notifyBell ?? true,
+    },
+  });
+
+  function onSubmit(values: z.infer<typeof notificationsSchema>) {
+    const result = updateProfile(values);
+    toast({
+      title: result.success ? "Éxito" : "Error",
+      description: result.message,
+      variant: result.success ? "default" : "destructive",
+    });
+    if (result.success) {
+      setIsOpen(false);
+    }
+  }
+
+  return (
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 py-4">
+        <FormField
+          control={form.control}
+          name="notifyEmail"
+          render={({ field }) => (
+            <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
+              <div className="space-y-0.5">
+                <FormLabel className="text-base">Notificaciones por Correo</FormLabel>
+                <DialogDescription>
+                  Recibir un correo cuando haya contenido nuevo.
+                </DialogDescription>
+              </div>
+              <FormControl>
+                <Switch
+                  checked={field.value}
+                  onCheckedChange={field.onChange}
+                />
+              </FormControl>
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="notifyBell"
+          render={({ field }) => (
+            <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
+              <div className="space-y-0.5">
+                <FormLabel className="text-base">Notificaciones en la Web</FormLabel>
+                <DialogDescription>
+                  Mostrar novedades en la campana de notificaciones.
+                </DialogDescription>
+              </div>
+              <FormControl>
+                <Switch
+                  checked={field.value}
+                  onCheckedChange={field.onChange}
+                />
+              </FormControl>
+            </FormItem>
+          )}
+        />
+        <Button type="submit" className="w-full">Guardar Preferencias</Button>
       </form>
     </Form>
   );

@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Bell, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -27,12 +27,14 @@ export function NotificationsBell({ currentUser, notifications, markAsSeen }: No
   const [hasUnread, setHasUnread] = useState(false);
 
   useEffect(() => {
-    if (notifications.length > 0) {
+    if (notifications.length > 0 && currentUser.notifyBell) {
       const lastNotificationDate = new Date(notifications[0].createdAt);
       const lastCheckedDate = currentUser.lastCheckedNotifications ? new Date(currentUser.lastCheckedNotifications) : new Date(0);
       setHasUnread(lastNotificationDate > lastCheckedDate);
+    } else {
+      setHasUnread(false);
     }
-  }, [notifications, currentUser.lastCheckedNotifications]);
+  }, [notifications, currentUser.lastCheckedNotifications, currentUser.notifyBell]);
 
   const handleOpenChange = (open: boolean) => {
     if (open && hasUnread) {
@@ -43,11 +45,15 @@ export function NotificationsBell({ currentUser, notifications, markAsSeen }: No
       }, 1000);
     }
   };
+
+  if (!currentUser.notifyBell) {
+    return null;
+  }
   
   return (
     <DropdownMenu onOpenChange={handleOpenChange}>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" className="relative">
+        <Button variant="ghost" size="icon" className="relative" aria-label="Ver notificaciones">
           <Bell className="h-5 w-5" />
           {hasUnread && (
             <span className="absolute top-1.5 right-1.5 flex h-2.5 w-2.5">
@@ -55,7 +61,6 @@ export function NotificationsBell({ currentUser, notifications, markAsSeen }: No
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
             </span>
           )}
-          <span className="sr-only">Ver notificaciones</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-80">
@@ -65,10 +70,10 @@ export function NotificationsBell({ currentUser, notifications, markAsSeen }: No
           <div className="max-h-96 overflow-y-auto">
             {notifications.map((notification) => (
               <DropdownMenuItem key={notification.id} asChild>
-                <Link href={notification.href} className="flex items-start gap-3 py-2 px-3 cursor-pointer">
+                <Link href={notification.url} className="flex items-start gap-3 py-2 px-3 cursor-pointer">
                   <Sparkles className="h-4 w-4 mt-1 text-primary shrink-0" />
                   <div className="flex-grow">
-                    <p className="text-sm text-foreground">{notification.message}</p>
+                    <p className="text-sm text-foreground">{notification.title}</p>
                     <p className="text-xs text-muted-foreground">
                       {formatDistanceToNow(new Date(notification.createdAt), { addSuffix: true, locale: es })}
                     </p>

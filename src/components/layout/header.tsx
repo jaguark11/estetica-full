@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { LogOut, User, Edit, Menu } from "lucide-react";
+import { LogOut, User, Edit, Menu, Shield } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -92,6 +92,15 @@ export default function Header({ currentUser, logout, onLogin, onRegister, onEdi
                   <Edit className="mr-2 h-4 w-4" />
                   <span>Editar Perfil</span>
                 </DropdownMenuItem>
+                 {currentUser.isAdmin && (
+                  <DropdownMenuItem asChild>
+                    <Link href="/admin/notify">
+                      <Shield className="mr-2 h-4 w-4" />
+                      <span>Panel de Admin</span>
+                    </Link>
+                  </DropdownMenuItem>
+                )}
+                <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={logout}>
                   <LogOut className="mr-2 h-4 w-4" />
                   <span>Cerrar Sesión</span>

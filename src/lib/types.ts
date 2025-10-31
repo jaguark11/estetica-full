@@ -2,18 +2,27 @@
 
 export interface Notification {
   id: string;
-  message: string;
-  href: string; // Link to the content, e.g., '#services'
+  type: 'new_content' | 'general';
+  contentId?: string; // ID del servicio, imagen, etc.
+  title: string;
+  url: string; // Enlace al contenido
   createdAt: string; // ISO date string
+  read: boolean;
+  readAt?: string; // ISO date string
 }
 
 export interface Account {
   id: string;
   name: string;
   email: string;
-  passwordHash: string; // En una aplicación real, nunca almacenes contraseñas en texto plano. Aquí es solo una simulación.
+  passwordHash: string;
   profilePictureUrl?: string;
-  lastCheckedNotifications?: string; // ISO date string
+  lastCheckedNotifications?: string;
+  // Preferencias de notificación
+  notifyEmail: boolean;
+  notifyBell: boolean;
+  // Rol de admin
+  isAdmin?: boolean;
 }
 
 export interface Review {
@@ -59,7 +68,7 @@ export interface GalleryImage {
 
 export interface Video {
   id: string;
-  title: string;
+  title:string;
   videoUrl: string;
   thumbnailUrl: string;
   hint: string;
