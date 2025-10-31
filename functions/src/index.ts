@@ -158,3 +158,57 @@ export const notifyUsers = functions.https.onCall(async (data: NotificationData,
     errors: errorDetails,
   };
 });
+
+
+/**
+ * Concede permisos de administrador a un usuario por su email.
+ */
+export const setAdminClaim = functions.https.onCall(async (data, context) => {
+  if (context.auth?.token.admin !== true) {
+    throw new functions.https.HttpsError(
+      "permission-denied",
+      "Solo los administradores pueden realizar esta acción.",
+    );
+  }
+
+  const { email } = data;
+  if (!email) {
+    throw new functions.https.HttpsError("invalid-argument", "El email es requerido.");
+  }
+
+  try {
+    const user = await admin.auth().getUserByEmail(email);
+    await admin.auth().setCustomUserClaims(user.uid, { admin: true });
+    return { message: `Permisos de administrador concedidos a ${email}.` };
+  } catch (error: any) {
+    console.error("Error al asignar claim de admin:", error);
+    throw new functions.https.HttpsError("internal", error.message);
+  }
+});
+
+/**
+ * Revoca los permisos de administrador de un usuario por su email.
+ */
+export const revokeAdminClaim = functions.https.onCall(async (data, context) => {
+  if (context.auth?.token.admin !== true) {
+    throw new functions.https.HttpsError(
+      "permission-denied",
+      "Solo los administradores pueden realizar esta acción.",
+    );
+  }
+
+  const { email } = data;
+  if (!email) {
+    throw new functions.https.HttpsError("invalid-argument", "El email es requerido.");
+  }
+
+  try {
+    const user = await admin.auth().getUserByEmail(email);
+    // Establece los claims a null o a un objeto vacío para removerlos.
+    await admin.auth().setCustomUserClaims(user.uid, { admin: false });
+    return { message: `Permisos de administrador revocados para ${email}.` };
+  } catch (error: any) {
+    console.error("Error al revocar claim de admin:", error);
+    throw new functions.httpshttps.HttpsError("internal", error.message);
+  }
+});

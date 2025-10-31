@@ -14,7 +14,6 @@ service cloud.firestore {
         allow read: if request.auth != null && request.auth.uid == uid;
         
         // Un usuario puede marcar sus propias notificaciones como leídas.
-        // No puede cambiar ningún otro campo.
         allow update: if request.auth != null
                       && request.auth.uid == uid
                       && request.resource.data.read == true
@@ -30,12 +29,10 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
-    // Reglas para el resto del contenido (servicios, galería, etc.)
-    // Por simplicidad, se asume que este contenido es público para lectura.
-    // La escritura se gestiona desde el panel de admin que debería usar el SDK de Admin.
-    match /{collection}/{docId} {
-        allow read: if true;
-        allow write: if false; // Solo el admin puede escribir, pero se hará desde el backend o con reglas más complejas.
+    // El resto de colecciones son públicas para lectura. La escritura está deshabilitada por defecto.
+    match /{document=**} {
+      allow read: if true;
+      allow write: if false;
     }
   }
 }
