@@ -99,9 +99,9 @@ export default function Footer({ contactInfo, isAdmin, updateContent }: FooterPr
             </ul>
           </div>
         </div>
-        <div className="border-t mt-12 pt-6 text-center text-sm text-muted-foreground">
+        <div className="border-t mt-12 pt-6 flex justify-between items-center text-sm text-muted-foreground">
           <p>&copy; {currentYear} KaroPaz. Todos los derechos reservados.</p>
-          <p className="mt-2 italic">KristianCreator</p>
+          <p className="font-signature italic">KristianCreator</p>
         </div>
       </div>
     </footer>

@@ -20,6 +20,7 @@ export default {
         body: ['var(--font-poppins)', 'sans-serif'],
         headline: ['var(--font-playfair-display)', 'serif'],
         code: ['monospace'],
+        signature: ['Times New Roman', 'serif'],
       },
       colors: {
         background: 'hsl(var(--background))',
