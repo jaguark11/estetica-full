@@ -12,7 +12,7 @@ export default function Footer() {
           {/* Brand Section */}
           <div className="flex flex-col items-center md:items-start">
              <Link href="/" className="flex items-center gap-2 mb-4">
-              <Logo className="h-16 w-auto" />
+              <Logo className="h-12 w-auto" />
             </Link>
             <h3 className="text-xl font-headline font-bold text-primary">KaroPaz</h3>
             <p className="mt-2 text-muted-foreground">

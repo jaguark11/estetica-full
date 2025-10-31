@@ -8,7 +8,6 @@ import { AuthModals } from '@/components/auth/auth-modals';
 import { EditProfileModal } from '@/components/auth/edit-profile-modal';
 import { useState, useMemo, memo } from 'react';
 import dynamic from 'next/dynamic';
-import { Logo } from '@/components/ui/logo';
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
 
@@ -50,45 +49,26 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
       {memoizedHeader}
-
-      <div className="hidden lg:block fixed top-1/2 -translate-y-1/2 left-8 w-40 h-auto text-primary/20 -rotate-90">
-        <Logo className="w-full h-auto" />
-      </div>
-       <div className="hidden lg:block fixed top-1/2 -translate-y-1/2 right-8 w-40 h-auto text-primary/20 rotate-90">
-        <Logo className="w-full h-auto" />
-      </div>
       
       <main className="flex-grow">
         <MemoizedHero content={siteContent.hero} isAdmin={isAdmin} updateContent={siteContext.updateContent} />
         <div className="container mx-auto px-4 py-16 sm:py-24 space-y-20 sm:space-y-32 relative z-10">
-          <div className="w-80 mx-auto text-primary/50">
-            <Logo className="w-full h-auto" />
-          </div>
           <ServicesSection context={siteContext} />
           <BeforeAfterSection context={siteContext} />
-          <div className="w-80 mx-auto text-primary/50">
-             <Logo className="w-full h-auto" />
-          </div>
           <GallerySection context={siteContext} />
           <VideosSection context={siteContext} />
-          <div className="w-80 mx-auto text-primary/50">
-             <Logo className="w-full h-auto" />
-          </div>
           <MemoizedCta content={siteContent.cta} isAdmin={isAdmin} updateContent={siteContext.updateContent} />
           <ReviewsSection 
             context={siteContext} 
             onLoginRequest={() => setAuthModal('login')}
           />
-          <div className="w-80 mx-auto text-primary/50">
-             <Logo className="w-full h-auto" />
-          </div>
           <AlliesSection context={siteContext} />
         </div>
       </main>
       <MemoizedFooter />
       <AuthModals
         modal={authModal}
-        setModal={setAuthModal}
+        setModal={setModal}
         login={siteContext.login}
         register={siteContext.register}
       />
