@@ -32,7 +32,7 @@ export default function Home() {
       />
       <main className="flex-grow">
         <HeroSection content={siteContent.hero} isAdmin={siteContext.isAdmin} updateContent={siteContext.updateContent} />
-        <div className="container mx-auto px-4 py-16 sm:py-24 space-y-20 sm:space-y-32">
+        <div className="container mx-auto px-4 py-16 sm:py-24 space-y-20 sm:space-y-32 relative z-10">
           <AboutSection content={siteContent.about} isAdmin={siteContext.isAdmin} updateContent={siteContext.updateContent} />
           <ServicesSection context={siteContext} />
           <GallerySection context={siteContext} />

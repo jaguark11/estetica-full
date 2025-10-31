@@ -4,9 +4,9 @@
 
 @layer base {
   :root {
-    --background: 49 50% 96%;
+    --background: 49 33% 96%;
     --foreground: 338 22% 25%;
-    --card: 49 50% 96%;
+    --card: 49 50% 100%;
     --card-foreground: 338 22% 25%;
     --popover: 49 50% 96%;
     --popover-foreground: 338 22% 25%;
@@ -64,6 +64,45 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+
+  body::before,
+  body::after {
+    content: '';
+    position: fixed;
+    z-index: -1;
+    opacity: 0.2;
+    filter: blur(100px);
+    will-change: transform;
+  }
+
+  body::before {
+    top: -20vh;
+    right: -20vw;
+    width: 60vw;
+    height: 60vh;
+    background-color: hsl(var(--primary));
+    border-radius: 50% 60% 40% 70%;
+    animation: move-shape 25s infinite alternate ease-in-out;
+  }
+
+  body::after {
+    bottom: -10vh;
+    left: -15vw;
+    width: 50vw;
+    height: 50vh;
+    background-color: hsl(var(--accent));
+    border-radius: 70% 40% 60% 50%;
+    animation: move-shape 35s infinite alternate-reverse ease-in-out;
+  }
+
+  @keyframes move-shape {
+    0% {
+      transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+    100% {
+      transform: translate(10vw, 10vh) rotate(30deg) scale(1.2);
+    }
   }
 }
 
