@@ -29,7 +29,7 @@ type AdminManagementFormData = z.infer<typeof adminManagementSchema>;
 const SUPER_ADMIN_EMAIL = 'kristiandavid2011@gmail.com';
 
 export default function ManageAdminsPage() {
-  const { currentUser, isAdmin, isLoading: isAuthLoading } = useSiteContent();
+  const { currentUser, isLoading: isAuthLoading } = useSiteContent();
   const router = useRouter();
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
