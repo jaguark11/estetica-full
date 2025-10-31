@@ -62,6 +62,12 @@ export interface Ally {
   name: string;
 }
 
+export interface ContactInfo {
+  phone: string;
+  email: string;
+  address: string;
+}
+
 export interface SiteContent {
   hero: {
     headline: string;
@@ -88,6 +94,7 @@ export interface SiteContent {
     paragraph1: string;
     paragraph2: string;
   };
+  contact: ContactInfo;
   services: Service[];
   beforeAndAfter: BeforeAfter[];
   gallery: GalleryImage[];

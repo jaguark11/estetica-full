@@ -65,7 +65,11 @@ export default function Home() {
           <AlliesSection context={siteContext} />
         </div>
       </main>
-      <MemoizedFooter />
+      <MemoizedFooter 
+        contactInfo={siteContent.contact}
+        isAdmin={isAdmin}
+        updateContent={siteContext.updateContent}
+      />
       <AuthModals
         modal={authModal}
         setModal={setAuthModal}

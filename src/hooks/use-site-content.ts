@@ -47,6 +47,11 @@ const defaultContent: SiteContent = {
     paragraph1: 'KaroPaz es más que una marca; es una filosofía. Creemos que la belleza reside en los detalles y que la artesanía profesional es la piedra angular de la elegancia atemporal. Nuestra misión es ofrecerte piezas seleccionadas que inspiren y eleven tu vida diaria.',
     paragraph2: 'Fundada sobre los principios de calidad y diseño minimalista, cada artículo de nuestra colección se selecciona con un ojo exigente. Defendemos una estética majestuosa y profesional, donde cada objeto cuenta una historia de arte y dedicación.'
   },
+  contact: {
+    phone: '+1 (234) 567-89',
+    email: 'contacto@karopaz.com',
+    address: 'Calle Ficticia 123, Medellín, Colombia',
+  },
   services: [
     { 
       id: '1', 
@@ -172,9 +177,9 @@ export function useSiteContent() {
       let content: SiteContent;
       if (storedContent) {
         let parsedContent = JSON.parse(storedContent);
-        content = { ...defaultContent, ...parsedContent, hero: parsedContent.hero || defaultContent.hero, about: parsedContent.about || defaultContent.about, services: parsedContent.services || defaultContent.services, gallery: parsedContent.gallery || defaultContent.gallery, videos: parsedContent.videos || defaultContent.videos, cta: parsedContent.cta || defaultContent.cta, allies: parsedContent.allies || defaultContent.allies, beforeAndAfter: parsedContent.beforeAndAfter || defaultContent.beforeAndAfter };
+        content = { ...defaultContent, ...parsedContent, hero: parsedContent.hero || defaultContent.hero, about: parsedContent.about || defaultContent.about, services: parsedContent.services || defaultContent.services, gallery: parsedContent.gallery || defaultContent.gallery, videos: parsedContent.videos || defaultContent.videos, cta: parsedContent.cta || defaultContent.cta, allies: parsedContent.allies || defaultContent.allies, beforeAndAfter: parsedContent.beforeAndAfter || defaultContent.beforeAndAfter, contact: parsedContent.contact || defaultContent.contact };
         
-        if (!content.allies || typeof content.allies.list === 'undefined' || typeof content.allies.image === 'undefined') {
+        if (!content.allies || typeof content.allies.list === 'undefined' || typeof content.allies.image === 'undefined' || !content.allies.image.alt) {
             content.allies = defaultContent.allies;
         }
 

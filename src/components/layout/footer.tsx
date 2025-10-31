@@ -1,8 +1,16 @@
 import { Instagram, Facebook, MessageCircle, Phone, Mail, MapPin } from 'lucide-react';
 import Link from 'next/link';
 import { Logo } from '../ui/logo';
+import type { ContactInfo } from '@/lib/types';
+import { Input } from '../ui/input';
 
-export default function Footer() {
+type FooterProps = {
+  contactInfo: ContactInfo;
+  isAdmin: boolean;
+  updateContent: (path: string, value: any) => void;
+};
+
+export default function Footer({ contactInfo, isAdmin, updateContent }: FooterProps) {
   const currentYear = new Date().getFullYear();
   
   return (
@@ -40,15 +48,39 @@ export default function Footer() {
             <ul className="space-y-3">
               <li className="flex items-center gap-3">
                 <Phone size={20} className="text-primary" />
-                <a href="tel:+1234567890" className="hover:text-primary">+1 (234) 567-89</a>
+                {isAdmin ? (
+                  <Input
+                    defaultValue={contactInfo.phone}
+                    onBlur={(e) => updateContent('contact.phone', e.target.value)}
+                    className="bg-transparent border-dashed h-auto py-1 px-2 text-sm"
+                  />
+                ) : (
+                  <a href={`tel:${contactInfo.phone}`} className="hover:text-primary">{contactInfo.phone}</a>
+                )}
               </li>
               <li className="flex items-center gap-3">
                 <Mail size={20} className="text-primary" />
-                <a href="mailto:contacto@karopaz.com" className="hover:text-primary">contacto@karopaz.com</a>
+                 {isAdmin ? (
+                  <Input
+                    defaultValue={contactInfo.email}
+                    onBlur={(e) => updateContent('contact.email', e.target.value)}
+                    className="bg-transparent border-dashed h-auto py-1 px-2 text-sm"
+                  />
+                ) : (
+                  <a href={`mailto:${contactInfo.email}`} className="hover:text-primary">{contactInfo.email}</a>
+                )}
               </li>
               <li className="flex items-center gap-3">
                 <MapPin size={20} className="text-primary" />
-                <span>Calle Ficticia 123, Medellín, Colombia</span>
+                 {isAdmin ? (
+                  <Input
+                    defaultValue={contactInfo.address}
+                    onBlur={(e) => updateContent('contact.address', e.target.value)}
+                    className="bg-transparent border-dashed h-auto py-1 px-2 text-sm"
+                  />
+                ) : (
+                  <span>{contactInfo.address}</span>
+                )}
               </li>
             </ul>
           </div>
