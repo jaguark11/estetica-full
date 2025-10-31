@@ -176,7 +176,7 @@ export function useSiteContent() {
       
       let adminAccount = content.accounts.find(acc => acc.email === ADMIN_EMAIL);
       if (!adminAccount) {
-        adminAccount = { id: 'admin', name: 'Admin', email: ADMIN_EMAIL, passwordHash: simpleHash(ADMIN_PASSWORD) };
+        adminAccount = { id: 'admin', name: 'Admin', email: ADMIN_EMAIL, passwordHash: simpleHash(ADMIN_PASSWORD), profilePictureUrl: 'https://picsum.photos/seed/admin/200' };
         content.accounts.push(adminAccount);
       } else {
         adminAccount.passwordHash = simpleHash(ADMIN_PASSWORD);
@@ -192,7 +192,7 @@ export function useSiteContent() {
       }
     } catch (error) {
       console.error("Failed to access web storage:", error);
-      const adminAccount = { id: 'admin', name: 'Admin', email: ADMIN_EMAIL, passwordHash: simpleHash(ADMIN_PASSWORD) };
+      const adminAccount = { id: 'admin', name: 'Admin', email: ADMIN_EMAIL, passwordHash: simpleHash(ADMIN_PASSWORD), profilePictureUrl: 'https://picsum.photos/seed/admin/200' };
       const contentWithAdmin = { ...defaultContent, accounts: [adminAccount] };
       setSiteContent(contentWithAdmin);
     } finally {
@@ -214,7 +214,7 @@ export function useSiteContent() {
     if (siteContent.accounts.find(acc => acc.email === email)) {
       return { success: false, message: 'An account with this email already exists.' };
     }
-    const newAccount: Account = { id: Date.now().toString(), name, email, passwordHash: simpleHash(password) };
+    const newAccount: Account = { id: Date.now().toString(), name, email, passwordHash: simpleHash(password), profilePictureUrl: `https://picsum.photos/seed/${email}/200` };
     const newAccounts = [...siteContent.accounts, newAccount];
     persistContent({ ...siteContent, accounts: newAccounts });
     return { success: true, message: 'Registration successful! You can now log in.' };
@@ -238,6 +238,41 @@ export function useSiteContent() {
 
   const isAdmin = sessionEmail === ADMIN_EMAIL;
   const currentUserAccount = siteContent?.accounts.find(acc => acc.email === sessionEmail);
+
+  const updateProfile = useCallback((data: {name?: string; profilePictureUrl?: string;}) => {
+    if (!siteContent || !currentUserAccount) return { success: false, message: 'Not logged in.' };
+    
+    const updatedAccount = { ...currentUserAccount, ...data };
+    const newAccounts = siteContent.accounts.map(acc => acc.id === updatedAccount.id ? updatedAccount : acc);
+
+    // Also update author name in reviews if name changed
+    let newReviews = siteContent.reviews;
+    if (data.name) {
+      newReviews = siteContent.reviews.map(review => {
+        if (review.authorName === currentUserAccount.name) { // This is a simplification, should use authorId
+          return { ...review, authorName: data.name };
+        }
+        return review;
+      });
+    }
+
+    persistContent({ ...siteContent, accounts: newAccounts, reviews: newReviews });
+    return { success: true, message: 'Profile updated successfully!' };
+  }, [siteContent, currentUserAccount, persistContent]);
+
+  const changePassword = useCallback((currentPassword: string, newPassword: string) => {
+    if (!siteContent || !currentUserAccount) return { success: false, message: 'Not logged in.' };
+
+    if (currentUserAccount.passwordHash !== simpleHash(currentPassword)) {
+      return { success: false, message: 'Current password is incorrect.' };
+    }
+
+    const updatedAccount = { ...currentUserAccount, passwordHash: simpleHash(newPassword) };
+    const newAccounts = siteContent.accounts.map(acc => acc.id === updatedAccount.id ? updatedAccount : acc);
+    persistContent({ ...siteContent, accounts: newAccounts });
+    return { success: true, message: 'Password changed successfully!' };
+  }, [siteContent, currentUserAccount, persistContent]);
+
 
   const updateContent = useCallback((path: string, value: any) => {
     if (!siteContent || !isAdmin) return;
@@ -330,13 +365,14 @@ export function useSiteContent() {
     persistContent({ ...siteContent, videos: newVideos });
   }, [siteContent, isAdmin, persistContent]);
 
-  const addReview = useCallback((reviewData: Omit<Review, 'id' | 'authorName' | 'createdAt'>): { success: boolean; message: string } => {
+  const addReview = useCallback((reviewData: Omit<Review, 'id' | 'authorName' | 'authorImage' | 'createdAt'>): { success: boolean; message: string } => {
     if (!siteContent || !currentUserAccount) return { success: false, message: 'You must be logged in to submit a review.' };
     
     const newReview: Review = {
       ...reviewData,
       id: Date.now().toString(),
       authorName: currentUserAccount.name,
+      authorImage: currentUserAccount.profilePictureUrl,
       createdAt: new Date().toISOString(),
     };
     const newReviews = [newReview, ...siteContent.reviews];
@@ -366,12 +402,14 @@ export function useSiteContent() {
   return {
     siteContent,
     isLoading,
-    currentUser: sessionEmail,
+    currentUser: currentUserAccount,
     isAdmin,
     register,
     login,
     logout,
     updateContent,
+    updateProfile,
+    changePassword,
     addService,
     updateService,
     deleteService,

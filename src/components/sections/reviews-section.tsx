@@ -21,6 +21,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
+import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 
 type ReviewsSectionProps = {
   context: ReturnType<typeof useSiteContent>;
@@ -68,12 +69,18 @@ export default function ReviewsSection({ context, onLoginRequest }: ReviewsSecti
                     <Card className="relative group bg-card/50">
                       <CardHeader>
                         <div className="flex items-center justify-between">
-                            <div>
-                                <CardTitle className="text-base">{review.authorName}</CardTitle>
-                                <div className="flex items-center gap-1 mt-1">
-                                {[...Array(5)].map((_, i) => (
-                                    <Star key={i} className={cn("h-5 w-5", i < review.rating ? "text-primary fill-primary" : "text-muted-foreground/50")} />
-                                ))}
+                            <div className="flex items-center gap-4">
+                                <Avatar>
+                                    <AvatarImage src={review.authorImage} alt={review.authorName} />
+                                    <AvatarFallback>{review.authorName[0]}</AvatarFallback>
+                                </Avatar>
+                                <div>
+                                    <CardTitle className="text-base">{review.authorName}</CardTitle>
+                                    <div className="flex items-center gap-1 mt-1">
+                                    {[...Array(5)].map((_, i) => (
+                                        <Star key={i} className={cn("h-5 w-5", i < review.rating ? "text-primary fill-primary" : "text-muted-foreground/50")} />
+                                    ))}
+                                    </div>
                                 </div>
                             </div>
                             {isAdmin && (

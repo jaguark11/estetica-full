@@ -7,6 +7,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
 import { AuthModals } from '@/components/auth/auth-modals';
+import { EditProfileModal } from '@/components/auth/edit-profile-modal';
 import { useState, useMemo } from 'react';
 import { Ornament } from '@/components/ui/ornament';
 import dynamic from 'next/dynamic';
@@ -24,6 +25,7 @@ const AlliesSection = dynamic(() => import('@/components/sections/allies-section
 export default function Home() {
   const siteContext = useSiteContent();
   const [authModal, setAuthModal] = useState<'login' | 'register' | null>(null);
+  const [isEditProfileOpen, setIsEditProfileOpen] = useState(false);
 
   const { siteContent, isLoading, currentUser, isAdmin } = siteContext;
 
@@ -33,6 +35,7 @@ export default function Home() {
       logout={siteContext.logout}
       onLogin={() => setAuthModal('login')}
       onRegister={() => setAuthModal('register')}
+      onEditProfile={() => setIsEditProfileOpen(true)}
     />
   ), [currentUser, siteContext.logout]);
 
@@ -74,6 +77,15 @@ export default function Home() {
         login={siteContext.login}
         register={siteContext.register}
       />
+      {currentUser && (
+         <EditProfileModal
+            isOpen={isEditProfileOpen}
+            setIsOpen={setIsEditProfileOpen}
+            currentUser={currentUser}
+            updateProfile={siteContext.updateProfile}
+            changePassword={siteContext.changePassword}
+        />
+      )}
     </div>
   );
 }
