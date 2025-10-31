@@ -70,38 +70,7 @@ export default function BeforeAfterSection({ context }: BeforeAfterSectionProps)
           {siteContent!.beforeAndAfter.map((item) => (
             <CarouselItem key={item.id} className="md:basis-1/2">
               <div className="p-1 h-full">
-                <Card className="overflow-hidden shadow-lg group cursor-pointer" onClick={() => setViewingItem(item)}>
-                  <CardContent className="p-4">
-                    <div className="grid grid-cols-2 gap-2">
-                      <div className="relative">
-                        <Image
-                          src={item.beforeImage.src}
-                          alt={item.beforeImage.alt}
-                          width={400}
-                          height={400}
-                          loading="lazy"
-                          className="object-cover w-full aspect-square rounded-md"
-                          data-ai-hint={item.beforeImage.hint}
-                        />
-                        <div className="absolute top-2 left-2 bg-black/60 text-white text-xs px-2 py-1 rounded-full pointer-events-none">Antes</div>
-                      </div>
-                      <div className="relative">
-                        <Image
-                          src={item.afterImage.src}
-                          alt={item.afterImage.alt}
-                          width={400}
-                          height={400}
-                          loading="lazy"
-                          className="object-cover w-full aspect-square rounded-md"
-                          data-ai-hint={item.afterImage.hint}
-                        />
-                        <div className="absolute top-2 left-2 bg-black/60 text-white text-xs px-2 py-1 rounded-full pointer-events-none">Después</div>
-                      </div>
-                    </div>
-                  </CardContent>
-                  <div className="p-4 pt-2 text-center">
-                    <p className="font-semibold text-lg">{item.title}</p>
-                  </div>
+                <Card className="overflow-hidden shadow-lg group relative">
                    {isAdmin && (
                         <div className="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity z-10">
                             <Button variant="secondary" size="icon" className="h-8 w-8" onClick={(e) => { e.stopPropagation(); handleOpenForm(item); }}>
@@ -112,6 +81,39 @@ export default function BeforeAfterSection({ context }: BeforeAfterSectionProps)
                             </Button>
                         </div>
                     )}
+                    <div className="cursor-pointer" onClick={() => setViewingItem(item)}>
+                      <CardContent className="p-4">
+                        <div className="grid grid-cols-2 gap-2">
+                          <div className="relative">
+                            <Image
+                              src={item.beforeImage.src}
+                              alt={item.beforeImage.alt}
+                              width={400}
+                              height={400}
+                              loading="lazy"
+                              className="object-cover w-full aspect-square rounded-md"
+                              data-ai-hint={item.beforeImage.hint}
+                            />
+                            <div className="absolute top-2 left-2 bg-black/60 text-white text-xs px-2 py-1 rounded-full pointer-events-none">Antes</div>
+                          </div>
+                          <div className="relative">
+                            <Image
+                              src={item.afterImage.src}
+                              alt={item.afterImage.alt}
+                              width={400}
+                              height={400}
+                              loading="lazy"
+                              className="object-cover w-full aspect-square rounded-md"
+                              data-ai-hint={item.afterImage.hint}
+                            />
+                            <div className="absolute top-2 left-2 bg-black/60 text-white text-xs px-2 py-1 rounded-full pointer-events-none">Después</div>
+                          </div>
+                        </div>
+                      </CardContent>
+                      <div className="p-4 pt-2 text-center">
+                        <p className="font-semibold text-lg">{item.title}</p>
+                      </div>
+                    </div>
                 </Card>
               </div>
             </CarouselItem>
