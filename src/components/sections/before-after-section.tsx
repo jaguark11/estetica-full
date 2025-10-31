@@ -11,7 +11,7 @@ import { useForm } from "react-hook-form";
 import * as z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { useState, useRef, useEffect, useCallback } from "react";
+import { useState } from "react";
 import type { useSiteContent } from "@/hooks/use-site-content";
 import type { BeforeAfter } from "@/lib/types";
 import {
@@ -22,7 +22,6 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Card, CardContent } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
 
 type BeforeAfterSectionProps = {
   context: ReturnType<typeof useSiteContent>;
@@ -63,18 +62,44 @@ export default function BeforeAfterSection({ context }: BeforeAfterSectionProps)
           align: "start",
           loop: true,
         }}
-        className="w-full max-w-3xl mx-auto"
+        className="w-full max-w-4xl mx-auto"
       >
         <CarouselContent>
-          {siteContent!.beforeAndAfter.map((item, index) => (
-            <CarouselItem key={item.id} >
+          {siteContent!.beforeAndAfter.map((item) => (
+            <CarouselItem key={item.id} className="md:basis-1/2">
               <div className="p-1 h-full">
-                <div className="relative group">
-                    <ImageCompareSlider 
-                        item={item} 
-                    />
-                    {isAdmin && (
-                        <div className="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity z-20">
+                <Card className="overflow-hidden shadow-lg group">
+                  <CardContent className="p-4">
+                    <div className="grid grid-cols-2 gap-2">
+                      <div className="relative">
+                        <Image
+                          src={item.beforeImage.src}
+                          alt={item.beforeImage.alt}
+                          width={400}
+                          height={400}
+                          className="object-cover w-full aspect-square rounded-md"
+                          data-ai-hint={item.beforeImage.hint}
+                        />
+                        <div className="absolute top-2 left-2 bg-black/60 text-white text-xs px-2 py-1 rounded-full pointer-events-none">Antes</div>
+                      </div>
+                      <div className="relative">
+                        <Image
+                          src={item.afterImage.src}
+                          alt={item.afterImage.alt}
+                          width={400}
+                          height={400}
+                          className="object-cover w-full aspect-square rounded-md"
+                          data-ai-hint={item.afterImage.hint}
+                        />
+                        <div className="absolute top-2 left-2 bg-black/60 text-white text-xs px-2 py-1 rounded-full pointer-events-none">Después</div>
+                      </div>
+                    </div>
+                  </CardContent>
+                  <div className="p-4 pt-2 text-center">
+                    <p className="font-semibold text-lg">{item.title}</p>
+                  </div>
+                   {isAdmin && (
+                        <div className="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity z-10">
                             <Button variant="secondary" size="icon" className="h-8 w-8" onClick={() => handleOpenForm(item)}>
                                 <Edit className="h-4 w-4" />
                             </Button>
@@ -83,14 +108,13 @@ export default function BeforeAfterSection({ context }: BeforeAfterSectionProps)
                             </Button>
                         </div>
                     )}
-                </div>
-                <p className="text-center mt-4 font-semibold text-lg">{item.title}</p>
+                </Card>
               </div>
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="-left-4 sm:-left-12" />
-        <CarouselNext className="-right-4 sm:-right-12" />
+        <CarouselPrevious className="-left-4 sm:-left-10" />
+        <CarouselNext className="-right-4 sm:-right-10" />
       </Carousel>
 
       {isAdmin && (
@@ -128,92 +152,6 @@ export default function BeforeAfterSection({ context }: BeforeAfterSectionProps)
       )}
     </section>
   );
-}
-
-function ImageCompareSlider({ item }: { item: BeforeAfter }) {
-    const [sliderPosition, setSliderPosition] = useState(50);
-    const containerRef = useRef<HTMLDivElement>(null);
-
-    const handleMove = useCallback((clientX: number) => {
-        if (!containerRef.current) return;
-        const rect = containerRef.current.getBoundingClientRect();
-        const x = Math.max(0, Math.min(clientX - rect.left, rect.width));
-        const percent = (x / rect.width) * 100;
-        setSliderPosition(percent);
-    }, []);
-
-    const handleInteractionStart = (e: React.MouseEvent | React.TouchEvent) => {
-        e.stopPropagation(); // Prevents the carousel from moving
-        
-        const moveHandler = (moveEvent: MouseEvent | TouchEvent) => {
-            const clientX = 'touches' in moveEvent ? moveEvent.touches[0].clientX : moveEvent.clientX;
-            handleMove(clientX);
-        };
-
-        const endHandler = () => {
-            window.removeEventListener('mousemove', moveHandler as any);
-            window.removeEventListener('mouseup', endHandler);
-            window.removeEventListener('touchmove', moveHandler as any);
-            window.removeEventListener('touchend', endHandler);
-        };
-
-        if ('touches' in e.nativeEvent) {
-            window.addEventListener('touchmove', moveHandler as any);
-            window.addEventListener('touchend', endHandler);
-        } else {
-            window.addEventListener('mousemove', moveHandler as any);
-            window.addEventListener('mouseup', endHandler);
-        }
-    };
-
-
-    return (
-        <Card className="overflow-hidden shadow-lg">
-            <CardContent className="p-0">
-                <div 
-                    ref={containerRef} 
-                    className="relative w-full aspect-[4/3] select-none overflow-hidden cursor-ew-resize"
-                    onMouseDown={handleInteractionStart}
-                    onTouchStart={handleInteractionStart}
-                >
-                    <Image
-                        src={item.afterImage.src}
-                        alt={item.afterImage.alt}
-                        fill
-                        className="object-cover pointer-events-none"
-                        data-ai-hint={item.afterImage.hint}
-                        priority
-                    />
-                    <div
-                        className="absolute top-0 left-0 right-0 bottom-0 w-full aspect-[4/3] select-none overflow-hidden"
-                        style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
-                    >
-                        <Image
-                            src={item.beforeImage.src}
-                            alt={item.beforeImage.alt}
-                            fill
-                            className="object-cover pointer-events-none"
-                            data-ai-hint={item.beforeImage.hint}
-                            priority
-                        />
-                         <div className="absolute top-2 left-2 bg-black/50 text-white text-xs px-2 py-1 rounded-full pointer-events-none">Antes</div>
-                    </div>
-                     <div className="absolute top-2 right-2 bg-black/50 text-white text-xs px-2 py-1 rounded-full pointer-events-none">Después</div>
-
-                    <div
-                        className="absolute top-0 bottom-0 w-0.5 bg-white/80 pointer-events-none"
-                        style={{ left: `${sliderPosition}%` }}
-                    >
-                        <div
-                            className="absolute top-1/2 -translate-y-1/2 -left-4 w-8 h-8 rounded-full bg-white/80 shadow-md flex items-center justify-center backdrop-blur-sm pointer-events-none"
-                        >
-                            <svg className="w-5 h-5 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7l-4 4m0 0l4 4m-4-4h16m0 0l-4-4m0 0l4 4" /></svg>
-                        </div>
-                    </div>
-                </div>
-            </CardContent>
-        </Card>
-    );
 }
 
 function BeforeAfterForm({ item, onSave }: { item: BeforeAfter | null, onSave: (data: z.infer<typeof beforeAfterSchema>) => void }) {
