@@ -15,6 +15,7 @@ import {
 import type { Account } from "@/lib/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Logo } from "../ui/logo";
+import { ThemeToggle } from "../theme-toggle";
 
 type HeaderProps = {
   currentUser: Account | null;
@@ -49,6 +50,7 @@ export default function Header({ currentUser, logout, onLogin, onRegister, onEdi
           ))}
         </nav>
         <div className="flex items-center gap-2">
+           <ThemeToggle />
           {currentUser ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>

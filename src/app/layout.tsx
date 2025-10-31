@@ -3,6 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { Playfair_Display, Poppins } from 'next/font/google';
 import TiktokBubble from '@/components/ui/tiktok-bubble';
+import { ThemeProvider } from '@/components/theme-provider';
 
 export const metadata: Metadata = {
   title: 'KaroPaz',
@@ -29,11 +30,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${playfair.variable} ${poppins.variable}`}>
+    <html lang="es" className={`${playfair.variable} ${poppins.variable}`} suppressHydrationWarning>
       <body className="font-body antialiased">
-        {children}
-        <Toaster />
-        <TiktokBubble />
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          {children}
+          <Toaster />
+          <TiktokBubble />
+        </ThemeProvider>
       </body>
     </html>
   );
