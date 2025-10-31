@@ -2,13 +2,14 @@
 
 export interface Account {
   id: string;
+  name: string;
   email: string;
   passwordHash: string; // In a real app, never store plain passwords. Here, it's just a simulation.
 }
 
 export interface Review {
   id: string;
-  authorEmail: string;
+  authorName: string;
   rating: number; // 1-5
   comment: string;
   createdAt: string; // ISO date string

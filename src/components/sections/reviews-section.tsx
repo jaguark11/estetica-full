@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -68,7 +69,7 @@ export default function ReviewsSection({ context, onLoginRequest }: ReviewsSecti
                       <CardHeader>
                         <div className="flex items-center justify-between">
                             <div>
-                                <CardTitle className="text-base">{review.authorEmail.split('@')[0]}</CardTitle>
+                                <CardTitle className="text-base">{review.authorName}</CardTitle>
                                 <div className="flex items-center gap-1 mt-1">
                                 {[...Array(5)].map((_, i) => (
                                     <Star key={i} className={cn("h-5 w-5", i < review.rating ? "text-primary fill-primary" : "text-muted-foreground/50")} />

@@ -176,10 +176,11 @@ export function useSiteContent() {
       
       let adminAccount = content.accounts.find(acc => acc.email === ADMIN_EMAIL);
       if (!adminAccount) {
-        adminAccount = { id: 'admin', email: ADMIN_EMAIL, passwordHash: simpleHash(ADMIN_PASSWORD) };
+        adminAccount = { id: 'admin', name: 'Admin', email: ADMIN_EMAIL, passwordHash: simpleHash(ADMIN_PASSWORD) };
         content.accounts.push(adminAccount);
       } else {
         adminAccount.passwordHash = simpleHash(ADMIN_PASSWORD);
+        adminAccount.name = 'Admin';
       }
       
       localStorage.setItem(SITE_CONTENT_KEY, JSON.stringify(content));
@@ -191,7 +192,7 @@ export function useSiteContent() {
       }
     } catch (error) {
       console.error("Failed to access web storage:", error);
-      const adminAccount = { id: 'admin', email: ADMIN_EMAIL, passwordHash: simpleHash(ADMIN_PASSWORD) };
+      const adminAccount = { id: 'admin', name: 'Admin', email: ADMIN_EMAIL, passwordHash: simpleHash(ADMIN_PASSWORD) };
       const contentWithAdmin = { ...defaultContent, accounts: [adminAccount] };
       setSiteContent(contentWithAdmin);
     } finally {
@@ -208,12 +209,12 @@ export function useSiteContent() {
     }
   }, []);
 
-  const register = useCallback((email: string, password: string): { success: boolean; message: string } => {
+  const register = useCallback((name: string, email: string, password: string): { success: boolean; message: string } => {
     if (!siteContent) return { success: false, message: 'Site content not loaded.' };
     if (siteContent.accounts.find(acc => acc.email === email)) {
       return { success: false, message: 'An account with this email already exists.' };
     }
-    const newAccount: Account = { id: Date.now().toString(), email, passwordHash: simpleHash(password) };
+    const newAccount: Account = { id: Date.now().toString(), name, email, passwordHash: simpleHash(password) };
     const newAccounts = [...siteContent.accounts, newAccount];
     persistContent({ ...siteContent, accounts: newAccounts });
     return { success: true, message: 'Registration successful! You can now log in.' };
@@ -236,6 +237,7 @@ export function useSiteContent() {
   }, []);
 
   const isAdmin = sessionEmail === ADMIN_EMAIL;
+  const currentUserAccount = siteContent?.accounts.find(acc => acc.email === sessionEmail);
 
   const updateContent = useCallback((path: string, value: any) => {
     if (!siteContent || !isAdmin) return;
@@ -328,20 +330,19 @@ export function useSiteContent() {
     persistContent({ ...siteContent, videos: newVideos });
   }, [siteContent, isAdmin, persistContent]);
 
-  const addReview = useCallback((reviewData: Omit<Review, 'id' | 'authorEmail' | 'createdAt'>): { success: boolean; message: string } => {
-    if (!siteContent) return { success: false, message: 'Site content not loaded.' };
-    if (!sessionEmail) return { success: false, message: 'You must be logged in to submit a review.' };
+  const addReview = useCallback((reviewData: Omit<Review, 'id' | 'authorName' | 'createdAt'>): { success: boolean; message: string } => {
+    if (!siteContent || !currentUserAccount) return { success: false, message: 'You must be logged in to submit a review.' };
     
     const newReview: Review = {
       ...reviewData,
       id: Date.now().toString(),
-      authorEmail: sessionEmail,
+      authorName: currentUserAccount.name,
       createdAt: new Date().toISOString(),
     };
     const newReviews = [newReview, ...siteContent.reviews];
     persistContent({ ...siteContent, reviews: newReviews });
     return { success: true, message: 'Thank you for your review!' };
-  }, [siteContent, sessionEmail, persistContent]);
+  }, [siteContent, currentUserAccount, persistContent]);
 
   const deleteReview = useCallback((reviewId: string) => {
     if (!siteContent || !isAdmin) return;
