@@ -5,12 +5,14 @@ import { useState } from "react";
 import Image from "next/image";
 import { AnimateOnScroll } from "@/components/animate-on-scroll";
 import { Button } from "@/components/ui/button";
-import { Plus, Trash, Edit, PlayCircle } from "lucide-react";
+import { Plus, Trash, Edit, PlayCircle, ExternalLink } from "lucide-react";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
+  DialogFooter,
+  DialogDescription,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { useForm } from "react-hook-form";
@@ -34,7 +36,6 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Card, CardContent } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
 import { SectionTitle } from "../ui/section-title";
 
 type VideosSectionProps = {
@@ -53,6 +54,8 @@ export default function VideosSection({ context }: VideosSectionProps) {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingVideo, setEditingVideo] = useState<Video | null>(null);
   const [playingVideo, setPlayingVideo] = useState<Video | null>(null);
+  const [viewingThumbnail, setViewingThumbnail] = useState<Video | null>(null);
+
 
   const handleOpenForm = (video: Video | null = null) => {
     setEditingVideo(video);
@@ -64,12 +67,12 @@ export default function VideosSection({ context }: VideosSectionProps) {
     setIsFormOpen(false);
   };
   
-  const handlePlayVideo = (video: Video) => {
+  const handleCardClick = (video: Video) => {
     const isYoutubeVideo = video.videoUrl.includes('youtube.com') || video.videoUrl.includes('youtu.be');
     if (isYoutubeVideo) {
       setPlayingVideo(video);
     } else {
-      window.open(video.videoUrl, '_blank', 'noopener,noreferrer');
+      setViewingThumbnail(video);
     }
   };
 
@@ -98,7 +101,7 @@ export default function VideosSection({ context }: VideosSectionProps) {
                   <CardContent className="p-0">
                     <div
                       className="relative aspect-video w-full cursor-pointer"
-                      onClick={() => handlePlayVideo(video)}
+                      onClick={() => handleCardClick(video)}
                     >
                       <Image
                         src={video.thumbnailUrl}
@@ -182,6 +185,34 @@ export default function VideosSection({ context }: VideosSectionProps) {
           </DialogContent>
         </Dialog>
       )}
+
+      {viewingThumbnail && (
+        <Dialog open={!!viewingThumbnail} onOpenChange={() => setViewingThumbnail(null)}>
+          <DialogContent className="max-w-3xl w-full">
+            <DialogHeader>
+              <DialogTitle>{viewingThumbnail.title}</DialogTitle>
+              <DialogDescription>
+                Este video se abrirá en una nueva pestaña.
+              </DialogDescription>
+            </DialogHeader>
+            <div className="relative aspect-video w-full my-4">
+               <Image
+                  src={viewingThumbnail.thumbnailUrl}
+                  alt={viewingThumbnail.title}
+                  fill
+                  className="object-cover rounded-md"
+                />
+            </div>
+            <DialogFooter>
+                <Button asChild>
+                    <a href={viewingThumbnail.videoUrl} target="_blank" rel="noopener noreferrer">
+                        Ver Video <ExternalLink className="ml-2 h-4 w-4"/>
+                    </a>
+                </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      )}
     </section>
   );
 }
@@ -259,8 +290,4 @@ function VideoForm({
       </form>
     </Form>
   );
-}
-
-function srOnly({ className, ...props }: { className?: string, [key: string]: any }) {
-  return <div className={cn("sr-only", className)} {...props} />;
 }
