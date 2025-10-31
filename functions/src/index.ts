@@ -209,6 +209,6 @@ export const revokeAdminClaim = functions.https.onCall(async (data, context) => 
     return { message: `Permisos de administrador revocados para ${email}.` };
   } catch (error: any) {
     console.error("Error al revocar claim de admin:", error);
-    throw new functions.httpshttps.HttpsError("internal", error.message);
+    throw new functions.https.HttpsError("internal", error.message);
   }
 });
