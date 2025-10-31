@@ -24,7 +24,7 @@ export default function CtaSection({ content, isAdmin, updateContent }: CtaSecti
         data-ai-hint={content.image.hint}
       />
       <div className="absolute inset-0 bg-black/60" />
-      <AnimateOnScroll className="relative z-10 p-8 max-w-2xl w-full flex flex-col items-center bg-background/80 backdrop-blur-sm rounded-xl shadow-2xl">
+      <AnimateOnScroll className="relative z-10 p-8 sm:p-12 md:p-16 w-full flex flex-col items-center bg-background/80 backdrop-blur-sm rounded-xl shadow-2xl">
         
         <span className="font-headline text-5xl font-bold text-primary mb-4">R</span>
         
@@ -47,7 +47,7 @@ export default function CtaSection({ content, isAdmin, updateContent }: CtaSecti
             className="mt-4 text-base text-muted-foreground bg-transparent border-dashed text-center h-auto py-2"
           />
         ) : (
-          <p className="mt-4 text-base text-muted-foreground">
+          <p className="mt-4 text-base text-muted-foreground max-w-2xl mx-auto">
             {content.subheadline}
           </p>
         )}
