@@ -5,7 +5,7 @@ import Image from "next/image";
 import { AnimateOnScroll } from "@/components/animate-on-scroll";
 import { Button } from "@/components/ui/button";
 import { Plus, Trash, Edit } from "lucide-react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
@@ -38,6 +38,7 @@ export default function BeforeAfterSection({ context }: BeforeAfterSectionProps)
   const { siteContent, isAdmin, addBeforeAfter, updateBeforeAfter, deleteBeforeAfter } = context;
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<BeforeAfter | null>(null);
+  const [viewingItem, setViewingItem] = useState<BeforeAfter | null>(null);
 
   const handleOpenForm = (item: BeforeAfter | null = null) => {
     setEditingItem(item);
@@ -69,7 +70,7 @@ export default function BeforeAfterSection({ context }: BeforeAfterSectionProps)
           {siteContent!.beforeAndAfter.map((item) => (
             <CarouselItem key={item.id} className="md:basis-1/2">
               <div className="p-1 h-full">
-                <Card className="overflow-hidden shadow-lg group">
+                <Card className="overflow-hidden shadow-lg group cursor-pointer" onClick={() => setViewingItem(item)}>
                   <CardContent className="p-4">
                     <div className="grid grid-cols-2 gap-2">
                       <div className="relative">
@@ -103,10 +104,10 @@ export default function BeforeAfterSection({ context }: BeforeAfterSectionProps)
                   </div>
                    {isAdmin && (
                         <div className="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity z-10">
-                            <Button variant="secondary" size="icon" className="h-8 w-8" onClick={() => handleOpenForm(item)}>
+                            <Button variant="secondary" size="icon" className="h-8 w-8" onClick={(e) => { e.stopPropagation(); handleOpenForm(item); }}>
                                 <Edit className="h-4 w-4" />
                             </Button>
-                            <Button variant="destructive" size="icon" className="h-8 w-8" onClick={() => deleteBeforeAfter(item.id)}>
+                            <Button variant="destructive" size="icon" className="h-8 w-8" onClick={(e) => { e.stopPropagation(); deleteBeforeAfter(item.id); }}>
                                 <Trash className="h-4 w-4" />
                             </Button>
                         </div>
@@ -151,6 +152,26 @@ export default function BeforeAfterSection({ context }: BeforeAfterSectionProps)
               }}
             />
           </DialogContent>
+        </Dialog>
+      )}
+
+      {viewingItem && (
+        <Dialog open={!!viewingItem} onOpenChange={() => setViewingItem(null)}>
+            <DialogContent className="max-w-4xl w-full">
+                <DialogHeader>
+                    <DialogTitle>{viewingItem.title}</DialogTitle>
+                </DialogHeader>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <DialogDescription className="text-center mb-2">Antes</DialogDescription>
+                        <Image src={viewingItem.beforeImage.src} alt={viewingItem.beforeImage.alt} width={800} height={800} className="rounded-lg object-contain w-full" />
+                    </div>
+                    <div>
+                        <DialogDescription className="text-center mb-2">Después</DialogDescription>
+                        <Image src={viewingItem.afterImage.src} alt={viewingItem.afterImage.alt} width={800} height={800} className="rounded-lg object-contain w-full" />
+                    </div>
+                </div>
+            </DialogContent>
         </Dialog>
       )}
     </section>

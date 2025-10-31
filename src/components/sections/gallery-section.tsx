@@ -30,6 +30,7 @@ export default function GallerySection({ context }: GallerySectionProps) {
   const { siteContent, isAdmin, addGalleryImage, deleteGalleryImage, updateGalleryImage } = context;
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingImage, setEditingImage] = useState<GalleryImage | null>(null);
+  const [viewingImage, setViewingImage] = useState<GalleryImage | null>(null);
 
   const handleOpenForm = (image: GalleryImage | null = null) => {
     setEditingImage(image);
@@ -52,7 +53,7 @@ export default function GallerySection({ context }: GallerySectionProps) {
       <div className="columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
         {siteContent!.gallery.map((image, index) => (
           <AnimateOnScroll key={image.id} delay={`${index * 0.05}s`}>
-            <div className="relative group overflow-hidden rounded-lg">
+            <div className="relative group overflow-hidden rounded-lg cursor-pointer" onClick={() => setViewingImage(image)}>
                 <Image
                     src={image.src}
                     alt={image.alt}
@@ -64,10 +65,10 @@ export default function GallerySection({ context }: GallerySectionProps) {
                 />
                 {isAdmin && (
                     <div className="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity gap-2">
-                        <Button variant="secondary" size="icon" className="h-9 w-9" onClick={() => handleOpenForm(image)}>
+                        <Button variant="secondary" size="icon" className="h-9 w-9" onClick={(e) => { e.stopPropagation(); handleOpenForm(image); }}>
                             <Edit className="h-4 w-4" />
                         </Button>
-                        <Button variant="destructive" size="icon" className="h-9 w-9" onClick={() => deleteGalleryImage(image.id)}>
+                        <Button variant="destructive" size="icon" className="h-9 w-9" onClick={(e) => { e.stopPropagation(); deleteGalleryImage(image.id); }}>
                             <Trash className="h-5 w-5" />
                         </Button>
                     </div>
@@ -101,6 +102,21 @@ export default function GallerySection({ context }: GallerySectionProps) {
                   }
                   handleCloseForm();
               }}/>
+            </DialogContent>
+        </Dialog>
+      )}
+
+      {viewingImage && (
+        <Dialog open={!!viewingImage} onOpenChange={() => setViewingImage(null)}>
+            <DialogContent className="max-w-3xl w-full p-0">
+                <DialogTitle className="sr-only">{viewingImage.alt}</DialogTitle>
+                <Image
+                    src={viewingImage.src}
+                    alt={viewingImage.alt}
+                    width={1200}
+                    height={1600}
+                    className="w-full h-auto object-contain rounded-lg"
+                />
             </DialogContent>
         </Dialog>
       )}
