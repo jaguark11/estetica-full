@@ -13,7 +13,6 @@ import dynamic from 'next/dynamic';
 import { Logo } from '@/components/ui/logo';
 
 const HeroSection = dynamic(() => import('@/components/sections/hero-section'));
-const AboutSection = dynamic(() => import('@/components/sections/about-section'));
 const ServicesSection = dynamic(() => import('@/components/sections/services-section'));
 const BeforeAfterSection = dynamic(() => import('@/components/sections/before-after-section'));
 const GallerySection = dynamic(() => import('@/components/sections/gallery-section'));
@@ -57,7 +56,6 @@ export default function Home() {
       <main className="flex-grow">
         <HeroSection content={siteContent.hero} isAdmin={isAdmin} updateContent={siteContext.updateContent} />
         <div className="container mx-auto px-4 py-16 sm:py-24 space-y-20 sm:space-y-32 relative z-10">
-          <AboutSection content={siteContent.about} isAdmin={isAdmin} updateContent={siteContext.updateContent} />
           <div className="w-80 mx-auto text-primary/50">
             <Logo className="w-full h-auto" />
           </div>
