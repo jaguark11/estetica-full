@@ -1,4 +1,4 @@
-import { Ornament } from "./ornament";
+import { Flower2 } from "lucide-react";
 
 type SectionTitleProps = {
   title: string;
@@ -8,12 +8,22 @@ type SectionTitleProps = {
 
 export function SectionTitle({ title, subtitle, className }: SectionTitleProps) {
   return (
-    <div className={`text-center mb-12 ${className}`}>
-        <div className="flex justify-center items-center mb-4">
-            <Ornament className="w-24 text-primary/50" />
+    <div className={`relative text-center mb-20 ${className}`}>
+        <div className="relative inline-block bg-primary/20 py-4 px-10 rounded-lg">
+            <div className="absolute -top-3 -left-4 -rotate-12">
+                <Flower2 className="w-8 h-8 text-primary/70" />
+            </div>
+            <div className="absolute -top-2 -right-4 rotate-12">
+                <Flower2 className="w-6 h-6 text-primary/50" />
+            </div>
+
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight font-headline text-primary-foreground bg-primary py-2 px-8 rounded shadow-lg">
+                {title}
+            </h2>
+
+            <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-48 h-8 bg-primary/10 rounded-full blur-md"></div>
         </div>
-        <h2 className="text-3xl md:text-4xl font-bold tracking-tight font-headline">{title}</h2>
-        {subtitle && <p className="mt-2 text-lg text-muted-foreground max-w-2xl mx-auto">{subtitle}</p>}
+        {subtitle && <p className="mt-8 text-lg text-muted-foreground max-w-3xl mx-auto">{subtitle}</p>}
     </div>
   );
 }
