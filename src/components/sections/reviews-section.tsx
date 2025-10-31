@@ -13,6 +13,13 @@ import { useState } from "react";
 import type { useSiteContent } from "@/hooks/use-site-content";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 
 type ReviewsSectionProps = {
   context: ReturnType<typeof useSiteContent>;
@@ -37,38 +44,58 @@ export default function ReviewsSection({ context }: ReviewsSectionProps) {
       
       {currentUser && <ReviewForm addReview={addReview} />}
 
-      <div className="mt-12 space-y-8">
+      <AnimateOnScroll className="mt-12">
         {siteContent!.reviews.length > 0 ? (
-          siteContent!.reviews.map((review, index) => (
-            <AnimateOnScroll key={review.id} delay={`${index * 0.1}s`}>
-              <Card className="max-w-3xl mx-auto bg-card/50">
-                <CardHeader className="flex flex-row justify-between items-start">
-                  <div>
-                    <CardTitle className="text-base">{review.authorEmail.split('@')[0]}</CardTitle>
-                    <div className="flex items-center gap-1 mt-1">
-                      {[...Array(5)].map((_, i) => (
-                        <Star key={i} className={cn("h-5 w-5", i < review.rating ? "text-primary fill-primary" : "text-muted-foreground/50")} />
-                      ))}
-                    </div>
+          <Carousel
+            opts={{
+              align: "start",
+              loop: siteContent!.reviews.length > 1,
+            }}
+            className="w-full max-w-3xl mx-auto"
+          >
+            <CarouselContent>
+              {siteContent!.reviews.map((review) => (
+                <CarouselItem key={review.id} className="md:basis-1/1">
+                  <div className="p-1">
+                    <Card className="relative group bg-card/50">
+                      <CardHeader>
+                        <div className="flex items-center justify-between">
+                            <div>
+                                <CardTitle className="text-base">{review.authorEmail.split('@')[0]}</CardTitle>
+                                <div className="flex items-center gap-1 mt-1">
+                                {[...Array(5)].map((_, i) => (
+                                    <Star key={i} className={cn("h-5 w-5", i < review.rating ? "text-primary fill-primary" : "text-muted-foreground/50")} />
+                                ))}
+                                </div>
+                            </div>
+                            {isAdmin && (
+                                <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => deleteReview(review.id)}>
+                                    <Trash className="h-4 w-4" />
+                                </Button>
+                            )}
+                        </div>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="text-muted-foreground italic">"{review.comment}"</p>
+                      </CardContent>
+                    </Card>
                   </div>
-                  {isAdmin && (
-                    <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive" onClick={() => deleteReview(review.id)}>
-                      <Trash className="h-4 w-4" />
-                    </Button>
-                  )}
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground italic">"{review.comment}"</p>
-                </CardContent>
-              </Card>
-            </AnimateOnScroll>
-          ))
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            {siteContent!.reviews.length > 1 && (
+                <>
+                    <CarouselPrevious className="-left-4 sm:-left-12" />
+                    <CarouselNext className="-right-4 sm:-right-12" />
+                </>
+            )}
+          </Carousel>
         ) : (
           <AnimateOnScroll>
             <p className="text-center text-muted-foreground pt-8">Be the first to leave a review.</p>
           </AnimateOnScroll>
         )}
-      </div>
+      </AnimateOnScroll>
     </section>
   );
 }
@@ -101,57 +128,59 @@ function ReviewForm({ addReview }: { addReview: (data: z.infer<typeof reviewSche
     }
 
     return (
-        <Card className="max-w-3xl mx-auto">
-            <CardHeader>
-                <CardTitle>Leave a Review</CardTitle>
-            </CardHeader>
-            <CardContent>
-                <Form {...form}>
-                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-                        <FormField
-                            control={form.control}
-                            name="rating"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>Rating</FormLabel>
-                                    <FormControl>
-                                        <div className="flex items-center gap-1">
-                                            {[...Array(5)].map((_, i) => (
-                                                <Star
-                                                    key={i}
-                                                    className={cn("h-6 w-6 cursor-pointer transition-colors", (hoverRating || rating) > i ? "text-primary fill-primary" : "text-muted-foreground/50")}
-                                                    onMouseEnter={() => setHoverRating(i + 1)}
-                                                    onMouseLeave={() => setHoverRating(0)}
-                                                    onClick={() => {
-                                                        const newRating = i + 1;
-                                                        setRating(newRating);
-                                                        field.onChange(newRating);
-                                                    }}
-                                                />
-                                            ))}
-                                        </div>
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-                        <FormField
-                            control={form.control}
-                            name="comment"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>Your Review</FormLabel>
-                                    <FormControl>
-                                        <Textarea placeholder="Share your experience..." {...field} />
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-                        <Button type="submit">Submit Review</Button>
-                    </form>
-                </Form>
-            </CardContent>
-        </Card>
+        <AnimateOnScroll>
+            <Card className="max-w-3xl mx-auto mb-12">
+                <CardHeader>
+                    <CardTitle>Leave a Review</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <Form {...form}>
+                        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                            <FormField
+                                control={form.control}
+                                name="rating"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>Rating</FormLabel>
+                                        <FormControl>
+                                            <div className="flex items-center gap-1">
+                                                {[...Array(5)].map((_, i) => (
+                                                    <Star
+                                                        key={i}
+                                                        className={cn("h-6 w-6 cursor-pointer transition-colors", (hoverRating || rating) > i ? "text-primary fill-primary" : "text-muted-foreground/50")}
+                                                        onMouseEnter={() => setHoverRating(i + 1)}
+                                                        onMouseLeave={() => setHoverRating(0)}
+                                                        onClick={() => {
+                                                            const newRating = i + 1;
+                                                            setRating(newRating);
+                                                            field.onChange(newRating);
+                                                        }}
+                                                    />
+                                                ))}
+                                            </div>
+                                        </FormControl>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                            <FormField
+                                control={form.control}
+                                name="comment"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>Your Review</FormLabel>
+                                        <FormControl>
+                                            <Textarea placeholder="Share your experience..." {...field} />
+                                        </FormControl>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                            <Button type="submit">Submit Review</Button>
+                        </form>
+                    </Form>
+                </CardContent>
+            </Card>
+        </AnimateOnScroll>
     );
 }
