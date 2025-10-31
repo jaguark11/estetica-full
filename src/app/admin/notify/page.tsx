@@ -108,7 +108,7 @@ export default function NotifyAdminPage() {
             <AlertTriangle className="h-4 w-4" />
             <AlertTitle>Configuración de Correo Requerida</AlertTitle>
             <AlertDescription>
-              La función de envío de correos masivos depende de la extensión <strong>Trigger Email</strong> de Firebase. Si no está instalada y configurada, las notificaciones solo se enviarán a la campanita del sitio.
+              La función de envío de correos masivos depende de la extensión <strong>Trigger Email</strong> de Firebase, una mejora que será agregada próximamente a la página. Si no está instalada y configurada, las notificaciones solo se enviarán a la campanita del sitio.
             </AlertDescription>
           </Alert>
 
