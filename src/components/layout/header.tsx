@@ -43,12 +43,12 @@ const navLinks = [
 ];
 
 export default function Header({ currentUser, currentUserRole, logout, onLogin, onRegister, onEditProfile, notificationsContext }: HeaderProps) {
-  const isAdmin = currentUserRole === 'admin' || currentUserRole === 'superadmin' || currentUserRole === 'dios';
-  const canManageAdmins = currentUserRole === 'dios' || currentUserRole === 'superadmin';
+  const isAdmin = currentUserRole === 'admin' || currentUserRole === 'superadmin' || currentUserRole === 'mega';
+  const canManageAdmins = currentUserRole === 'mega' || currentUserRole === 'superadmin';
 
   const getRoleName = (role: Role | null) => {
     switch (role) {
-      case 'dios': return 'Dios';
+      case 'mega': return 'Mega';
       case 'superadmin': return 'Superadmin';
       case 'admin': return 'Admin';
       default: return 'Usuario';
@@ -119,7 +119,7 @@ export default function Header({ currentUser, currentUserRole, logout, onLogin, 
                     {canManageAdmins && (
                       <DropdownMenuItem asChild>
                         <Link href="/admin/manage-admins">
-                          {currentUserRole === 'dios' ? <Crown className="mr-2 h-4 w-4 text-yellow-500" /> : <UserCog className="mr-2 h-4 w-4" />}
+                          {currentUserRole === 'mega' ? <Crown className="mr-2 h-4 w-4 text-yellow-500" /> : <UserCog className="mr-2 h-4 w-4" />}
                           <span>Gestionar Permisos</span>
                         </Link>
                       </DropdownMenuItem>

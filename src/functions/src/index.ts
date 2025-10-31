@@ -5,7 +5,7 @@ import * as admin from "firebase-admin";
 admin.initializeApp();
 
 const db = admin.firestore();
-const GOD_USER_EMAIL = "kristiandavid2011@gmail.com";
+const MEGA_USER_EMAIL = "kristiandavid2011@gmail.com";
 
 
 interface NotificationData {
@@ -123,7 +123,7 @@ export const notifyUsers = functions.https.onCall(async (data: NotificationData,
 
 /**
  * Concede o revoca roles a un usuario.
- * Jerarquía: dios > superadmin > admin
+ * Jerarquía: mega > superadmin > admin
  */
 export const setUserRole = functions.https.onCall(async (data, context) => {
   if (!context.auth) {
@@ -139,16 +139,16 @@ export const setUserRole = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError("invalid-argument", "El email es requerido.");
   }
 
-  if (email.toLowerCase() === GOD_USER_EMAIL) {
-    throw new functions.https.HttpsError("permission-denied", "No se pueden modificar los permisos del usuario Maestro.");
+  if (email.toLowerCase() === MEGA_USER_EMAIL) {
+    throw new functions.https.HttpsError("permission-denied", "No se pueden modificar los permisos del usuario Mega.");
   }
 
   // Lógica de permisos
-  if (callerRole === "dios") {
-    // Dios puede hacer de todo (excepto modificarse a sí mismo)
+  if (callerRole === "mega") {
+    // Mega puede hacer de todo (excepto modificarse a sí mismo)
   } else if (callerRole === "superadmin") {
-    if (role === "superadmin") {
-      throw new functions.https.HttpsError("permission-denied", "Los Superadministradores no pueden crear otros Superadministradores.");
+    if (role === "superadmin" || role === "mega") {
+      throw new functions.https.HttpsError("permission-denied", "Los Superadministradores no pueden crear otros Superadministradores o Mega usuarios.");
     }
     // Superadmin puede gestionar admins
   } else {
@@ -159,9 +159,9 @@ export const setUserRole = functions.https.onCall(async (data, context) => {
   try {
     const userToModify = await admin.auth().getUserByEmail(email);
     
-    // Un superadmin no puede modificar a otro superadmin
-    if(callerRole === "superadmin" && userToModify.customClaims?.role === 'superadmin') {
-         throw new functions.https.HttpsError("permission-denied", "Un Superadministrador no puede modificar a otro Superadministrador.");
+    // Un superadmin no puede modificar a otro superadmin o a un mega
+    if(callerRole === "superadmin" && (userToModify.customClaims?.role === 'superadmin' || userToModify.customClaims?.role === 'mega')) {
+         throw new functions.https.HttpsError("permission-denied", "Un Superadministrador no puede modificar a otro Superadministrador o a un usuario Mega.");
     }
 
     await admin.auth().setCustomUserClaims(userToModify.uid, { role: role });
@@ -172,7 +172,7 @@ export const setUserRole = functions.https.onCall(async (data, context) => {
   } catch (error: any) {
     console.error("Error al establecer rol de usuario:", error);
     if (error.code === 'auth/user-not-found') {
-      throw new functions.https.HttpsError("not-found", `No se encontró ningún usuario con el correo ${email}.`);
+      throw new functions.httpshttps.HttpsError("not-found", `No se encontró ningún usuario con el correo ${email}.`);
     }
     throw new functions.https.HttpsError("internal", "Ocurrió un error interno al establecer el rol.");
   }

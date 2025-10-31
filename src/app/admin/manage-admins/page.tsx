@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -21,7 +22,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 const functions = getFunctions(app);
 const setUserRole = httpsCallable(functions, 'setUserRole');
 
-const GOD_USER_EMAIL = 'kristiandavid2011@gmail.com';
+const MEGA_USER_EMAIL = 'kristiandavid2011@gmail.com';
 
 const adminManagementSchema = z.object({
   email: z.string().email('Debe ser una dirección de correo electrónico válida.'),
@@ -45,15 +46,15 @@ export default function ManageAdminsPage() {
     },
   });
 
-  const canManagePermissions = currentUserRole === 'dios' || currentUserRole === 'superadmin';
+  const canManagePermissions = currentUserRole === 'mega' || currentUserRole === 'superadmin';
 
   const handleAction = async (email: string, role: Role | null) => {
     setIsSubmitting(true);
     
-    if (email.toLowerCase() === GOD_USER_EMAIL) {
+    if (email.toLowerCase() === MEGA_USER_EMAIL) {
         toast({
             title: 'Acción no permitida',
-            description: 'No puedes modificar los permisos del usuario Maestro.',
+            description: 'No puedes modificar los permisos del usuario Mega.',
             variant: 'destructive',
         });
         setIsSubmitting(false);
@@ -104,6 +105,7 @@ export default function ManageAdminsPage() {
   }
 
   const getRoleName = (role: Role | null) => {
+    if (role === 'mega') return 'Mega';
     if (role === 'superadmin') return 'Superadministrador';
     if (role === 'admin') return 'Administrador';
     return 'Usuario';
@@ -148,8 +150,8 @@ export default function ManageAdminsPage() {
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                           {currentUserRole === 'dios' && <SelectItem value="superadmin">Superadministrador</SelectItem>}
-                           {(currentUserRole === 'dios' || currentUserRole === 'superadmin') && <SelectItem value="admin">Administrador</SelectItem>}
+                           {currentUserRole === 'mega' && <SelectItem value="superadmin">Superadministrador</SelectItem>}
+                           {(currentUserRole === 'mega' || currentUserRole === 'superadmin') && <SelectItem value="admin">Administrador</SelectItem>}
                            <SelectItem value="user">Quitar todos los permisos (Usuario)</SelectItem>
                         </SelectContent>
                       </Select>

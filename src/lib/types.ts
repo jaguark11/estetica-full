@@ -1,6 +1,6 @@
 
 
-export type Role = 'dios' | 'superadmin' | 'admin';
+export type Role = 'mega' | 'superadmin' | 'admin';
 
 export interface Notification {
   id: string;

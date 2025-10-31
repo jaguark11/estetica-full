@@ -5,7 +5,7 @@ import { useState, useEffect, useCallback } from 'react';
 import type { SiteContent, Account, Review, Service, GalleryImage, Ally, BeforeAfter, Video, Notification, Role } from '@/lib/types';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
-const GOD_USER_EMAIL = 'kristiandavid2011@gmail.com';
+const MEGA_USER_EMAIL = 'kristiandavid2011@gmail.com';
 const ADMIN_PASSWORD = 'Karopaz13';
 const SITE_CONTENT_KEY = 'karoPazSiteContent';
 const SESSION_KEY = 'karoPazSession';
@@ -210,23 +210,23 @@ export function useSiteContent() {
         content = { ...defaultContent, accounts: [], notifications: [] };
       }
       
-      let godUserAccount = content.accounts.find(acc => acc.email === GOD_USER_EMAIL);
-      if (!godUserAccount) {
-        godUserAccount = { 
-          id: 'god-user', 
-          name: 'KaroPaz Dios', 
-          email: GOD_USER_EMAIL, 
+      let megaUserAccount = content.accounts.find(acc => acc.email === MEGA_USER_EMAIL);
+      if (!megaUserAccount) {
+        megaUserAccount = { 
+          id: 'mega-user', 
+          name: 'KaroPaz Mega', 
+          email: MEGA_USER_EMAIL, 
           passwordHash: simpleHash(ADMIN_PASSWORD), 
-          profilePictureUrl: 'https://picsum.photos/seed/god/200',
-          role: 'dios',
+          profilePictureUrl: 'https://picsum.photos/seed/mega/200',
+          role: 'mega',
           notifyEmail: true,
           notifyBell: true,
         };
-        content.accounts.push(godUserAccount);
+        content.accounts.push(megaUserAccount);
       } else {
-        godUserAccount.passwordHash = simpleHash(ADMIN_PASSWORD);
-        godUserAccount.name = 'KaroPaz Dios';
-        godUserAccount.role = 'dios';
+        megaUserAccount.passwordHash = simpleHash(ADMIN_PASSWORD);
+        megaUserAccount.name = 'KaroPaz Mega';
+        megaUserAccount.role = 'mega';
       }
       
       localStorage.setItem(SITE_CONTENT_KEY, JSON.stringify(content));
@@ -238,17 +238,17 @@ export function useSiteContent() {
       }
     } catch (error) {
       console.error("No se pudo acceder al almacenamiento web:", error);
-      const godUserAccount: Account = { 
-          id: 'god-user', 
-          name: 'KaroPaz Dios', 
-          email: GOD_USER_EMAIL, 
+      const megaUserAccount: Account = { 
+          id: 'mega-user', 
+          name: 'KaroPaz Mega', 
+          email: MEGA_USER_EMAIL, 
           passwordHash: simpleHash(ADMIN_PASSWORD), 
-          profilePictureUrl: 'https://picsum.photos/seed/god/200',
-          role: 'dios',
+          profilePictureUrl: 'https://picsum.photos/seed/mega/200',
+          role: 'mega',
           notifyEmail: true,
           notifyBell: true,
       };
-      const contentWithAdmin = { ...defaultContent, accounts: [godUserAccount] };
+      const contentWithAdmin = { ...defaultContent, accounts: [megaUserAccount] };
       setSiteContent(contentWithAdmin);
     } finally {
       setIsLoading(false);
