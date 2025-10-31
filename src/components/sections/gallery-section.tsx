@@ -19,8 +19,8 @@ type GallerySectionProps = {
 };
 
 const imageSchema = z.object({
-    src: z.string().url("Must be a valid URL."),
-    alt: z.string().min(1, "Alt text is required."),
+    src: z.string().url("Debe ser una URL válida."),
+    alt: z.string().min(1, "El texto alternativo es requerido."),
     hint: z.string().optional(),
 });
 
@@ -42,9 +42,9 @@ export default function GallerySection({ context }: GallerySectionProps) {
   return (
     <section id="gallery">
       <AnimateOnScroll className="text-center mb-12">
-        <h2 className="text-3xl md:text-4xl font-bold tracking-tight font-headline">Gallery</h2>
+        <h2 className="text-3xl md:text-4xl font-bold tracking-tight font-headline">Galería</h2>
         <p className="mt-2 text-lg text-muted-foreground max-w-2xl mx-auto">
-          A curated collection of moments and designs that embody our aesthetic.
+          Una colección curada de momentos y diseños que encarnan nuestra estética.
         </p>
       </AnimateOnScroll>
       <div className="columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
@@ -77,7 +77,7 @@ export default function GallerySection({ context }: GallerySectionProps) {
       {isAdmin && (
         <div className="text-center mt-12">
            <Button onClick={() => handleOpenForm()}>
-              <Plus className="mr-2 h-4 w-4" /> Add Image
+              <Plus className="mr-2 h-4 w-4" /> Añadir Imagen
             </Button>
         </div>
       )}
@@ -86,7 +86,7 @@ export default function GallerySection({ context }: GallerySectionProps) {
         <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>{editingImage ? "Edit Image" : "Add New Image"}</DialogTitle>
+                <DialogTitle>{editingImage ? "Editar Imagen" : "Añadir Nueva Imagen"}</DialogTitle>
               </DialogHeader>
               <ImageForm 
                 image={editingImage}
@@ -94,7 +94,7 @@ export default function GallerySection({ context }: GallerySectionProps) {
                   if (editingImage) {
                     updateGalleryImage({ ...editingImage, ...data });
                   } else {
-                    addGalleryImage({...data, hint: data.hint || 'custom image'});
+                    addGalleryImage({...data, hint: data.hint || 'imagen personalizada'});
                   }
                   handleCloseForm();
               }}/>
@@ -115,16 +115,16 @@ function ImageForm({ image, onSave }: { image: GalleryImage | null, onSave: (dat
         <Form {...form}>
             <form onSubmit={form.handleSubmit(onSave)} className="space-y-4">
                 <FormField control={form.control} name="src" render={({ field }) => (
-                    <FormItem><FormLabel>Image URL</FormLabel><FormControl><Input placeholder="https://picsum.photos/seed/new/600/800" {...field} /></FormControl><FormMessage /></FormItem>
+                    <FormItem><FormLabel>URL de la Imagen</FormLabel><FormControl><Input placeholder="https://picsum.photos/seed/nueva/600/800" {...field} /></FormControl><FormMessage /></FormItem>
                 )}/>
                 <FormField control={form.control} name="alt" render={({ field }) => (
-                    <FormItem><FormLabel>Alt Text (Description)</FormLabel><FormControl><Input placeholder="A beautiful vase" {...field} /></FormControl><FormMessage /></FormItem>
+                    <FormItem><FormLabel>Texto Alternativo (Descripción)</FormLabel><FormControl><Input placeholder="Un hermoso jarrón" {...field} /></FormControl><FormMessage /></FormItem>
                 )}/>
                 <FormField control={form.control} name="hint" render={({ field }) => (
-                    <FormItem><FormLabel>AI Hint (optional, 1-2 words)</FormLabel><FormControl><Input placeholder="interior design" {...field} /></FormControl><FormMessage /></FormItem>
+                    <FormItem><FormLabel>Pista para IA (opcional, 1-2 palabras)</FormLabel><FormControl><Input placeholder="diseño de interiores" {...field} /></FormControl><FormMessage /></FormItem>
                 )}/>
                 <div className="flex justify-end pt-4">
-                    <Button type="submit">{image ? "Save Changes" : "Add Image"}</Button>
+                    <Button type="submit">{image ? "Guardar Cambios" : "Añadir Imagen"}</Button>
                 </div>
             </form>
         </Form>

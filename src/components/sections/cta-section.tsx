@@ -73,7 +73,7 @@ export default function CtaSection({ content, isAdmin, updateContent }: CtaSecti
                 defaultValue={content.image.src}
                 onBlur={(e) => updateContent('cta.image.src', e.target.value)}
                 className="bg-white/10 border-dashed text-center h-auto py-2 text-white text-xs placeholder-white/50"
-                placeholder="Enter new background image URL"
+                placeholder="Ingresar nueva URL de imagen de fondo"
             />
           </div>
         )}

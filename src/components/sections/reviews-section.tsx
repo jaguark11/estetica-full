@@ -29,8 +29,8 @@ type ReviewsSectionProps = {
 };
 
 const reviewSchema = z.object({
-  comment: z.string().min(10, "Review must be at least 10 characters.").max(500, "Review must be under 500 characters."),
-  rating: z.number().min(1, "Rating is required").max(5),
+  comment: z.string().min(10, "La reseña debe tener al menos 10 caracteres.").max(500, "La reseña debe tener menos de 500 caracteres."),
+  rating: z.number().min(1, "La calificación es requerida.").max(5),
 });
 
 export default function ReviewsSection({ context, onLoginRequest }: ReviewsSectionProps) {
@@ -45,9 +45,9 @@ export default function ReviewsSection({ context, onLoginRequest }: ReviewsSecti
   return (
     <section id="reviews">
       <AnimateOnScroll className="text-center mb-12">
-        <h2 className="text-3xl md:text-4xl font-bold tracking-tight font-headline">Testimonials</h2>
+        <h2 className="text-3xl md:text-4xl font-bold tracking-tight font-headline">Testimonios</h2>
         <p className="mt-2 text-lg text-muted-foreground max-w-2xl mx-auto">
-          Hear from our community of connoisseurs and collaborators.
+          Escucha a nuestra comunidad de conocedores y colaboradores.
         </p>
       </AnimateOnScroll>
       
@@ -110,11 +110,11 @@ export default function ReviewsSection({ context, onLoginRequest }: ReviewsSecti
             <div className="text-center pt-8">
               {!currentUser ? (
                 <>
-                  <p className="text-muted-foreground mb-4">Be the first to leave a review.</p>
-                  <Button onClick={handleLeaveReviewClick}>Leave a Review</Button>
+                  <p className="text-muted-foreground mb-4">Sé el primero en dejar una reseña.</p>
+                  <Button onClick={handleLeaveReviewClick}>Dejar una Reseña</Button>
                 </>
               ) : (
-                <p className="text-muted-foreground">Be the first to leave a review.</p>
+                <p className="text-muted-foreground">Sé el primero en dejar una reseña.</p>
               )}
             </div>
           </AnimateOnScroll>
@@ -136,12 +136,12 @@ function ReviewForm({ addReview }: { addReview: (data: z.infer<typeof reviewSche
 
     function onSubmit(values: z.infer<typeof reviewSchema>) {
         if (values.rating === 0) {
-            form.setError("rating", { type: "manual", message: "Please select a rating." });
+            form.setError("rating", { type: "manual", message: "Por favor, selecciona una calificación." });
             return;
         }
         const result = addReview(values);
         toast({
-            title: result.success ? "Success" : "Error",
+            title: result.success ? "Éxito" : "Error",
             description: result.message,
             variant: result.success ? "default" : "destructive",
         });
@@ -155,7 +155,7 @@ function ReviewForm({ addReview }: { addReview: (data: z.infer<typeof reviewSche
         <AnimateOnScroll>
             <Card className="max-w-3xl mx-auto mb-12">
                 <CardHeader>
-                    <CardTitle>Leave a Review</CardTitle>
+                    <CardTitle>Dejar una Reseña</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <Form {...form}>
@@ -165,7 +165,7 @@ function ReviewForm({ addReview }: { addReview: (data: z.infer<typeof reviewSche
                                 name="rating"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Rating</FormLabel>
+                                        <FormLabel>Calificación</FormLabel>
                                         <FormControl>
                                             <div className="flex items-center gap-1">
                                                 {[...Array(5)].map((_, i) => (
@@ -192,15 +192,15 @@ function ReviewForm({ addReview }: { addReview: (data: z.infer<typeof reviewSche
                                 name="comment"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Your Review</FormLabel>
+                                        <FormLabel>Tu Reseña</FormLabel>
                                         <FormControl>
-                                            <Textarea placeholder="Share your experience..." {...field} />
+                                            <Textarea placeholder="Comparte tu experiencia..." {...field} />
                                         </FormControl>
                                         <FormMessage />
                                     </FormItem>
                                 )}
                             />
-                            <Button type="submit">Submit Review</Button>
+                            <Button type="submit">Enviar Reseña</Button>
                         </form>
                     </Form>
                 </CardContent>

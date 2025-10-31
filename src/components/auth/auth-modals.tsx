@@ -26,17 +26,17 @@ type AuthModalsProps = {
 };
 
 const loginSchema = z.object({
-  email: z.string().email("Invalid email address."),
-  password: z.string().min(6, "Password must be at least 6 characters."),
+  email: z.string().email("Dirección de correo inválida."),
+  password: z.string().min(6, "La contraseña debe tener al menos 6 caracteres."),
 });
 
 const registerSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters."),
-  email: z.string().email("Invalid email address."),
-  password: z.string().min(6, "Password must be at least 6 characters."),
+  name: z.string().min(2, "El nombre debe tener al menos 2 caracteres."),
+  email: z.string().email("Dirección de correo inválida."),
+  password: z.string().min(6, "La contraseña debe tener al menos 6 caracteres."),
   confirmPassword: z.string(),
 }).refine((data) => data.password === data.confirmPassword, {
-  message: "Passwords don't match",
+  message: "Las contraseñas no coinciden",
   path: ["confirmPassword"],
 });
 
@@ -57,14 +57,14 @@ export function AuthModals({ modal, setModal, login, register }: AuthModalsProps
       <Dialog open={modal === 'login'} onOpenChange={handleOpenChange}>
         <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
-            <DialogTitle>Login</DialogTitle>
-            <DialogDescription>Access your account to manage your profile and submit reviews.</DialogDescription>
+            <DialogTitle>Iniciar Sesión</DialogTitle>
+            <DialogDescription>Accede a tu cuenta para gestionar tu perfil y enviar reseñas.</DialogDescription>
           </DialogHeader>
           <LoginForm login={login} setModal={setModal} toast={toast} />
           <DialogFooter className="text-sm text-center w-full justify-center">
-            Don't have an account?{" "}
+            ¿No tienes una cuenta?{" "}
             <Button variant="link" className="p-0 h-auto" onClick={switchToRegister}>
-              Register here
+              Regístrate aquí
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -73,14 +73,14 @@ export function AuthModals({ modal, setModal, login, register }: AuthModalsProps
       <Dialog open={modal === 'register'} onOpenChange={handleOpenChange}>
         <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
-            <DialogTitle>Register</DialogTitle>
-            <DialogDescription>Create an account to join our community.</DialogDescription>
+            <DialogTitle>Registro</DialogTitle>
+            <DialogDescription>Crea una cuenta para unirte a nuestra comunidad.</DialogDescription>
           </DialogHeader>
           <RegisterForm register={register} setModal={setModal} toast={toast} />
           <DialogFooter className="text-sm text-center w-full justify-center">
-            Already have an account?{" "}
+            ¿Ya tienes una cuenta?{" "}
             <Button variant="link" className="p-0 h-auto" onClick={switchToLogin}>
-              Login here
+              Inicia sesión aquí
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -98,7 +98,7 @@ function LoginForm({ login, setModal, toast }: any) {
   function onSubmit(values: z.infer<typeof loginSchema>) {
     const result = login(values.email, values.password);
     toast({
-      title: result.success ? "Success" : "Error",
+      title: result.success ? "Éxito" : "Error",
       description: result.message,
       variant: result.success ? "default" : "destructive",
     });
@@ -116,9 +116,9 @@ function LoginForm({ login, setModal, toast }: any) {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email</FormLabel>
+              <FormLabel>Correo Electrónico</FormLabel>
               <FormControl>
-                <Input placeholder="you@example.com" {...field} />
+                <Input placeholder="tu@ejemplo.com" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -129,7 +129,7 @@ function LoginForm({ login, setModal, toast }: any) {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Password</FormLabel>
+              <FormLabel>Contraseña</FormLabel>
               <FormControl>
                 <Input type="password" placeholder="••••••••" {...field} />
               </FormControl>
@@ -137,7 +137,7 @@ function LoginForm({ login, setModal, toast }: any) {
             </FormItem>
           )}
         />
-        <Button type="submit" className="w-full">Login</Button>
+        <Button type="submit" className="w-full">Iniciar Sesión</Button>
       </form>
     </Form>
   );
@@ -152,7 +152,7 @@ function RegisterForm({ register, setModal, toast }: any) {
   function onSubmit(values: z.infer<typeof registerSchema>) {
     const result = register(values.name, values.email, values.password);
     toast({
-      title: result.success ? "Success" : "Error",
+      title: result.success ? "Éxito" : "Error",
       description: result.message,
       variant: result.success ? "default" : "destructive",
     });
@@ -170,9 +170,9 @@ function RegisterForm({ register, setModal, toast }: any) {
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Name</FormLabel>
+              <FormLabel>Nombre</FormLabel>
               <FormControl>
-                <Input placeholder="Your Name" {...field} />
+                <Input placeholder="Tu Nombre" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -183,9 +183,9 @@ function RegisterForm({ register, setModal, toast }: any) {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email</FormLabel>
+              <FormLabel>Correo Electrónico</FormLabel>
               <FormControl>
-                <Input placeholder="you@example.com" {...field} />
+                <Input placeholder="tu@ejemplo.com" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -196,7 +196,7 @@ function RegisterForm({ register, setModal, toast }: any) {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Password</FormLabel>
+              <FormLabel>Contraseña</FormLabel>
               <FormControl>
                 <Input type="password" placeholder="••••••••" {...field} />
               </FormControl>
@@ -209,7 +209,7 @@ function RegisterForm({ register, setModal, toast }: any) {
           name="confirmPassword"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Confirm Password</FormLabel>
+              <FormLabel>Confirmar Contraseña</FormLabel>
               <FormControl>
                 <Input type="password" placeholder="••••••••" {...field} />
               </FormControl>
@@ -217,7 +217,7 @@ function RegisterForm({ register, setModal, toast }: any) {
             </FormItem>
           )}
         />
-        <Button type="submit" className="w-full">Register</Button>
+        <Button type="submit" className="w-full">Registrarse</Button>
       </form>
     </Form>
   );

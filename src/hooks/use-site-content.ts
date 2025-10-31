@@ -22,8 +22,8 @@ const after2Image = PlaceHolderImages.find(img => img.id === 'after2')!;
 
 const defaultContent: SiteContent = {
   hero: {
-    headline: 'Elegance in Simplicity',
-    subheadline: 'Discover the art of aesthetic living. Curated for the modern connoisseur.',
+    headline: 'Elegancia en la Simplicidad',
+    subheadline: 'Descubre el arte de vivir con estética. Curado para el conocedor moderno.',
     image: {
         id: heroImage.id,
         src: heroImage.imageUrl,
@@ -42,33 +42,33 @@ const defaultContent: SiteContent = {
     }
   },
   about: {
-    title: 'Our Philosophy',
-    paragraph1: 'KaroPaz is more than a brand; it\'s a philosophy. We believe that beauty lies in the details and that professional craftsmanship is the cornerstone of timeless elegance. Our mission is to bring you curated pieces that inspire and elevate your everyday life.',
-    paragraph2: 'Founded on the principles of quality and minimalist design, every item in our collection is selected with a discerning eye. We champion a majestic and professional aesthetic, where every object tells a story of artistry and dedication.'
+    title: 'Nuestra Filosofía',
+    paragraph1: 'KaroPaz es más que una marca; es una filosofía. Creemos que la belleza reside en los detalles y que la artesanía profesional es la piedra angular de la elegancia atemporal. Nuestra misión es ofrecerte piezas seleccionadas que inspiren y eleven tu vida diaria.',
+    paragraph2: 'Fundada sobre los principios de calidad y diseño minimalista, cada artículo de nuestra colección se selecciona con un ojo exigente. Defendemos una estética majestuosa y profesional, donde cada objeto cuenta una historia de arte y dedicación.'
   },
   services: [
     { 
       id: '1', 
-      name: 'Personal Curation', 
-      shortDescription: 'Define your personal aesthetic with one-on-one expert consultation.',
-      description: 'A deep-dive, one-on-one consultation to fully explore and define your personal aesthetic. We\'ll help you curate items that perfectly match your unique style and tell your story.', 
+      name: 'Curación Personal', 
+      shortDescription: 'Define tu estética personal con una consulta experta uno a uno.',
+      description: 'Una consulta profunda y personalizada para explorar y definir completamente tu estética personal. Te ayudaremos a seleccionar artículos que se ajusten perfectamente a tu estilo único y cuenten tu historia.', 
       price: '$250', 
       image: serviceImagesData.find(img => img.id === 'service1')?.imageUrl || ''
     },
     { 
       id: '2', 
-      name: 'Interior Styling',
-      shortDescription: 'Transform your living or work space into a sanctuary of elegance.', 
-      description: 'Our expert interior styling services will transform your space into a sanctuary of elegance and function. We focus on creating harmonious environments that reflect your personality.', 
-      price: '$500 / room',
+      name: 'Estilismo de Interiores',
+      shortDescription: 'Transforma tu espacio vital o de trabajo en un santuario de elegancia.', 
+      description: 'Nuestros servicios expertos de estilismo de interiores transformarán tu espacio en un santuario de elegancia y funcionalidad. Nos enfocamos en crear ambientes armoniosos que reflejen tu personalidad.', 
+      price: '$500 / habitación',
       image: serviceImagesData.find(img => img.id === 'service2')?.imageUrl || ''
     },
     { 
       id: '3', 
-      name: 'Brand Aesthetics',
-      shortDescription: 'Develop a majestic and professional visual identity for your brand.',
-      description: 'Develop a majestic and professional visual identity for your brand that captivates and endures. We work with you to create a cohesive and powerful brand story.', 
-      price: 'Starts at $1,000',
+      name: 'Estética de Marca',
+      shortDescription: 'Desarrolla una identidad visual majestuosa y profesional para tu marca.',
+      description: 'Desarrolla una identidad visual majestuosa y profesional para tu marca que cautive y perdure. Trabajamos contigo para crear una historia de marca cohesiva y poderosa.', 
+      price: 'Desde $1,000',
       image: serviceImagesData.find(img => img.id === 'service3')?.imageUrl || ''
     },
   ],
@@ -111,24 +111,24 @@ const defaultContent: SiteContent = {
   videos: [
     {
       id: 'v1',
-      title: 'Cinematic Makeup Tutorial',
+      title: 'Tutorial de Maquillaje Cinemático',
       videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
       thumbnailUrl: 'https://picsum.photos/seed/v1/1920/1080',
-      hint: 'makeup tutorial'
+      hint: 'tutorial de maquillaje'
     },
     {
       id: 'v2',
-      title: 'Aesthetic Room Tour',
+      title: 'Tour de Habitación Estética',
       videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
       thumbnailUrl: 'https://picsum.photos/seed/v2/1920/1080',
-      hint: 'room tour'
+      hint: 'tour de habitación'
     },
     {
       id: 'v3',
-      title: 'The Art of Pottery',
+      title: 'El Arte de la Cerámica',
       videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
       thumbnailUrl: 'https://picsum.photos/seed/v3/1920/1080',
-      hint: 'pottery making'
+      hint: 'haciendo cerámica'
     }
   ],
   allies: [
@@ -191,7 +191,7 @@ export function useSiteContent() {
         setSessionEmail(JSON.parse(storedSession));
       }
     } catch (error) {
-      console.error("Failed to access web storage:", error);
+      console.error("No se pudo acceder al almacenamiento web:", error);
       const adminAccount = { id: 'admin', name: 'Admin', email: ADMIN_EMAIL, passwordHash: simpleHash(ADMIN_PASSWORD), profilePictureUrl: 'https://picsum.photos/seed/admin/200' };
       const contentWithAdmin = { ...defaultContent, accounts: [adminAccount] };
       setSiteContent(contentWithAdmin);
@@ -205,30 +205,30 @@ export function useSiteContent() {
     try {
       localStorage.setItem(SITE_CONTENT_KEY, JSON.stringify(newContent));
     } catch (error) {
-      console.error("Failed to save to localStorage:", error);
+      console.error("No se pudo guardar en localStorage:", error);
     }
   }, []);
 
   const register = useCallback((name: string, email: string, password: string): { success: boolean; message: string } => {
-    if (!siteContent) return { success: false, message: 'Site content not loaded.' };
+    if (!siteContent) return { success: false, message: 'El contenido del sitio no está cargado.' };
     if (siteContent.accounts.find(acc => acc.email === email)) {
-      return { success: false, message: 'An account with this email already exists.' };
+      return { success: false, message: 'Ya existe una cuenta con este correo electrónico.' };
     }
     const newAccount: Account = { id: Date.now().toString(), name, email, passwordHash: simpleHash(password), profilePictureUrl: `https://picsum.photos/seed/${email}/200` };
     const newAccounts = [...siteContent.accounts, newAccount];
     persistContent({ ...siteContent, accounts: newAccounts });
-    return { success: true, message: 'Registration successful! You can now log in.' };
+    return { success: true, message: '¡Registro exitoso! Ahora puedes iniciar sesión.' };
   }, [siteContent, persistContent]);
 
   const login = useCallback((email: string, password: string): { success: boolean; message: string } => {
-    if (!siteContent) return { success: false, message: 'Site content not loaded.' };
+    if (!siteContent) return { success: false, message: 'El contenido del sitio no está cargado.' };
     const account = siteContent.accounts.find(acc => acc.email === email);
     if (account && account.passwordHash === simpleHash(password)) {
       setSessionEmail(email);
       sessionStorage.setItem(SESSION_KEY, JSON.stringify(email));
-      return { success: true, message: 'Login successful!' };
+      return { success: true, message: '¡Inicio de sesión exitoso!' };
     }
-    return { success: false, message: 'Invalid email or password.' };
+    return { success: false, message: 'Correo electrónico o contraseña no válidos.' };
   }, [siteContent]);
 
   const logout = useCallback(() => {
@@ -240,16 +240,16 @@ export function useSiteContent() {
   const currentUserAccount = siteContent?.accounts.find(acc => acc.email === sessionEmail);
 
   const updateProfile = useCallback((data: {name?: string; profilePictureUrl?: string;}) => {
-    if (!siteContent || !currentUserAccount) return { success: false, message: 'Not logged in.' };
+    if (!siteContent || !currentUserAccount) return { success: false, message: 'No has iniciado sesión.' };
     
     const updatedAccount = { ...currentUserAccount, ...data };
     const newAccounts = siteContent.accounts.map(acc => acc.id === updatedAccount.id ? updatedAccount : acc);
 
-    // Also update author name in reviews if name changed
+    // También actualiza el nombre del autor en las reseñas si el nombre cambió
     let newReviews = siteContent.reviews;
     if (data.name) {
       newReviews = siteContent.reviews.map(review => {
-        if (review.authorName === currentUserAccount.name) { // This is a simplification, should use authorId
+        if (review.authorId === currentUserAccount.id) {
           return { ...review, authorName: data.name };
         }
         return review;
@@ -257,20 +257,20 @@ export function useSiteContent() {
     }
 
     persistContent({ ...siteContent, accounts: newAccounts, reviews: newReviews });
-    return { success: true, message: 'Profile updated successfully!' };
+    return { success: true, message: '¡Perfil actualizado con éxito!' };
   }, [siteContent, currentUserAccount, persistContent]);
 
   const changePassword = useCallback((currentPassword: string, newPassword: string) => {
-    if (!siteContent || !currentUserAccount) return { success: false, message: 'Not logged in.' };
+    if (!siteContent || !currentUserAccount) return { success: false, message: 'No has iniciado sesión.' };
 
     if (currentUserAccount.passwordHash !== simpleHash(currentPassword)) {
-      return { success: false, message: 'Current password is incorrect.' };
+      return { success: false, message: 'La contraseña actual es incorrecta.' };
     }
 
     const updatedAccount = { ...currentUserAccount, passwordHash: simpleHash(newPassword) };
     const newAccounts = siteContent.accounts.map(acc => acc.id === updatedAccount.id ? updatedAccount : acc);
     persistContent({ ...siteContent, accounts: newAccounts });
-    return { success: true, message: 'Password changed successfully!' };
+    return { success: true, message: '¡Contraseña cambiada con éxito!' };
   }, [siteContent, currentUserAccount, persistContent]);
 
 
@@ -365,19 +365,20 @@ export function useSiteContent() {
     persistContent({ ...siteContent, videos: newVideos });
   }, [siteContent, isAdmin, persistContent]);
 
-  const addReview = useCallback((reviewData: Omit<Review, 'id' | 'authorName' | 'authorImage' | 'createdAt'>): { success: boolean; message: string } => {
-    if (!siteContent || !currentUserAccount) return { success: false, message: 'You must be logged in to submit a review.' };
+  const addReview = useCallback((reviewData: Omit<Review, 'id' | 'authorName' | 'authorImage' | 'createdAt' | 'authorId'>): { success: boolean; message: string } => {
+    if (!siteContent || !currentUserAccount) return { success: false, message: 'Debes iniciar sesión para enviar una reseña.' };
     
     const newReview: Review = {
       ...reviewData,
       id: Date.now().toString(),
+      authorId: currentUserAccount.id,
       authorName: currentUserAccount.name,
       authorImage: currentUserAccount.profilePictureUrl,
       createdAt: new Date().toISOString(),
     };
     const newReviews = [newReview, ...siteContent.reviews];
     persistContent({ ...siteContent, reviews: newReviews });
-    return { success: true, message: 'Thank you for your review!' };
+    return { success: true, message: '¡Gracias por tu reseña!' };
   }, [siteContent, currentUserAccount, persistContent]);
 
   const deleteReview = useCallback((reviewId: string) => {

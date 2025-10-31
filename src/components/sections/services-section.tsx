@@ -35,11 +35,11 @@ type ServicesSectionProps = {
 };
 
 const serviceSchema = z.object({
-  name: z.string().min(1, "Name is required"),
-  shortDescription: z.string().min(1, "Short description is required"),
-  description: z.string().min(1, "Description is required"),
-  price: z.string().min(1, "Price is required"),
-  image: z.string().url("A valid image URL is required"),
+  name: z.string().min(1, "El nombre es requerido"),
+  shortDescription: z.string().min(1, "La descripción corta es requerida"),
+  description: z.string().min(1, "La descripción es requerida"),
+  price: z.string().min(1, "El precio es requerido"),
+  image: z.string().url("Se requiere una URL de imagen válida"),
 });
 
 export default function ServicesSection({ context }: ServicesSectionProps) {
@@ -67,9 +67,9 @@ export default function ServicesSection({ context }: ServicesSectionProps) {
   return (
     <section id="services">
       <AnimateOnScroll className="text-center mb-12">
-        <h2 className="text-3xl md:text-4xl font-bold tracking-tight font-headline">Our Services</h2>
+        <h2 className="text-3xl md:text-4xl font-bold tracking-tight font-headline">Nuestros Servicios</h2>
         <p className="mt-2 text-lg text-muted-foreground max-w-2xl mx-auto">
-          We offer a range of services designed to bring a touch of majestic elegance to your life and brand.
+          Ofrecemos una gama de servicios diseñados para aportar un toque de elegancia majestuosa a tu vida y marca.
         </p>
       </AnimateOnScroll>
       
@@ -126,7 +126,7 @@ export default function ServicesSection({ context }: ServicesSectionProps) {
       {isAdmin && (
         <div className="text-center mt-12">
             <Button onClick={() => handleOpenForm()}>
-              <Plus className="mr-2 h-4 w-4" /> Add Service
+              <Plus className="mr-2 h-4 w-4" /> Añadir Servicio
             </Button>
         </div>
       )}
@@ -135,7 +135,7 @@ export default function ServicesSection({ context }: ServicesSectionProps) {
         <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>{editingService ? "Edit Service" : "Add Service"}</DialogTitle>
+              <DialogTitle>{editingService ? "Editar Servicio" : "Añadir Servicio"}</DialogTitle>
             </DialogHeader>
             <ServiceForm 
                 service={editingService} 
@@ -164,7 +164,7 @@ export default function ServicesSection({ context }: ServicesSectionProps) {
               <p className="text-muted-foreground">{selectedService.description}</p>
             </div>
             <DialogFooter className="flex-col items-center gap-2">
-                <p className="text-sm font-medium">Contact us:</p>
+                <p className="text-sm font-medium">Contáctanos:</p>
                 <div className="flex gap-4">
                     <Button variant="outline" size="icon" asChild>
                         <a href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer"><MessageCircle className="text-green-500" /></a>
@@ -194,23 +194,23 @@ function ServiceForm({ service, onSave, onClose }: { service: Service | null, on
         <Form {...form}>
             <form onSubmit={form.handleSubmit(onSave)} className="space-y-4">
                 <FormField control={form.control} name="name" render={({ field }) => (
-                    <FormItem><FormLabel>Name</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                    <FormItem><FormLabel>Nombre</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
                 )}/>
                 <FormField control={form.control} name="shortDescription" render={({ field }) => (
-                    <FormItem><FormLabel>Short Description</FormLabel><FormControl><Textarea {...field} rows={2} /></FormControl><FormMessage /></FormItem>
+                    <FormItem><FormLabel>Descripción Corta</FormLabel><FormControl><Textarea {...field} rows={2} /></FormControl><FormMessage /></FormItem>
                 )}/>
                  <FormField control={form.control} name="description" render={({ field }) => (
-                    <FormItem><FormLabel>Full Description</FormLabel><FormControl><Textarea {...field} rows={4} /></FormControl><FormMessage /></FormItem>
+                    <FormItem><FormLabel>Descripción Completa</FormLabel><FormControl><Textarea {...field} rows={4} /></FormControl><FormMessage /></FormItem>
                 )}/>
                  <FormField control={form.control} name="price" render={({ field }) => (
-                    <FormItem><FormLabel>Price</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                    <FormItem><FormLabel>Precio</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
                 )}/>
                  <FormField control={form.control} name="image" render={({ field }) => (
-                    <FormItem><FormLabel>Image URL</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                    <FormItem><FormLabel>URL de la Imagen</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
                 )}/>
                 <div className="flex justify-end gap-2 pt-4">
-                    <Button type="button" variant="ghost" onClick={onClose}>Cancel</Button>
-                    <Button type="submit">Save</Button>
+                    <Button type="button" variant="ghost" onClick={onClose}>Cancelar</Button>
+                    <Button type="submit">Guardar</Button>
                 </div>
             </form>
         </Form>

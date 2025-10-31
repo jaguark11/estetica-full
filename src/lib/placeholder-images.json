@@ -2,99 +2,99 @@
   "placeholderImages": [
     {
       "id": "logo",
-      "description": "KaroPaz brand logo",
+      "description": "Logo de la marca KaroPaz",
       "imageUrl": "https://placehold.co/100x100/DB2777/FFFFFF.png?text=KaroPaz",
-      "imageHint": "brand logo"
+      "imageHint": "logo de marca"
     },
     {
       "id": "hero",
-      "description": "Hero background image for an aesthetic brand",
+      "description": "Imagen de fondo del hero para una marca estética",
       "imageUrl": "https://images.unsplash.com/photo-1744819181935-edb1c6924d0b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxhZXN0aGV0aWMlMjBtaW5pbWFsaXN0fGVufDB8fHx8MTc2MTkxMzA4MHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "aesthetic minimalist"
+      "imageHint": "estética minimalista"
     },
     {
       "id": "cta",
-      "description": "Background image for call to action section",
+      "description": "Imagen de fondo para la sección de llamada a la acción",
       "imageUrl": "https://images.unsplash.com/photo-1535242208474-9a2793260ca8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxkYXJrJTIwbGVhdmVzfGVufDB8fHx8MTc2MTg1NTIzNHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "dark leaves"
+      "imageHint": "hojas oscuras"
     },
     {
       "id": "gallery1",
-      "description": "First gallery image",
+      "description": "Primera imagen de la galería",
       "imageUrl": "https://images.unsplash.com/photo-1618219908412-a29a1bb7b86e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxpbnRlcmlvciUyMGRlc2lnbnxlbnwwfHx8fDE3NjE4ODQ1NzV8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "interior design"
+      "imageHint": "diseño de interiores"
     },
     {
       "id": "gallery2",
-      "description": "Second gallery image",
+      "description": "Segunda imagen de la galería",
       "imageUrl": "https://images.unsplash.com/photo-1590605095243-072811dbe64c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwb3R0ZXJ5fGVufDB8fHx8MTc2MTkxMzA4MHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "pottery"
+      "imageHint": "cerámica"
     },
     {
       "id": "gallery3",
-      "description": "Third gallery image",
+      "description": "Tercera imagen de la galería",
       "imageUrl": "https://images.unsplash.com/photo-1485518882345-15568b007407?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxmYXNoaW9ufGVufDB8fHx8MTc2MTg0NDU4OHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "fashion"
+      "imageHint": "moda"
     },
     {
       "id": "gallery4",
-      "description": "Fourth gallery image",
+      "description": "Cuarta imagen de la galería",
       "imageUrl": "https://images.unsplash.com/photo-1431576901776-e539bd916ba2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxhcmNoaXRlY3R1cmV8ZW58MHx8fHwxNzYxOTEzMDgwfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "architecture"
+      "imageHint": "arquitectura"
     },
     {
       "id": "gallery5",
-      "description": "Fifth gallery image",
+      "description": "Quinta imagen de la galería",
       "imageUrl": "https://images.unsplash.com/photo-1511988617509-a57c8a288659?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bGlmZXN0eWxlfGVufDB8fHx8MTc2MTkxMzA4MHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "lifestyle"
+      "imageHint": "estilo de vida"
     },
     {
       "id": "gallery6",
-      "description": "Sixth gallery image",
+      "description": "Sexta imagen de la galería",
       "imageUrl": "https://images.unsplash.com/photo-1685250156466-491d4247fdf1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxuYXR1cmUlMjBkZXRhaWx8ZW58MHx8fHwxNzYxODI5MTAwfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "nature detail"
+      "imageHint": "detalle de naturaleza"
     },
     {
       "id": "service1",
-      "description": "Woman thinking about her personal aesthetic",
+      "description": "Mujer pensando en su estética personal",
       "imageUrl": "https://images.unsplash.com/photo-1524255684952-d7185b509571?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmZW1hbGUlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjE4NTkxNDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "female portrait"
+      "imageHint": "retrato femenino"
     },
     {
       "id": "service2",
-      "description": "A beautifully styled room interior",
+      "description": "Un interior de habitación bellamente decorado",
       "imageUrl": "https://images.unsplash.com/photo-1601617956235-c97e358d054f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxhZXN0aGV0aWMlMjByb29tfGVufDB8fHx8MTc2MTkxOTYxMnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "aesthetic room"
+      "imageHint": "habitación estética"
     },
     {
       "id": "service3",
-      "description": "A stylish brand moodboard",
+      "description": "Un elegante moodboard de marca",
       "imageUrl": "https://images.unsplash.com/photo-1511405732889-ce3d6256f366?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxhZXN0aGV0aWMlMjBtb29kYm9hcmR8ZW58MHx8fHwxNzYxOTE5NjEyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "aesthetic moodboard"
+      "imageHint": "moodboard estético"
     },
     {
       "id": "before1",
-      "description": "A woman's face before a beauty treatment",
+      "description": "El rostro de una mujer antes de un tratamiento de belleza",
       "imageUrl": "https://images.unsplash.com/photo-1610655507808-a59293f4e332?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2MTkwOTQyNXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "woman portrait"
+      "imageHint": "retrato de mujer"
     },
     {
       "id": "after1",
-      "description": "A woman's face after a beauty treatment, with makeup",
+      "description": "El rostro de una mujer después de un tratamiento de belleza, con maquillaje",
       "imageUrl": "https://images.unsplash.com/photo-1511424323602-d3c1a4138056?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx3b21hbiUyMG1ha2V1cHxlbnwwfHx8fDE3NjE5MTk2MTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "woman makeup"
+      "imageHint": "mujer maquillaje"
     },
     {
       "id": "before2",
-      "description": "A woman's face before eyebrow styling",
+      "description": "El rostro de una mujer antes del diseño de cejas",
       "imageUrl": "https://images.unsplash.com/photo-1679611978819-f10168367155?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3b21hbiUyMGZhY2V8ZW58MHx8fHwxNzYxOTA5OTE2fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "woman face"
+      "imageHint": "rostro de mujer"
     },
     {
       "id": "after2",
-      "description": "A woman's face after eyebrow styling",
+      "description": "El rostro de una mujer después del diseño de cejas",
       "imageUrl": "https://images.unsplash.com/photo-1470072508653-1be229b63562?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxleWVicm93c3xlbnwwfHx8fDE3NjE5MTk2MTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "eyebrows"
+      "imageHint": "cejas"
     }
   ]
 }

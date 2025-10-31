@@ -6,7 +6,7 @@ import TiktokBubble from '@/components/ui/tiktok-bubble';
 
 export const metadata: Metadata = {
   title: 'KaroPaz',
-  description: 'Majestic and Professional Aesthetic Brand',
+  description: 'Marca Estética Majestuosa y Profesional',
 };
 
 const playfair = Playfair_Display({
@@ -29,7 +29,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${playfair.variable} ${poppins.variable}`}>
+    <html lang="es" className={`${playfair.variable} ${poppins.variable}`}>
       <body className="font-body antialiased">
         {children}
         <Toaster />

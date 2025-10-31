@@ -28,9 +28,9 @@ type BeforeAfterSectionProps = {
 };
 
 const beforeAfterSchema = z.object({
-  title: z.string().min(1, "Title is required."),
-  beforeImageSrc: z.string().url("Must be a valid URL."),
-  afterImageSrc: z.string().url("Must be a valid URL."),
+  title: z.string().min(1, "El título es requerido."),
+  beforeImageSrc: z.string().url("Debe ser una URL válida."),
+  afterImageSrc: z.string().url("Debe ser una URL válida."),
 });
 
 export default function BeforeAfterSection({ context }: BeforeAfterSectionProps) {
@@ -120,7 +120,7 @@ export default function BeforeAfterSection({ context }: BeforeAfterSectionProps)
       {isAdmin && (
         <div className="text-center mt-12">
             <Button onClick={() => handleOpenForm()}>
-              <Plus className="mr-2 h-4 w-4" /> Add Before & After
+              <Plus className="mr-2 h-4 w-4" /> Añadir Antes y Después
             </Button>
         </div>
       )}
@@ -129,15 +129,15 @@ export default function BeforeAfterSection({ context }: BeforeAfterSectionProps)
         <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>{editingItem ? "Edit Item" : "Add New Before & After"}</DialogTitle>
+              <DialogTitle>{editingItem ? "Editar Elemento" : "Añadir Nuevo Antes y Después"}</DialogTitle>
             </DialogHeader>
             <BeforeAfterForm
               item={editingItem}
               onSave={(data) => {
                 const fullData = {
                   ...data,
-                  beforeImage: { src: data.beforeImageSrc, alt: `${data.title} before`, hint: 'woman portrait' },
-                  afterImage: { src: data.afterImageSrc, alt: `${data.title} after`, hint: 'woman makeup' },
+                  beforeImage: { src: data.beforeImageSrc, alt: `${data.title} antes`, hint: 'woman portrait' },
+                  afterImage: { src: data.afterImageSrc, alt: `${data.title} después`, hint: 'woman makeup' },
                 };
                 if (editingItem) {
                   updateBeforeAfter({ ...editingItem, ...fullData });
@@ -168,16 +168,16 @@ function BeforeAfterForm({ item, onSave }: { item: BeforeAfter | null, onSave: (
         <Form {...form}>
             <form onSubmit={form.handleSubmit(onSave)} className="space-y-4">
                 <FormField control={form.control} name="title" render={({ field }) => (
-                    <FormItem><FormLabel>Title</FormLabel><FormControl><Input placeholder="E.g., Skin Rejuvenation" {...field} /></FormControl><FormMessage /></FormItem>
+                    <FormItem><FormLabel>Título</FormLabel><FormControl><Input placeholder="Ej., Rejuvenecimiento de Piel" {...field} /></FormControl><FormMessage /></FormItem>
                 )}/>
                 <FormField control={form.control} name="beforeImageSrc" render={({ field }) => (
-                    <FormItem><FormLabel>Before Image URL</FormLabel><FormControl><Input placeholder="https://..." {...field} /></FormControl><FormMessage /></FormItem>
+                    <FormItem><FormLabel>URL Imagen de Antes</FormLabel><FormControl><Input placeholder="https://..." {...field} /></FormControl><FormMessage /></FormItem>
                 )}/>
                 <FormField control={form.control} name="afterImageSrc" render={({ field }) => (
-                    <FormItem><FormLabel>After Image URL</FormLabel><FormControl><Input placeholder="https://..." {...field} /></FormControl><FormMessage /></FormItem>
+                    <FormItem><FormLabel>URL Imagen de Después</FormLabel><FormControl><Input placeholder="https://..." {...field} /></FormControl><FormMessage /></FormItem>
                 )}/>
                 <div className="flex justify-end pt-4">
-                    <Button type="submit">{item ? "Save Changes" : "Add Item"}</Button>
+                    <Button type="submit">{item ? "Guardar Cambios" : "Añadir Elemento"}</Button>
                 </div>
             </form>
         </Form>

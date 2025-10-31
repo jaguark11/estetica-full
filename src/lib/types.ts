@@ -4,17 +4,18 @@ export interface Account {
   id: string;
   name: string;
   email: string;
-  passwordHash: string; // In a real app, never store plain passwords. Here, it's just a simulation.
+  passwordHash: string; // En una aplicación real, nunca almacenes contraseñas en texto plano. Aquí es solo una simulación.
   profilePictureUrl?: string;
 }
 
 export interface Review {
   id: string;
+  authorId: string;
   authorName: string;
   authorImage?: string;
   rating: number; // 1-5
   comment: string;
-  createdAt: string; // ISO date string
+  createdAt: string; // Cadena de fecha ISO
 }
 
 export interface Service {

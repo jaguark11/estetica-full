@@ -52,7 +52,7 @@ export default function HeroSection({ content, isAdmin, updateContent }: HeroSec
                 defaultValue={content.image.src}
                 onBlur={(e) => updateContent('hero.image.src', e.target.value)}
                 className="bg-transparent border-dashed text-center h-auto py-2 text-white text-xs"
-                placeholder="Enter new image URL"
+                placeholder="Ingresar nueva URL de imagen"
             />
           </div>
         )}

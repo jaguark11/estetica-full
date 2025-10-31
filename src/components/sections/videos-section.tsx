@@ -41,9 +41,9 @@ type VideosSectionProps = {
 };
 
 const videoSchema = z.object({
-  title: z.string().min(1, "Title is required."),
-  videoUrl: z.string().url("Must be a valid video URL (e.g., YouTube embed link)."),
-  thumbnailUrl: z.string().url("Must be a valid thumbnail URL."),
+  title: z.string().min(1, "El título es requerido."),
+  videoUrl: z.string().url("Debe ser una URL de video válida (p. ej., enlace de inserción de YouTube)."),
+  thumbnailUrl: z.string().url("Debe ser una URL de miniatura válida."),
   hint: z.string().optional(),
 });
 
@@ -68,7 +68,7 @@ export default function VideosSection({ context }: VideosSectionProps) {
       <AnimateOnScroll className="text-center mb-12">
         <h2 className="text-3xl md:text-4xl font-bold tracking-tight font-headline">Videos</h2>
         <p className="mt-2 text-lg text-muted-foreground max-w-2xl mx-auto">
-          Watch our stories, tutorials, and behind-the-scenes content.
+          Mira nuestras historias, tutoriales y contenido detrás de cámaras.
         </p>
       </AnimateOnScroll>
 
@@ -126,7 +126,7 @@ export default function VideosSection({ context }: VideosSectionProps) {
       {isAdmin && (
         <div className="text-center mt-12">
           <Button onClick={() => handleOpenForm()}>
-            <Plus className="mr-2 h-4 w-4" /> Add Video
+            <Plus className="mr-2 h-4 w-4" /> Añadir Video
           </Button>
         </div>
       )}
@@ -135,12 +135,12 @@ export default function VideosSection({ context }: VideosSectionProps) {
         <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>{editingVideo ? "Edit Video" : "Add New Video"}</DialogTitle>
+              <DialogTitle>{editingVideo ? "Editar Video" : "Añadir Nuevo Video"}</DialogTitle>
             </DialogHeader>
             <VideoForm
               video={editingVideo}
               onSave={(data) => {
-                const fullData = { ...data, hint: data.hint || 'video thumbnail' };
+                const fullData = { ...data, hint: data.hint || 'miniatura de video' };
                 if (editingVideo) {
                   updateVideo({ ...editingVideo, ...fullData });
                 } else {
@@ -195,9 +195,9 @@ function VideoForm({
           name="title"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Title</FormLabel>
+              <FormLabel>Título</FormLabel>
               <FormControl>
-                <Input placeholder="E.g., Our Brand Story" {...field} />
+                <Input placeholder="Ej., La Historia de Nuestra Marca" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -208,7 +208,7 @@ function VideoForm({
           name="videoUrl"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Video URL (YouTube)</FormLabel>
+              <FormLabel>URL del Video (YouTube)</FormLabel>
               <FormControl>
                 <Input placeholder="https://www.youtube.com/watch?v=..." {...field} />
               </FormControl>
@@ -221,7 +221,7 @@ function VideoForm({
           name="thumbnailUrl"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Thumbnail Image URL</FormLabel>
+              <FormLabel>URL de la Miniatura</FormLabel>
               <FormControl>
                 <Input placeholder="https://..." {...field} />
               </FormControl>
@@ -234,16 +234,16 @@ function VideoForm({
           name="hint"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>AI Hint for thumbnail (optional, 1-2 words)</FormLabel>
+              <FormLabel>Pista de IA para miniatura (opcional, 1-2 palabras)</FormLabel>
               <FormControl>
-                <Input placeholder="cinematic shot" {...field} />
+                <Input placeholder="toma cinemática" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
           )}
         />
         <div className="flex justify-end pt-4">
-          <Button type="submit">{video ? "Save Changes" : "Add Video"}</Button>
+          <Button type="submit">{video ? "Guardar Cambios" : "Añadir Video"}</Button>
         </div>
       </form>
     </Form>

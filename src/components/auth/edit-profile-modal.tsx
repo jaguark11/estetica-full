@@ -28,16 +28,16 @@ type EditProfileModalProps = {
 };
 
 const profileSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters."),
-  profilePictureUrl: z.string().url("Must be a valid URL.").or(z.literal("")),
+  name: z.string().min(2, "El nombre debe tener al menos 2 caracteres."),
+  profilePictureUrl: z.string().url("Debe ser una URL válida.").or(z.literal("")),
 });
 
 const passwordSchema = z.object({
-  currentPassword: z.string().min(1, "Current password is required."),
-  newPassword: z.string().min(6, "New password must be at least 6 characters."),
+  currentPassword: z.string().min(1, "La contraseña actual es requerida."),
+  newPassword: z.string().min(6, "La nueva contraseña debe tener al menos 6 caracteres."),
   confirmPassword: z.string(),
 }).refine((data) => data.newPassword === data.confirmPassword, {
-  message: "New passwords don't match",
+  message: "Las nuevas contraseñas no coinciden",
   path: ["confirmPassword"],
 });
 
@@ -55,13 +55,13 @@ export function EditProfileModal({ isOpen, setIsOpen, currentUser, updateProfile
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
-          <DialogTitle>Edit Profile</DialogTitle>
-          <DialogDescription>Make changes to your profile here. Click save when you're done.</DialogDescription>
+          <DialogTitle>Editar Perfil</DialogTitle>
+          <DialogDescription>Realiza cambios en tu perfil aquí. Haz clic en guardar cuando hayas terminado.</DialogDescription>
         </DialogHeader>
         <Tabs defaultValue="profile" className="w-full">
           <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="profile">Profile</TabsTrigger>
-            <TabsTrigger value="password">Password</TabsTrigger>
+            <TabsTrigger value="profile">Perfil</TabsTrigger>
+            <TabsTrigger value="password">Contraseña</TabsTrigger>
           </TabsList>
           <TabsContent value="profile">
             <ProfileForm currentUser={currentUser} updateProfile={updateProfile} setIsOpen={setIsOpen} toast={toast} />
@@ -87,7 +87,7 @@ function ProfileForm({ currentUser, updateProfile, setIsOpen, toast }: any) {
   function onSubmit(values: z.infer<typeof profileSchema>) {
     const result = updateProfile(values);
     toast({
-      title: result.success ? "Success" : "Error",
+      title: result.success ? "Éxito" : "Error",
       description: result.message,
       variant: result.success ? "default" : "destructive",
     });
@@ -104,9 +104,9 @@ function ProfileForm({ currentUser, updateProfile, setIsOpen, toast }: any) {
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Name</FormLabel>
+              <FormLabel>Nombre</FormLabel>
               <FormControl>
-                <Input placeholder="Your Name" {...field} />
+                <Input placeholder="Tu Nombre" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -117,15 +117,15 @@ function ProfileForm({ currentUser, updateProfile, setIsOpen, toast }: any) {
           name="profilePictureUrl"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Profile Picture URL</FormLabel>
+              <FormLabel>URL de Foto de Perfil</FormLabel>
               <FormControl>
-                <Input placeholder="https://example.com/image.png" {...field} />
+                <Input placeholder="https://ejemplo.com/imagen.png" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
           )}
         />
-        <Button type="submit" className="w-full">Save Changes</Button>
+        <Button type="submit" className="w-full">Guardar Cambios</Button>
       </form>
     </Form>
   );
@@ -140,7 +140,7 @@ function PasswordForm({ changePassword, setIsOpen, toast }: any) {
   function onSubmit(values: z.infer<typeof passwordSchema>) {
     const result = changePassword(values.currentPassword, values.newPassword);
     toast({
-      title: result.success ? "Success" : "Error",
+      title: result.success ? "Éxito" : "Error",
       description: result.message,
       variant: result.success ? "default" : "destructive",
     });
@@ -158,7 +158,7 @@ function PasswordForm({ changePassword, setIsOpen, toast }: any) {
           name="currentPassword"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Current Password</FormLabel>
+              <FormLabel>Contraseña Actual</FormLabel>
               <FormControl>
                 <Input type="password" placeholder="••••••••" {...field} />
               </FormControl>
@@ -171,7 +171,7 @@ function PasswordForm({ changePassword, setIsOpen, toast }: any) {
           name="newPassword"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>New Password</FormLabel>
+              <FormLabel>Nueva Contraseña</FormLabel>
               <FormControl>
                 <Input type="password" placeholder="••••••••" {...field} />
               </FormControl>
@@ -184,7 +184,7 @@ function PasswordForm({ changePassword, setIsOpen, toast }: any) {
           name="confirmPassword"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Confirm New Password</FormLabel>
+              <FormLabel>Confirmar Nueva Contraseña</FormLabel>
               <FormControl>
                 <Input type="password" placeholder="••••••••" {...field} />
               </FormControl>
@@ -192,7 +192,7 @@ function PasswordForm({ changePassword, setIsOpen, toast }: any) {
             </FormItem>
           )}
         />
-        <Button type="submit" className="w-full">Change Password</Button>
+        <Button type="submit" className="w-full">Cambiar Contraseña</Button>
       </form>
     </Form>
   );

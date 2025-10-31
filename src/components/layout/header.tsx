@@ -26,10 +26,10 @@ type HeaderProps = {
 
 export default function Header({ currentUser, logout, onLogin, onRegister, onEditProfile }: HeaderProps) {
   const navLinks = [
-    { name: "About", href: "#about" },
-    { name: "Services", href: "#services" },
-    { name: "Gallery", href: "#gallery" },
-    { name: "Reviews", href: "#reviews" },
+    { name: "Servicios", href: "#services" },
+    { name: "Resultados", href: "#before-after" },
+    { name: "Galería", href: "#gallery" },
+    { name: "Testimonios", href: "#reviews" },
   ];
 
   return (
@@ -72,21 +72,21 @@ export default function Header({ currentUser, logout, onLogin, onRegister, onEdi
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={onEditProfile}>
                   <Edit className="mr-2 h-4 w-4" />
-                  <span>Edit Profile</span>
+                  <span>Editar Perfil</span>
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={logout}>
                   <LogOut className="mr-2 h-4 w-4" />
-                  <span>Log out</span>
+                  <span>Cerrar Sesión</span>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
             <>
               <Button variant="ghost" size="sm" onClick={onLogin}>
-                Log in
+                Iniciar Sesión
               </Button>
               <Button size="sm" onClick={onRegister}>
-                Register
+                Registrarse
               </Button>
             </>
           )}
