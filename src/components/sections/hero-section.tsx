@@ -46,6 +46,16 @@ export default function HeroSection({ content, isAdmin, updateContent }: HeroSec
             {content.subheadline}
           </p>
         )}
+        {isAdmin && (
+          <div className="mt-4 w-full max-w-md">
+            <Input
+                defaultValue={content.image.src}
+                onBlur={(e) => updateContent('hero.image.src', e.target.value)}
+                className="bg-transparent border-dashed text-center h-auto py-2 text-white text-xs"
+                placeholder="Enter new image URL"
+            />
+          </div>
+        )}
         <Button asChild size="lg" className="mt-8 bg-accent hover:bg-accent/90">
           <a href="#services">Explore Our Services</a>
         </Button>
