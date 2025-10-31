@@ -1,4 +1,4 @@
-import { Instagram, Facebook, MessageCircle, Phone, Mail, MapPin } from 'lucide-react';
+import { Instagram, Facebook, MessageCircle, Phone, Mail, MapPin, LifeBuoy } from 'lucide-react';
 import Link from 'next/link';
 import { Logo } from '../ui/logo';
 import type { ContactInfo } from '@/lib/types';
@@ -80,6 +80,19 @@ export default function Footer({ contactInfo, isAdmin, updateContent }: FooterPr
                   />
                 ) : (
                   <span>{contactInfo.address}</span>
+                )}
+              </li>
+               <li className="flex items-center gap-3">
+                <LifeBuoy size={20} className="text-primary" />
+                 {isAdmin ? (
+                  <Input
+                    defaultValue={contactInfo.supportEmail}
+                    onBlur={(e) => updateContent('contact.supportEmail', e.target.value)}
+                    className="bg-transparent border-dashed h-auto py-1 px-2 text-sm"
+                    placeholder="Correo de soporte"
+                  />
+                ) : (
+                  <span>Soporte Técnico</span>
                 )}
               </li>
             </ul>

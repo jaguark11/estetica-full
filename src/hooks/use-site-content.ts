@@ -51,6 +51,7 @@ const defaultContent: SiteContent = {
     phone: '+1 (234) 567-89',
     email: 'contacto@karopaz.com',
     address: 'Calle Ficticia 123, Medellín, Colombia',
+    supportEmail: 'soporte@karopaz.com',
   },
   services: [
     { 
@@ -181,6 +182,10 @@ export function useSiteContent() {
         
         if (!content.allies || typeof content.allies.list === 'undefined' || typeof content.allies.image === 'undefined' || !content.allies.image.alt) {
             content.allies = defaultContent.allies;
+        }
+
+        if (!content.contact.supportEmail) {
+          content.contact.supportEmail = defaultContent.contact.supportEmail;
         }
 
         content.services.forEach((service, index) => {
