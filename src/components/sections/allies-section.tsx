@@ -29,13 +29,15 @@ export default function AlliesSection({ context }: AlliesSectionProps) {
 
   return (
     <section id="allies" className="relative py-20 sm:py-32 w-full flex items-center justify-center text-center rounded-2xl overflow-hidden">
-      <Image
-        src={content.image.src}
-        alt={content.image.alt}
-        fill
-        className="object-cover"
-        data-ai-hint={content.image.hint}
-      />
+      {content.image && (
+        <Image
+          src={content.image.src}
+          alt={content.image.alt}
+          fill
+          className="object-cover"
+          data-ai-hint={content.image.hint}
+        />
+      )}
       <div className="absolute inset-0 bg-black/70" />
       <div className="relative z-10 p-4 w-full">
         <AnimateOnScroll className="mb-12">
@@ -87,14 +89,16 @@ export default function AlliesSection({ context }: AlliesSectionProps) {
                 </div>
               </CardContent>
             </Card>
-             <div className="mt-6 w-full max-w-md mx-auto">
-                <Input
-                    defaultValue={content.image.src}
-                    onBlur={(e) => updateContent('allies.image.src', e.target.value)}
-                    className="bg-white/10 border-dashed text-center h-auto py-2 text-white text-xs placeholder-white/50"
-                    placeholder="Ingresar nueva URL de imagen de fondo"
-                />
-            </div>
+             {content.image && (
+                <div className="mt-6 w-full max-w-md mx-auto">
+                    <Input
+                        defaultValue={content.image.src}
+                        onBlur={(e) => updateContent('allies.image.src', e.target.value)}
+                        className="bg-white/10 border-dashed text-center h-auto py-2 text-white text-xs placeholder-white/50"
+                        placeholder="Ingresar nueva URL de imagen de fondo"
+                    />
+                </div>
+            )}
           </AnimateOnScroll>
         )}
       </div>

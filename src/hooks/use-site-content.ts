@@ -113,7 +113,7 @@ const defaultContent: SiteContent = {
     {
       id: 'v1',
       title: 'Tutorial de Maquillaje Cinemático',
-      videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+      videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
       thumbnailUrl: 'https://picsum.photos/seed/v1/1920/1080',
       hint: 'tutorial de maquillaje'
     },
@@ -127,7 +127,7 @@ const defaultContent: SiteContent = {
     {
       id: 'v3',
       title: 'El Arte de la Cerámica',
-      videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+      videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
       thumbnailUrl: 'https://picsum.photos/seed/v3/1920/1080',
       hint: 'haciendo cerámica'
     }
@@ -174,6 +174,11 @@ export function useSiteContent() {
         let parsedContent = JSON.parse(storedContent);
         content = { ...defaultContent, ...parsedContent, hero: parsedContent.hero || defaultContent.hero, about: parsedContent.about || defaultContent.about, services: parsedContent.services || defaultContent.services, gallery: parsedContent.gallery || defaultContent.gallery, videos: parsedContent.videos || defaultContent.videos, cta: parsedContent.cta || defaultContent.cta, allies: parsedContent.allies || defaultContent.allies, beforeAndAfter: parsedContent.beforeAndAfter || defaultContent.beforeAndAfter };
         
+        // Ensure allies section has an image
+        if (!content.allies.image) {
+            content.allies.image = defaultContent.allies.image;
+        }
+
         content.services.forEach((service, index) => {
           if (!service.image) {
             service.image = serviceImagesData[index]?.imageUrl || '';
