@@ -71,9 +71,10 @@
     content: '';
     position: fixed;
     z-index: -1;
-    opacity: 0.2;
+    opacity: 0.1;
     filter: blur(100px);
     will-change: transform;
+    pointer-events: none;
   }
 
   body::before {

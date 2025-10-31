@@ -11,6 +11,7 @@ import GallerySection from '@/components/sections/gallery-section';
 import ReviewsSection from '@/components/sections/reviews-section';
 import { AuthModals } from '@/components/auth/auth-modals';
 import { useState } from 'react';
+import { Ornament } from '@/components/ui/ornament';
 
 export default function Home() {
   const siteContext = useSiteContent();
@@ -34,8 +35,11 @@ export default function Home() {
         <HeroSection content={siteContent.hero} isAdmin={siteContext.isAdmin} updateContent={siteContext.updateContent} />
         <div className="container mx-auto px-4 py-16 sm:py-24 space-y-20 sm:space-y-32 relative z-10">
           <AboutSection content={siteContent.about} isAdmin={siteContext.isAdmin} updateContent={siteContext.updateContent} />
+          <Ornament className="w-48 mx-auto text-primary/50" />
           <ServicesSection context={siteContext} />
+          <Ornament className="w-48 mx-auto text-primary/50" />
           <GallerySection context={siteContext} />
+          <Ornament className="w-48 mx-auto text-primary/50" />
           <ReviewsSection context={siteContext} />
         </div>
       </main>
