@@ -174,15 +174,8 @@ export function useSiteContent() {
         let parsedContent = JSON.parse(storedContent);
         content = { ...defaultContent, ...parsedContent, hero: parsedContent.hero || defaultContent.hero, about: parsedContent.about || defaultContent.about, services: parsedContent.services || defaultContent.services, gallery: parsedContent.gallery || defaultContent.gallery, videos: parsedContent.videos || defaultContent.videos, cta: parsedContent.cta || defaultContent.cta, allies: parsedContent.allies || defaultContent.allies, beforeAndAfter: parsedContent.beforeAndAfter || defaultContent.beforeAndAfter };
         
-        if (!content.allies) {
+        if (!content.allies || typeof content.allies.list === 'undefined' || typeof content.allies.image === 'undefined') {
             content.allies = defaultContent.allies;
-        } else {
-            if (!content.allies.image) {
-                content.allies.image = defaultContent.allies.image;
-            }
-            if (!content.allies.list) {
-                content.allies.list = defaultContent.allies.list;
-            }
         }
 
         content.services.forEach((service, index) => {
@@ -307,7 +300,18 @@ export function useSiteContent() {
         }
         current = current[keys[i]];
     }
-    current[keys[keys.length - 1]] = value;
+
+    const lastKey = keys[keys.length - 1];
+
+    if(lastKey === 'src' && keys.includes('image')) {
+        const imageId = current.id;
+        const placeholderData = PlaceHolderImages.find(p => p.id === imageId);
+        current.src = value;
+        current.alt = placeholderData?.description || 'Imagen descriptiva';
+        current.hint = placeholderData?.imageHint || 'imagen';
+    } else {
+        current[lastKey] = value;
+    }
 
     persistContent(newContent);
   }, [siteContent, isAdmin, persistContent]);
@@ -452,5 +456,3 @@ export function useSiteContent() {
     deleteBeforeAfter,
   };
 }
-
-    

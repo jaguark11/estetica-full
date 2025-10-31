@@ -37,7 +37,7 @@ export default function AlliesSection({ context }: AlliesSectionProps) {
       {content.image && (
         <Image
           src={content.image.src}
-          alt={content.image.alt}
+          alt={content.image.alt || "Imagen de fondo de la sección de aliados"}
           fill
           className="object-cover"
           data-ai-hint={content.image.hint}
