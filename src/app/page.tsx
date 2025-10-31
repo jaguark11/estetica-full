@@ -1,18 +1,21 @@
+
 "use client";
 
 import { useSiteContent } from '@/hooks/use-site-content';
 import { Skeleton } from '@/components/ui/skeleton';
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
-import HeroSection from '@/components/sections/hero-section';
-import AboutSection from '@/components/sections/about-section';
-import ServicesSection from '@/components/sections/services-section';
-import GallerySection from '@/components/sections/gallery-section';
-import ReviewsSection from '@/components/sections/reviews-section';
 import { AuthModals } from '@/components/auth/auth-modals';
 import { useState, useMemo } from 'react';
 import { Ornament } from '@/components/ui/ornament';
-import CtaSection from '@/components/sections/cta-section';
+import dynamic from 'next/dynamic';
+
+const HeroSection = dynamic(() => import('@/components/sections/hero-section'));
+const AboutSection = dynamic(() => import('@/components/sections/about-section'));
+const ServicesSection = dynamic(() => import('@/components/sections/services-section'));
+const GallerySection = dynamic(() => import('@/components/sections/gallery-section'));
+const ReviewsSection = dynamic(() => import('@/components/sections/reviews-section'));
+const CtaSection = dynamic(() => import('@/components/sections/cta-section'));
 
 export default function Home() {
   const siteContext = useSiteContent();
