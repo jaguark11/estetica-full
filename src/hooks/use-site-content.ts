@@ -14,7 +14,6 @@ const heroImage = PlaceHolderImages.find(img => img.id === 'hero')!;
 const ctaImage = PlaceHolderImages.find(img => img.id === 'cta')!;
 const galleryImagesData = PlaceHolderImages.filter(img => img.id.startsWith('gallery'));
 const serviceImagesData = PlaceHolderImages.filter(img => img.id.startsWith('service'));
-const beforeAfterImagesData = PlaceHolderImages.filter(img => img.id.startsWith('before') || img.id.startsWith('after'));
 
 const defaultContent: SiteContent = {
   hero: {
@@ -73,12 +72,12 @@ const defaultContent: SiteContent = {
       id: 'ba1',
       title: 'Tratamiento Facial',
       beforeImage: {
-        src: beforeAfterImagesData.find(img => img.id === 'before1')?.imageUrl || '',
+        src: PlaceHolderImages.find(img => img.id === 'before1')?.imageUrl || '',
         alt: 'Rostro antes del tratamiento',
         hint: 'woman portrait',
       },
       afterImage: {
-        src: beforeAfterImagesData.find(img => img.id === 'after1')?.imageUrl || '',
+        src: PlaceHolderImages.find(img => img.id === 'after1')?.imageUrl || '',
         alt: 'Rostro después del tratamiento',
         hint: 'woman makeup',
       }
@@ -87,12 +86,12 @@ const defaultContent: SiteContent = {
       id: 'ba2',
       title: 'Diseño de Cejas',
       beforeImage: {
-        src: beforeAfterImagesData.find(img => img.id === 'before2')?.imageUrl || '',
+        src: PlaceHolderImages.find(img => img.id === 'before2')?.imageUrl || '',
         alt: 'Cejas antes del diseño',
         hint: 'woman face',
       },
       afterImage: {
-        src: beforeAfterImagesData.find(img => img.id === 'after2')?.imageUrl || '',
+        src: PlaceHolderImages.find(img => img.id === 'after2')?.imageUrl || '',
         alt: 'Cejas después del diseño',
         hint: 'eyebrows',
       }
