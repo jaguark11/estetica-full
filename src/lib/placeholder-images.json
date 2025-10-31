@@ -7,6 +7,12 @@
       "imageHint": "aesthetic minimalist"
     },
     {
+      "id": "cta",
+      "description": "Background image for call to action section",
+      "imageUrl": "https://images.unsplash.com/photo-1552083974-186346191183?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkYXJrJTIwZ3JlZW4lMjBsZWF2ZXN8ZW58MHx8fHwxNzYxOTMyNTg0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dark leaves"
+    },
+    {
       "id": "gallery1",
       "description": "First gallery image",
       "imageUrl": "https://images.unsplash.com/photo-1606744837616-56c9a5c6a6eb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxpbnRlcmlvciUyMGRlc2lnbnxlbnwwfHx8fDE3NjE4ODQ1NzV8MA&ixlib=rb-4.1.0&q=80&w=1080",

@@ -39,6 +39,16 @@ export interface SiteContent {
       hint: string;
     };
   };
+  cta: {
+    headline: string;
+    subheadline: string;
+    image: {
+      id: string;
+      src: string;
+      alt: string;
+      hint: string;
+    };
+  };
   about: {
     title: string;
     paragraph1: string;

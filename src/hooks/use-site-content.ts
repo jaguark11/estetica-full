@@ -10,6 +10,7 @@ const SITE_CONTENT_KEY = 'aestheticMarkSiteContent';
 const SESSION_KEY = 'aestheticMarkSession';
 
 const heroImage = PlaceHolderImages.find(img => img.id === 'hero')!;
+const ctaImage = PlaceHolderImages.find(img => img.id === 'cta')!;
 const galleryImagesData = PlaceHolderImages.filter(img => img.id.startsWith('gallery'));
 const serviceImagesData = PlaceHolderImages.filter(img => img.id.startsWith('service'));
 
@@ -22,6 +23,16 @@ const defaultContent: SiteContent = {
         src: heroImage.imageUrl,
         alt: heroImage.description,
         hint: heroImage.imageHint,
+    }
+  },
+  cta: {
+    headline: 'Agenda tu Cita',
+    subheadline: 'Estamos listas para atenderte. Escríbenos directamente a nuestras redes para coordinar tu próxima visita. Sin horarios fijos: coordinamos tu cita por redes sociales.',
+    image: {
+      id: ctaImage.id,
+      src: ctaImage.imageUrl,
+      alt: ctaImage.description,
+      hint: ctaImage.imageHint,
     }
   },
   about: {
