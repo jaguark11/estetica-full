@@ -10,7 +10,7 @@ import ServicesSection from '@/components/sections/services-section';
 import GallerySection from '@/components/sections/gallery-section';
 import ReviewsSection from '@/components/sections/reviews-section';
 import { AuthModals } from '@/components/auth/auth-modals';
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { Ornament } from '@/components/ui/ornament';
 import CtaSection from '@/components/sections/cta-section';
 
@@ -18,34 +18,38 @@ export default function Home() {
   const siteContext = useSiteContent();
   const [authModal, setAuthModal] = useState<'login' | 'register' | null>(null);
 
-  if (siteContext.isLoading || !siteContext.siteContent) {
+  const { siteContent, isLoading, currentUser, isAdmin } = siteContext;
+
+  const memoizedHeader = useMemo(() => (
+    <Header
+      currentUser={currentUser}
+      logout={siteContext.logout}
+      onLogin={() => setAuthModal('login')}
+      onRegister={() => setAuthModal('register')}
+    />
+  ), [currentUser, siteContext.logout]);
+
+  if (isLoading || !siteContent) {
     return <LoadingSkeleton />;
   }
 
-  const { siteContent } = siteContext;
-
   return (
     <div className="flex flex-col min-h-screen">
-      <Header
-        currentUser={siteContext.currentUser}
-        logout={siteContext.logout}
-        onLogin={() => setAuthModal('login')}
-        onRegister={() => setAuthModal('register')}
-      />
+      {memoizedHeader}
 
       <Ornament className="hidden lg:block fixed top-1/2 -translate-y-1/2 left-8 w-40 h-auto text-primary/20 -rotate-90" />
       <Ornament className="hidden lg:block fixed top-1/2 -translate-y-1/2 right-8 w-40 h-auto text-primary/20 rotate-90" />
       
       <main className="flex-grow">
-        <HeroSection content={siteContent.hero} isAdmin={siteContext.isAdmin} updateContent={siteContext.updateContent} />
+        <HeroSection content={siteContent.hero} isAdmin={isAdmin} updateContent={siteContext.updateContent} />
         <div className="container mx-auto px-4 py-16 sm:py-24 space-y-20 sm:space-y-32 relative z-10">
-          <AboutSection content={siteContent.about} isAdmin={siteContext.isAdmin} updateContent={siteContext.updateContent} />
+          <AboutSection content={siteContent.about} isAdmin={isAdmin} updateContent={siteContext.updateContent} />
           <Ornament className="w-80 mx-auto text-primary/50" />
           <ServicesSection context={siteContext} />
           <Ornament className="w-80 mx-auto text-primary/50" />
           <GallerySection context={siteContext} />
           <Ornament className="w-80 mx-auto text-primary/50" />
-          <CtaSection content={siteContent.cta} isAdmin={siteContext.isAdmin} updateContent={siteContext.updateContent} />
+          <CtaSection content={siteContent.cta} isAdmin={isAdmin} updateContent={siteContext.updateContent} />
           <ReviewsSection context={siteContext} />
         </div>
       </main>

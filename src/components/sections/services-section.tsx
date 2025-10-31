@@ -85,11 +85,12 @@ export default function ServicesSection({ context }: ServicesSectionProps) {
             <CarouselItem key={service.id} className="md:basis-1/2 lg:basis-1/3">
               <div className="p-1 h-full">
                 <Card className="h-full flex flex-col overflow-hidden group shadow-lg hover:shadow-xl transition-shadow duration-300">
-                  <div className="relative h-64 w-full">
+                  <div className="relative aspect-[4/3] w-full">
                     <Image
                       src={service.image}
                       alt={service.name}
                       fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
