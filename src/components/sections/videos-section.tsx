@@ -34,6 +34,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Card, CardContent } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 
 type VideosSectionProps = {
   context: ReturnType<typeof useSiteContent>;
@@ -155,6 +156,7 @@ export default function VideosSection({ context }: VideosSectionProps) {
       {playingVideo && (
         <Dialog open={!!playingVideo} onOpenChange={() => setPlayingVideo(null)}>
           <DialogContent className="max-w-4xl w-full p-0">
+            <DialogTitle className="sr-only">{playingVideo.title}</DialogTitle>
             <div className="aspect-video">
               <iframe
                 width="100%"
@@ -246,4 +248,8 @@ function VideoForm({
       </form>
     </Form>
   );
+}
+
+function srOnly({ className, ...props }: { className?: string, [key: string]: any }) {
+  return <div className={cn("sr-only", className)} {...props} />;
 }
