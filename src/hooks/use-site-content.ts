@@ -18,6 +18,7 @@ const before1Image = PlaceHolderImages.find(img => img.id === 'before1')!;
 const after1Image = PlaceHolderImages.find(img => img.id === 'after1')!;
 const before2Image = PlaceHolderImages.find(img => img.id === 'before2')!;
 const after2Image = PlaceHolderImages.find(img => img.id === 'after2')!;
+const alliesImage = PlaceHolderImages.find(img => img.id === 'allies')!;
 
 
 const defaultContent: SiteContent = {
@@ -119,9 +120,9 @@ const defaultContent: SiteContent = {
     {
       id: 'v2',
       title: 'Tour de Habitación Estética',
-      videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+      videoUrl: 'https://www.instagram.com/p/C-i9X9_y2n1/',
       thumbnailUrl: 'https://picsum.photos/seed/v2/1920/1080',
-      hint: 'tour de habitación'
+      hint: 'room tour'
     },
     {
       id: 'v3',
@@ -131,13 +132,21 @@ const defaultContent: SiteContent = {
       hint: 'haciendo cerámica'
     }
   ],
-  allies: [
-    { id: '1', name: 'Politécnico PIO' },
-    { id: '2', name: 'Masglo' },
-    { id: '3', name: 'Atenea' },
-    { id: '4', name: 'Samy Cosméticos' },
-    { id: '5', name: 'Vogue' },
-  ],
+  allies: {
+    list: [
+      { id: '1', name: 'Politécnico PIO' },
+      { id: '2', name: 'Masglo' },
+      { id: '3', name: 'Atenea' },
+      { id: '4', name: 'Samy Cosméticos' },
+      { id: '5', name: 'Vogue' },
+    ],
+    image: {
+      id: alliesImage.id,
+      src: alliesImage.imageUrl,
+      alt: alliesImage.description,
+      hint: alliesImage.imageHint,
+    }
+  },
   reviews: [],
   accounts: [],
 };
@@ -390,14 +399,14 @@ export function useSiteContent() {
   const addAlly = useCallback((allyName: string) => {
     if (!siteContent || !isAdmin) return;
     const newAlly: Ally = { id: Date.now().toString(), name: allyName };
-    const newAllies = [...siteContent.allies, newAlly];
-    persistContent({ ...siteContent, allies: newAllies });
+    const newAllies = [...siteContent.allies.list, newAlly];
+    persistContent({ ...siteContent, allies: { ...siteContent.allies, list: newAllies } });
   }, [siteContent, isAdmin, persistContent]);
 
   const deleteAlly = useCallback((allyId: string) => {
     if (!siteContent || !isAdmin) return;
-    const newAllies = siteContent.allies.filter(a => a.id !== allyId);
-    persistContent({ ...siteContent, allies: newAllies });
+    const newAllies = siteContent.allies.list.filter(a => a.id !== allyId);
+    persistContent({ ...siteContent, allies: { ...siteContent.allies, list: newAllies } });
   }, [siteContent, isAdmin, persistContent]);
 
   return {

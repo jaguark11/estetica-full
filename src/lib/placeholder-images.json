@@ -9,14 +9,20 @@
     {
       "id": "hero",
       "description": "Imagen de fondo del hero para una marca estética",
-      "imageUrl": "https://images.unsplash.com/photo-1744819181935-edb1c6924d0b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxhZXN0aGV0aWMlMjBtaW5pbWFsaXN0fGVufDB8fHx8MTc2MTkxMzA4MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://www.cirugiaesteticamendez.com/blog/wp-content/uploads/2023/02/tips-de-belleza-mujeres.jpg",
       "imageHint": "estética minimalista"
     },
     {
       "id": "cta",
       "description": "Imagen de fondo para la sección de llamada a la acción",
-      "imageUrl": "https://images.unsplash.com/photo-1535242208474-9a2793260ca8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxkYXJrJTIwbGVhdmVzfGVufDB8fHx8MTc2MTg1NTIzNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://www.clinicadual.es/cms/wp-content/uploads/hermosa-mujer-joven-desnuda-piel-limpia-perfecta-sonriendo-tocando-pelo-sobre-pared-blanca-tratamiento-facial_176420-13992.jpg",
       "imageHint": "hojas oscuras"
+    },
+    {
+      "id": "allies",
+      "description": "Imagen de fondo para la sección de aliados",
+      "imageUrl": "https://images.unsplash.com/photo-1519681393784-d120267933ba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxhYnN0cmFjdCUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzYxOTI5MjY4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fondo abstracto"
     },
     {
       "id": "gallery1",
@@ -57,7 +63,7 @@
     {
       "id": "service1",
       "description": "Mujer pensando en su estética personal",
-      "imageUrl": "https://images.unsplash.com/photo-1524255684952-d7185b509571?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmZW1hbGUlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjE4NTkxNDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1496203695688-3b8985780d6a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZmVtYWxlJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzYxODU5MTQzfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "retrato femenino"
     },
     {
@@ -69,31 +75,31 @@
     {
       "id": "service3",
       "description": "Un elegante moodboard de marca",
-      "imageUrl": "https://images.unsplash.com/photo-1511405732889-ce3d6256f366?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxhZXN0aGV0aWMlMjBtb29kYm9hcmR8ZW58MHx8fHwxNzYxOTE5NjEyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1664638413739-d571590cb51b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxhZXN0aGV0aWMlMjBtb29kYm9hcmR8ZW58MHx8fHwxNzYxOTE5NjEyfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "moodboard estético"
     },
     {
       "id": "before1",
       "description": "El rostro de una mujer antes de un tratamiento de belleza",
-      "imageUrl": "https://images.unsplash.com/photo-1610655507808-a59293f4e332?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2MTkwOTQyNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d29tYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjE5MDk0MjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "retrato de mujer"
     },
     {
       "id": "after1",
       "description": "El rostro de una mujer después de un tratamiento de belleza, con maquillaje",
-      "imageUrl": "https://images.unsplash.com/photo-1511424323602-d3c1a4138056?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx3b21hbiUyMG1ha2V1cHxlbnwwfHx8fDE3NjE5MTk2MTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1726440092320-82b0ded4e6d1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3b21hbiUyMG1ha2V1cHxlbnwwfHx8fDE3NjE5MTk2MTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "mujer maquillaje"
     },
     {
       "id": "before2",
       "description": "El rostro de una mujer antes del diseño de cejas",
-      "imageUrl": "https://images.unsplash.com/photo-1679611978819-f10168367155?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3b21hbiUyMGZhY2V8ZW58MHx8fHwxNzYxOTA5OTE2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx3b21hbiUyMGZhY2V8ZW58MHx8fHwxNzYxOTA5OTE2fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "rostro de mujer"
     },
     {
       "id": "after2",
       "description": "El rostro de una mujer después del diseño de cejas",
-      "imageUrl": "https://images.unsplash.com/photo-1470072508653-1be229b63562?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxleWVicm93c3xlbnwwfHx8fDE3NjE5MTk2MTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1618322802324-a9185814211d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxleWVicm93c3xlbnwwfHx8fDE3NjE5MTk2MTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "cejas"
     }
   ]

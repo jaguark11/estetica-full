@@ -92,7 +92,15 @@ export interface SiteContent {
   beforeAndAfter: BeforeAfter[];
   gallery: GalleryImage[];
   videos: Video[];
-  allies: Ally[];
+  allies: {
+    list: Ally[];
+    image: {
+      id: string;
+      src: string;
+      alt: string;
+      hint: string;
+    }
+  };
   reviews: Review[];
   accounts: Account[];
 }
