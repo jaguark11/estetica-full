@@ -11,6 +11,7 @@ const SESSION_KEY = 'aestheticMarkSession';
 
 const heroImage = PlaceHolderImages.find(img => img.id === 'hero')!;
 const galleryImagesData = PlaceHolderImages.filter(img => img.id.startsWith('gallery'));
+const serviceImagesData = PlaceHolderImages.filter(img => img.id.startsWith('service'));
 
 const defaultContent: SiteContent = {
   hero: {
@@ -29,9 +30,30 @@ const defaultContent: SiteContent = {
     paragraph2: 'Founded on the principles of quality and minimalist design, every item in our collection is selected with a discerning eye. We champion a majestic and professional aesthetic, where every object tells a story of artistry and dedication.'
   },
   services: [
-    { id: '1', name: 'Personal Curation', description: 'A one-on-one consultation to define your personal aesthetic and curate items that perfectly match your style.', price: '$250' },
-    { id: '2', name: 'Interior Styling', description: 'Transform your space into a sanctuary of elegance with our expert interior styling services.', price: '$500 / room' },
-    { id: '3', name: 'Brand Aesthetics', description: 'Develop a majestic and professional visual identity for your brand that captivates and endures.', price: 'Starts at $1,000' },
+    { 
+      id: '1', 
+      name: 'Personal Curation', 
+      shortDescription: 'Define your personal aesthetic with one-on-one expert consultation.',
+      description: 'A deep-dive, one-on-one consultation to fully explore and define your personal aesthetic. We\'ll help you curate items that perfectly match your unique style and tell your story.', 
+      price: '$250', 
+      image: serviceImagesData.find(img => img.id === 'service1')?.imageUrl || ''
+    },
+    { 
+      id: '2', 
+      name: 'Interior Styling',
+      shortDescription: 'Transform your living or work space into a sanctuary of elegance.', 
+      description: 'Our expert interior styling services will transform your space into a sanctuary of elegance and function. We focus on creating harmonious environments that reflect your personality.', 
+      price: '$500 / room',
+      image: serviceImagesData.find(img => img.id === 'service2')?.imageUrl || ''
+    },
+    { 
+      id: '3', 
+      name: 'Brand Aesthetics',
+      shortDescription: 'Develop a majestic and professional visual identity for your brand.',
+      description: 'Develop a majestic and professional visual identity for your brand that captivates and endures. We work with you to create a cohesive and powerful brand story.', 
+      price: 'Starts at $1,000',
+      image: serviceImagesData.find(img => img.id === 'service3')?.imageUrl || ''
+    },
   ],
   gallery: galleryImagesData.map(img => ({
       id: img.id,
@@ -64,6 +86,12 @@ export function useSiteContent() {
       let content: SiteContent;
       if (storedContent) {
         content = JSON.parse(storedContent);
+        // Ensure service images are up to date with placeholders if not set
+        content.services.forEach((service, index) => {
+          if (!service.image) {
+            service.image = serviceImagesData[index]?.imageUrl || '';
+          }
+        })
       } else {
         content = { ...defaultContent, accounts: [] };
       }

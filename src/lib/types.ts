@@ -15,8 +15,10 @@ export interface Review {
 export interface Service {
   id: string;
   name: string;
+  shortDescription: string;
   description: string;
   price: string;
+  image: string;
 }
 
 export interface GalleryImage {

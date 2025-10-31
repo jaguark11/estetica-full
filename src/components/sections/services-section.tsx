@@ -1,10 +1,18 @@
 "use client";
 
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import Image from "next/image";
+import { Card, CardContent } from "@/components/ui/card";
 import { AnimateOnScroll } from "@/components/animate-on-scroll";
 import { Button } from "@/components/ui/button";
-import { Plus, Trash, Edit } from "lucide-react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Instagram, Facebook, MessageCircle, Plus, Trash, Edit } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
@@ -14,6 +22,13 @@ import { useState } from "react";
 import type { Service } from "@/lib/types";
 import type { useSiteContent } from "@/hooks/use-site-content";
 import { Textarea } from "@/components/ui/textarea";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 
 type ServicesSectionProps = {
   context: ReturnType<typeof useSiteContent>;
@@ -21,23 +36,32 @@ type ServicesSectionProps = {
 
 const serviceSchema = z.object({
   name: z.string().min(1, "Name is required"),
+  shortDescription: z.string().min(1, "Short description is required"),
   description: z.string().min(1, "Description is required"),
   price: z.string().min(1, "Price is required"),
+  image: z.string().url("A valid image URL is required"),
 });
 
 export default function ServicesSection({ context }: ServicesSectionProps) {
   const { siteContent, isAdmin, addService, updateService, deleteService } = context;
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [isDetailOpen, setIsDetailOpen] = useState(false);
+  const [selectedService, setSelectedService] = useState<Service | null>(null);
   const [editingService, setEditingService] = useState<Service | null>(null);
 
-  const handleOpenDialog = (service: Service | null = null) => {
+  const handleOpenForm = (service: Service | null = null) => {
     setEditingService(service);
-    setIsDialogOpen(true);
+    setIsFormOpen(true);
   };
 
-  const handleCloseDialog = () => {
+  const handleCloseForm = () => {
     setEditingService(null);
-    setIsDialogOpen(false);
+    setIsFormOpen(false);
+  };
+
+  const handleOpenDetails = (service: Service) => {
+    setSelectedService(service);
+    setIsDetailOpen(true);
   };
 
   return (
@@ -48,42 +72,66 @@ export default function ServicesSection({ context }: ServicesSectionProps) {
           We offer a range of services designed to bring a touch of majestic elegance to your life and brand.
         </p>
       </AnimateOnScroll>
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {siteContent!.services.map((service, index) => (
-          <AnimateOnScroll key={service.id} delay={`${index * 0.1}s`}>
-            <Card className="h-full flex flex-col bg-card/50">
-              <CardHeader>
-                <CardTitle>{service.name}</CardTitle>
-                <CardDescription>{service.price}</CardDescription>
-              </CardHeader>
-              <CardContent className="flex-grow">
-                <p>{service.description}</p>
-              </CardContent>
-              {isAdmin && (
-                <div className="p-4 border-t flex justify-end gap-2">
-                  <Button variant="ghost" size="icon" onClick={() => handleOpenDialog(service)}>
-                    <Edit className="h-4 w-4" />
-                  </Button>
-                  <Button variant="ghost" size="icon" className="text-destructive hover:text-destructive" onClick={() => deleteService(service.id)}>
-                    <Trash className="h-4 w-4" />
-                  </Button>
-                </div>
-              )}
-            </Card>
-          </AnimateOnScroll>
-        ))}
-      </div>
+      
+      <Carousel
+        opts={{
+          align: "start",
+          loop: true,
+        }}
+        className="w-full max-w-5xl mx-auto"
+      >
+        <CarouselContent>
+          {siteContent!.services.map((service, index) => (
+            <CarouselItem key={service.id} className="md:basis-1/2 lg:basis-1/3">
+              <div className="p-1 h-full">
+                <Card className="h-full flex flex-col overflow-hidden group shadow-lg hover:shadow-xl transition-shadow duration-300">
+                  <div className="relative h-64 w-full">
+                    <Image
+                      src={service.image}
+                      alt={service.name}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                    <div className="absolute bottom-4 left-4 text-white">
+                      <h3 className="font-headline text-2xl font-semibold">{service.name}</h3>
+                    </div>
+                    {isAdmin && (
+                      <div className="absolute top-2 right-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <Button variant="secondary" size="icon" className="h-8 w-8" onClick={() => handleOpenForm(service)}>
+                          <Edit className="h-4 w-4" />
+                        </Button>
+                        <Button variant="destructive" size="icon" className="h-8 w-8" onClick={() => deleteService(service.id)}>
+                          <Trash className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    )}
+                  </div>
+                  <CardContent className="flex-grow flex flex-col justify-between p-6">
+                    <p className="text-muted-foreground mb-4">{service.shortDescription}</p>
+                    <Button onClick={() => handleOpenDetails(service)} className="w-full bg-accent hover:bg-accent/90">
+                      Ver más info
+                    </Button>
+                  </CardContent>
+                </Card>
+              </div>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <CarouselPrevious className="ml-8" />
+        <CarouselNext className="mr-8" />
+      </Carousel>
 
       {isAdmin && (
         <div className="text-center mt-12">
-            <Button onClick={() => handleOpenDialog()}>
+            <Button onClick={() => handleOpenForm()}>
               <Plus className="mr-2 h-4 w-4" /> Add Service
             </Button>
         </div>
       )}
       
       {isAdmin && (
-        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+        <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
           <DialogContent>
             <DialogHeader>
               <DialogTitle>{editingService ? "Edit Service" : "Add Service"}</DialogTitle>
@@ -96,10 +144,38 @@ export default function ServicesSection({ context }: ServicesSectionProps) {
                     } else {
                         addService(data);
                     }
-                    handleCloseDialog();
+                    handleCloseForm();
                 }}
-                onClose={handleCloseDialog}
+                onClose={handleCloseForm}
             />
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {selectedService && (
+        <Dialog open={isDetailOpen} onOpenChange={setIsDetailOpen}>
+          <DialogContent className="sm:max-w-md">
+            <DialogHeader>
+              <DialogTitle className="font-headline text-2xl text-primary">{selectedService.name}</DialogTitle>
+              <DialogDescription className="text-lg font-semibold">{selectedService.price}</DialogDescription>
+            </DialogHeader>
+            <div className="py-4 space-y-4">
+              <p className="text-muted-foreground">{selectedService.description}</p>
+            </div>
+            <DialogFooter className="flex-col items-center gap-2">
+                <p className="text-sm font-medium">Contact us:</p>
+                <div className="flex gap-4">
+                    <Button variant="outline" size="icon" asChild>
+                        <a href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer"><MessageCircle className="text-green-500" /></a>
+                    </Button>
+                    <Button variant="outline" size="icon" asChild>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><Instagram className="text-pink-500" /></a>
+                    </Button>
+                    <Button variant="outline" size="icon" asChild>
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><Facebook className="text-blue-600" /></a>
+                    </Button>
+                </div>
+            </DialogFooter>
           </DialogContent>
         </Dialog>
       )}
@@ -110,7 +186,7 @@ export default function ServicesSection({ context }: ServicesSectionProps) {
 function ServiceForm({ service, onSave, onClose }: { service: Service | null, onSave: (data: z.infer<typeof serviceSchema>) => void, onClose: () => void }) {
     const form = useForm<z.infer<typeof serviceSchema>>({
         resolver: zodResolver(serviceSchema),
-        defaultValues: service || { name: "", description: "", price: "" }
+        defaultValues: service || { name: "", shortDescription: "", description: "", price: "", image: "" }
     });
 
     return (
@@ -119,11 +195,17 @@ function ServiceForm({ service, onSave, onClose }: { service: Service | null, on
                 <FormField control={form.control} name="name" render={({ field }) => (
                     <FormItem><FormLabel>Name</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
                 )}/>
+                <FormField control={form.control} name="shortDescription" render={({ field }) => (
+                    <FormItem><FormLabel>Short Description</FormLabel><FormControl><Textarea {...field} rows={2} /></FormControl><FormMessage /></FormItem>
+                )}/>
                  <FormField control={form.control} name="description" render={({ field }) => (
-                    <FormItem><FormLabel>Description</FormLabel><FormControl><Textarea {...field} /></FormControl><FormMessage /></FormItem>
+                    <FormItem><FormLabel>Full Description</FormLabel><FormControl><Textarea {...field} rows={4} /></FormControl><FormMessage /></FormItem>
                 )}/>
                  <FormField control={form.control} name="price" render={({ field }) => (
                     <FormItem><FormLabel>Price</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                )}/>
+                 <FormField control={form.control} name="image" render={({ field }) => (
+                    <FormItem><FormLabel>Image URL</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
                 )}/>
                 <div className="flex justify-end gap-2 pt-4">
                     <Button type="button" variant="ghost" onClick={onClose}>Cancel</Button>
